@@ -581,4 +581,28 @@ jobs:
           done
           VP_JS=$(curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-video-providers-embed/dist/" | grep -o 'assets/index-[^"]*\.js' | head -1)
           [ -n "$VP_JS" ] && header "/spikes/spike-video-providers-embed/dist/${VP_JS}" "immutable" || { echo "::error::não achei o bundle com hash do totem de vídeo além do YouTube"; fail=1; }
+          # US81: placa de imagem com ação. A demo é só de leitura (o download por link e o GD são provados no CI). O HTML
+          # sem cache, o bundle e o pedaço da sala 3D com hash e imutáveis; o status.php diz se o PHP daqui tem GD, WebP
+          # e curl (a decisão da Etapa 2); o código, os casos, as migrations e os scripts bloqueados.
+          check "/catalogo/poc-r3f-image-sign-action/" 200
+          check "/pocs/poc-r3f-image-sign-action/dist/" 200
+          header "/pocs/poc-r3f-image-sign-action/dist/" "no-cache"
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/pocs/poc-r3f-image-sign-action/dist/" | grep -q 'Placa de imagem com ação' && echo "ok  a demo da placa tem o título" || { echo "::error::a demo da placa sem o título"; fail=1; }
+          IS_BASE="${LABS_URL}/pocs/poc-r3f-image-sign-action/dist"
+          IS_JS=$(curl -sS -A "pmlife-labs-smoke" "${IS_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$IS_JS" ] && header "/pocs/poc-r3f-image-sign-action/dist/${IS_JS}" "immutable" || { echo "::error::não achei o bundle com hash da placa"; fail=1; }
+          IS_3D=$(curl -sS -A "pmlife-labs-smoke" "${IS_BASE}/${IS_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$IS_3D" ] && header "/pocs/poc-r3f-image-sign-action/dist/assets/${IS_3D}" "immutable" || { echo "::error::o bundle da placa não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
+          IS_PDF=$(curl -sS -A "pmlife-labs-smoke" "${IS_BASE}/${IS_JS}" | grep -o 'guia-aurora-[A-Za-z0-9_-]*\.pdf' | head -1)
+          [ -n "$IS_PDF" ] && check "/pocs/poc-r3f-image-sign-action/dist/assets/${IS_PDF}" 200 || { echo "::error::o bundle da placa não referencia o PDF de exemplo com hash"; fail=1; }
+          header "/pocs/poc-r3f-image-sign-action/public/status.php" "no-store"
+          is=$(curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/pocs/poc-r3f-image-sign-action/public/status.php") || true
+          if printf '%s' "$is" | grep -q '^{"status":"success","data":{"gd":\(true\|false\),"webp":\(true\|false\),"curl":\(true\|false\)}}$'; then
+            echo "ok  o PHP da hospedagem para a placa: $is"
+          else
+            echo "::error::status.php da placa com resposta inesperada: $(printf '%s' "$is" | head -c 200)"; fail=1
+          fi
+          for path in php/bootstrap.php php/Signs/LinkFetcher.php cases/ip-ranges.json migrations/mysql/001_create_poc_is.sql scripts/verify.php scripts/tls-fixture.mjs src/Domain/Room.ts package.json; do
+            check "/pocs/poc-r3f-image-sign-action/${path}" 403
+          done
           exit $fail

@@ -1,0 +1,20 @@
+{
+  "$comment": "O tipo da imagem pelos primeiros bytes (hexadecimal): a mesma regra no TypeScript (src/Domain/ImageCheck.ts, antes do envio) e no PHP (php/Signs/ImageSniffer.php, quem decide). Só JPEG, PNG, WebP e GIF; o SVG, o script com nome de .jpg, o PDF e o executável ficam de fora.",
+  "cases": [
+    { "name": "JPEG (JFIF)", "hex": "ffd8ffe000104a46494600010100000100010000", "type": "image/jpeg" },
+    { "name": "JPEG (Exif)", "hex": "ffd8ffe1001845786966000049492a00", "type": "image/jpeg" },
+    { "name": "PNG", "hex": "89504e470d0a1a0a0000000d49484452", "type": "image/png" },
+    { "name": "GIF89a", "hex": "47494638396101000100800000", "type": "image/gif" },
+    { "name": "GIF87a", "hex": "47494638376101000100800000", "type": "image/gif" },
+    { "name": "WebP", "hex": "524946462400000057454250565038204c000000", "type": "image/webp" },
+    { "name": "RIFF que não é WebP (WAV)", "hex": "524946462400000057415645666d7420", "type": null },
+    { "name": "SVG", "hex": "3c73766720786d6c6e733d22687474703a2f2f", "type": null },
+    { "name": "SVG com BOM e XML", "hex": "efbbbf3c3f786d6c2076657273696f6e3d22", "type": null },
+    { "name": "script PHP com nome de .jpg", "hex": "3c3f7068702073797374656d28245f474554", "type": null },
+    { "name": "HTML com nome de .png", "hex": "3c21646f63747970652068746d6c3e3c7363", "type": null },
+    { "name": "PDF (é arquivo da ação, não imagem)", "hex": "255044462d312e370a25e2e3cfd30a", "type": null },
+    { "name": "executável (MZ)", "hex": "4d5a90000300000004000000ffff0000", "type": null },
+    { "name": "JPEG cortado (2 bytes)", "hex": "ffd8", "type": null },
+    { "name": "vazio", "hex": "", "type": null }
+  ]
+}

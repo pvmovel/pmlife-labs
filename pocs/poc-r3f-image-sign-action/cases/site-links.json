@@ -1,0 +1,26 @@
+{
+  "$comment": "Os links da ação 'site' e do download pela URL: a mesma regra no TypeScript (src/Domain/SiteLink.ts) e no PHP (php/Signs/UrlGuard.php). Só https, porta 443, sem usuário e senha, sem IP escrito no endereço e com um nome de domínio de verdade (o último rótulo com letra). Domínios fictícios (example.org).",
+  "cases": [
+    { "url": "https://www.aurora.example.org/", "ok": true, "domain": "www.aurora.example.org" },
+    { "url": "https://aurora.example.org/cursos?turma=1#inicio", "ok": true, "domain": "aurora.example.org" },
+    { "url": "HTTPS://Aurora.Example.ORG/", "ok": true, "domain": "aurora.example.org" },
+    { "url": "https://aurora.example.org:443/guia", "ok": true, "domain": "aurora.example.org" },
+    { "url": "https://aurora.example.org./", "ok": true, "domain": "aurora.example.org" },
+    { "url": "http://aurora.example.org/", "ok": false, "reason": "NOT_HTTPS" },
+    { "url": "javascript:alert(1)", "ok": false, "reason": "NOT_HTTPS" },
+    { "url": "ftp://aurora.example.org/logo.png", "ok": false, "reason": "NOT_HTTPS" },
+    { "url": "https://aluno:senha@aurora.example.org/", "ok": false, "reason": "CREDENTIALS" },
+    { "url": "https://aurora.example.org:8443/", "ok": false, "reason": "PORT" },
+    { "url": "https://127.0.0.1/", "ok": false, "reason": "IP_LITERAL" },
+    { "url": "https://10.0.0.5/logo.png", "ok": false, "reason": "IP_LITERAL" },
+    { "url": "https://[::1]/", "ok": false, "reason": "IP_LITERAL" },
+    { "url": "https://2130706433/", "ok": false, "reason": "IP_LITERAL" },
+    { "url": "https://0x7f.1/", "ok": false, "reason": "IP_LITERAL" },
+    { "url": "https://localhost/", "ok": false, "reason": "HOST_INVALID" },
+    { "url": "https://intranet/", "ok": false, "reason": "HOST_INVALID" },
+    { "url": "https://outro.example.org\\@aurora.example.org/", "ok": false, "reason": "INVALID" },
+    { "url": "https://aurora.example.org/ espaco", "ok": false, "reason": "INVALID" },
+    { "url": "isto não é um endereço", "ok": false, "reason": "INVALID" },
+    { "url": "", "ok": false, "reason": "INVALID" }
+  ]
+}

@@ -113,7 +113,11 @@ try {
       await page.keyboard.up(k);
     }
   };
-  /** Anda até ficar a `near` metros do ponto (x, z), ou até `until` (uma função da página) dar certo. */
+  /**
+   * Anda até ficar a `near` metros do ponto (x, z), ou até o nome `label` aparecer em "Em foco". O nome aparece na BORDA do
+   * alcance da placa; por isso, depois dele, o avatar ainda anda até 300 ms para dentro (parar na borda deixava o E sem placa
+   * às vezes, no CI).
+   */
   const walkTo = async (page, x, z, { near = 0.4, label = null } = {}) => {
     await turnTo(page, x, z);
     await page.keyboard.down('KeyW');
@@ -130,6 +134,11 @@ try {
         near,
         label,
       );
+      if (label) {
+        await page
+          .waitForFunction((tx, tz, n) => Math.hypot(tx - window.__avatar.x, tz - window.__avatar.z) <= n, { timeout: 300, polling: 50 }, x, z, near)
+          .catch(() => {});
+      }
     } finally {
       await page.keyboard.up('KeyW');
     }
@@ -179,7 +188,8 @@ try {
 
   // 4. A marca: o aviso com o domínio; Esc cancela; Tab e Enter abrem.
   await walkTo(page, 1.5, 3.5);
-  await walkTo(page, 0, -7.5, { label: 'Marca' });
+  // O alvo fica a ~1 m da parede: bem dentro do alcance da marca (1,6 m), não na borda.
+  await walkTo(page, 0, -8.0, { label: 'Marca' });
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/4-marca.png` });
   const sky = await skyPixels(page);
   check(sky >= 50, 'de frente para a marca, a placa desenha a imagem (o azul do mar aparece na tela), não um quadro vazio', `${sky} pixels`);

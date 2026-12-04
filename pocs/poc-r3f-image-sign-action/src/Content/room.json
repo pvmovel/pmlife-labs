@@ -1,0 +1,45 @@
+{
+  "$comment": "Uma sala de exemplo, fictícia (18 m, a porta perto do canto): a marca do 'Instituto Aurora' na parede norte, que abre o site (depois do aviso com o domínio); a placa da biblioteca no chão, que abre o PDF; a placa de boas-vindas no chão, sem ação; e um quadro de texto na parede oeste.",
+  "halfSize": 9,
+  "doorX": -6.5,
+  "stations": [
+    { "id": "mesa-leitura", "labelKey": "stations.leitura", "position": [-4, -3], "size": [2, 1, 1.2] },
+    { "id": "mesa-pratica", "labelKey": "stations.pratica", "position": [4, -3], "size": [2, 1, 1.2] }
+  ],
+  "items": [
+    {
+      "id": "placa-marca",
+      "kind": "sign",
+      "wall": "north",
+      "offset": 0,
+      "width": 3.2,
+      "image": "img-aurora-marca",
+      "alt": { "pt-BR": "Marca do Instituto Aurora: o sol nascendo sobre o mar", "en-US": "Instituto Aurora logo: the sun rising over the sea" },
+      "action": { "kind": "site", "url": "https://www.aurora.example.org/" }
+    },
+    {
+      "id": "placa-guia",
+      "kind": "sign",
+      "placement": "floor",
+      "x": 4,
+      "z": 2,
+      "facing": "south",
+      "width": 1.2,
+      "image": "img-biblioteca",
+      "alt": { "pt-BR": "Biblioteca: o Guia do Instituto Aurora", "en-US": "Library: the Instituto Aurora guide" },
+      "action": { "kind": "file", "fileId": "pdf-guia-aurora" }
+    },
+    {
+      "id": "placa-boas-vindas",
+      "kind": "sign",
+      "placement": "floor",
+      "x": -2,
+      "z": 3,
+      "facing": "south",
+      "width": 1.5,
+      "image": "img-boas-vindas",
+      "alt": { "pt-BR": "Boas-vindas: entre e siga em frente", "en-US": "Welcome: come in and go ahead" }
+    },
+    { "id": "quadro-regras", "kind": "board", "wall": "west", "offset": 0, "width": 2.4, "textKey": "items.regras" }
+  ]
+}

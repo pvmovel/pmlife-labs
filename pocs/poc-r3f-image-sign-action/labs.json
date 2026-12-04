@@ -1,0 +1,31 @@
+{
+  "title": "Placa de imagem com ação",
+  "summary": "A marca de uma instituição fictícia numa parede ou em pé no chão de uma sala 3D. A placa pode não fazer nada, abrir um arquivo da biblioteca ou abrir o site da instituição em outra aba, depois de um aviso com o domínio. Tudo funciona pelo teclado (E usa a placa, H abre a ajuda). A imagem vem por upload ou por link; o link é baixado pelo servidor com travas contra SSRF, e a imagem é regravada sem os metadados, com no máximo 1024 px.",
+  "problem": "A instituição quer a própria marca no campus, levando o aluno ao material ou ao site dela. Baixar uma imagem por link no servidor abre a porta para o SSRF (pedir a rede interna por um IP disfarçado, um nome que resolve para dentro ou um redirecionamento), para o tipo falso (um .jpg que é script, um SVG), para a localização de GPS no EXIF e para texturas pesadas demais no celular.",
+  "result": "O link passa por uma lista de regras compartilhada pelo TypeScript e pelo PHP (só https, porta 443, sem IP literal), o nome é resolvido e recusado se qualquer IP for interno, o IP conferido é fixado no curl e cada redirecionamento é conferido de novo; o pedido proibido nunca sai (um DNS e um transporte falsos contam os pedidos). Um servidor https local prova o download de verdade, o corte em 5 MB e a recusa sem confiar no certificado. O GD regrava a imagem (sem EXIF, lado maior em 1024 px, a bomba de pixels recusada), e a cota cresce pelo tamanho regravado, sem sobra no disco quando algo falha. Na tela, a textura é carregada só na sala e liberada ao trocar a imagem; o aviso do site prende o foco e abre com noopener e noreferrer. Um e2e no Chrome anda pelo teclado até cada placa e confere os pixels da marca na tela.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "PHP 8.2",
+    "MySQL 8.4",
+    "SSRF",
+    "GD",
+    "curl",
+    "Clean Architecture",
+    "Acessibilidade",
+    "Teclado",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US81",
+  "date": "2026-12-03",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Ande com WASD até a marca na parede norte e aperte E: o aviso mostra o domínio antes de sair (Esc cancela). A placa da biblioteca, no chão, abre o guia em PDF; a de boas-vindas não oferece nada. H abre a ajuda. No editor abaixo da sala, troque a imagem ou a ação de uma placa, ou use \"Acrescentar placa\" com uma imagem do seu computador (ela fica só no navegador). A demo é só de leitura: o download por link e a regravação são provados no CI. A instituição, as imagens e o site são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # eslint + tsc + testes + verify.php (SSRF, GD e, com SPIKE_MYSQL_*, o banco) + e2e no Chrome headless\nyarn dev      # demo em http://localhost:5173"
+}

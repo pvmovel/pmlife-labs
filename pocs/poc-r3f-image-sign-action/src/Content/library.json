@@ -1,0 +1,9 @@
+{
+  "$comment": "A biblioteca fictícia do 'Instituto Aurora' (no produto, a pasta da instituição com a cota, US62). 'file' é o arquivo em src/Content/samples/ (gerado por scripts/make-samples.mjs), importado pelo Vite com hash no nome.",
+  "files": [
+    { "id": "img-aurora-marca", "kind": "image", "name": "aurora-marca.png", "file": "aurora-marca.png", "width": 1024, "height": 512 },
+    { "id": "img-biblioteca", "kind": "image", "name": "biblioteca.png", "file": "biblioteca.png", "width": 512, "height": 512 },
+    { "id": "img-boas-vindas", "kind": "image", "name": "boas-vindas.png", "file": "boas-vindas.png", "width": 768, "height": 512 },
+    { "id": "pdf-guia-aurora", "kind": "pdf", "name": "Guia do Instituto Aurora.pdf", "file": "guia-aurora.pdf" }
+  ]
+}

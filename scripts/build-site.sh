@@ -39,9 +39,25 @@ for dir in "$ROOT"/pocs/*/ "$ROOT"/spikes/*/ "$ROOT"/benchmarks/*/; do
       mkdir -p "$OUT/catalogo/$name"
       log="$OUT/catalogo/$name/execucao.txt"
       if ! (cd "$dir" && yarn --silent verify) > "$log" 2>&1; then
-        cat "$log"
-        echo "ERRO: yarn verify falhou em $rel" >&2
-        exit 1
+        # No CI, um e2e ou Vitest que depende de tempo às vezes falha no runner compartilhado e passa ao repetir
+        # (o e2e do YouTube e o Vitest do benchmark, em 2026-11 e 2026-12). O item roda UMA segunda vez: se passar,
+        # o build segue com um aviso (::warning::) e a saída da 1ª tentativa no log; se falhar de novo, é defeito.
+        if [ -n "${CI:-}" ]; then
+          cat "$log"
+          echo "::warning::yarn verify falhou em $rel na 1ª tentativa (saída acima); repetindo uma vez"
+          free -m || true
+          if (cd "$dir" && yarn --silent verify) > "$log" 2>&1; then
+            echo "::warning::yarn verify de $rel passou na 2ª tentativa: teste instável, conferir"
+          else
+            cat "$log"
+            echo "ERRO: yarn verify falhou em $rel nas duas tentativas" >&2
+            exit 1
+          fi
+        else
+          cat "$log"
+          echo "ERRO: yarn verify falhou em $rel" >&2
+          exit 1
+        fi
       fi
       clean_output "$dir" < "$log" > "$log.tmp" && mv "$log.tmp" "$log"
       cat "$log"

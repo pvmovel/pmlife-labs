@@ -501,6 +501,19 @@ jobs:
           [ -n "$FW_JS" ] && header "/pocs/poc-r3f-floor-or-wall-totems/dist/${FW_JS}" "immutable" || { echo "::error::não achei o bundle com hash do chão ou parede"; fail=1; }
           FW_3D=$(curl -sS -A "pmlife-labs-smoke" "${FW_BASE}/${FW_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$FW_3D" ] && header "/pocs/poc-r3f-floor-or-wall-totems/dist/assets/${FW_3D}" "immutable" || { echo "::error::o bundle do chão ou parede não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
+          # US82: o tamanho dos quadros na parede (só front). O HTML sem cache; o bundle e o pedaço da sala 3D com hash e
+          # imutáveis; o código-fonte, a sala de exemplo e o fixture da US75 bloqueados.
+          check "/catalogo/poc-r3f-wall-board-sizes/" 200
+          check "/pocs/poc-r3f-wall-board-sizes/dist/" 200
+          header "/pocs/poc-r3f-wall-board-sizes/dist/" "no-cache"
+          check "/pocs/poc-r3f-wall-board-sizes/src/Domain/Room.ts" 403
+          check "/pocs/poc-r3f-wall-board-sizes/src/Content/room.json" 403
+          check "/pocs/poc-r3f-wall-board-sizes/src/tests/fixtures/us75-room.json" 403
+          WB_BASE="${LABS_URL}/pocs/poc-r3f-wall-board-sizes/dist"
+          WB_JS=$(curl -sS -A "pmlife-labs-smoke" "${WB_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$WB_JS" ] && header "/pocs/poc-r3f-wall-board-sizes/dist/${WB_JS}" "immutable" || { echo "::error::não achei o bundle com hash do tamanho dos quadros"; fail=1; }
+          WB_3D=$(curl -sS -A "pmlife-labs-smoke" "${WB_BASE}/${WB_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$WB_3D" ] && header "/pocs/poc-r3f-wall-board-sizes/dist/assets/${WB_3D}" "immutable" || { echo "::error::o bundle do tamanho dos quadros não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

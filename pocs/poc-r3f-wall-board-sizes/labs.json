@@ -1,0 +1,28 @@
+{
+  "title": "Tamanho dos quadros na parede",
+  "summary": "Uma sala de 18 m em que cada quadro da parede tem um tamanho: o pequeno ocupa 3 das 15 partes da parede (cabem 5), o médio 5 (cabem 3) e o grande 15 (a parede inteira). Os tamanhos se misturam, o médio e o grande ficam em 16:9, e a parede da sala cresce até caber o mais alto. O editor recusa a parede cheia (dizendo as partes livres) e o grande na parede da porta, sem gravar nada.",
+  "problem": "Todos os quadros da parede tinham o mesmo tamanho, até 5 por parede. O autor quer destacar um vídeo ou a marca da instituição ocupando a parede inteira, ou 3 quadros maiores, sem quebrar os documentos publicados nem zerar o progresso de ninguém, e sem cortar a tela de um vídeo grande numa parede de 3 m.",
+  "result": "Um campo opcional (size) em todo objeto de parede: sem ele, vale o pequeno, e o limite de antes (5 por parede) sai da mesma conta. A regra fica no domínio, em TypeScript puro e com números inteiros: cada tamanho ocupa N partes e tem N − 1 de largura (na parede de 18 m, 2,4 m, que é o quadro de antes, 4,8 m e 16,8 m), a soma por parede não passa de 15, e a porta continua conferida pela geometria. A altura vem do tamanho (16:9 da largura), e a parede sobe até o topo do mais alto, com uma verga sobre a porta. Os testes de domínio e de tela e um e2e no Chrome, que mede o 3D no grafo do three.js (a largura, a base e o topo de cada quadro e a altura da parede), provam os cenários.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Clean Architecture",
+    "Editor do mundo",
+    "Validação",
+    "Acessibilidade",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US82",
+  "date": "2026-12-06",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "A parede norte tem o totem grande (ande até ele com WASD e aperte E), a leste 3 médios e a oeste 1 médio e 3 pequenos. No editor abaixo da sala, troque o tamanho do \"Aviso\" para médio e publique; troque para grande e veja a recusa na parede da porta; troque a \"Aula magna\" para pequeno e veja as paredes descerem. \"Acrescentar quadro\" médio na parede leste mostra a parede cheia. O curso e os textos são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

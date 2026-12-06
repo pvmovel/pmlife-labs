@@ -6,7 +6,7 @@
   "page": {
     "eyebrow": "PoC · tamanho dos quadros",
     "title": "Escolha o tamanho de cada quadro da parede",
-    "lead": "Uma sala de um curso fictício com paredes de 18 m. Cada parede tem 15 partes: o quadro pequeno ocupa 3 (cabem 5), o médio 5 (cabem 3) e o grande 15 (a parede inteira). Os tamanhos se misturam, e a soma não passa de 15. O médio e o grande ficam em 16:9, e a parede da sala cresce até caber o mais alto. Mude no editor abaixo e publique: a sala só muda se não tiver problema.",
+    "lead": "Uma sala de um curso fictício com paredes de 18 m. Cada parede tem 15 partes: o quadro pequeno ocupa 3 (cabem 5), o médio 5 (cabem 3) e o grande 15 (a parede inteira). Os tamanhos se misturam, e a soma não passa de 15. O médio e o grande ficam em 16:9, e a parede da sala cresce até caber o mais alto. Mude no editor abaixo e publique: a sala só muda se não tiver problema. As placas de imagem mostram a imagem sem deformar, e a altura das paredes pode ser escolhida (de 3 a 12 m): a câmera se afasta para mostrar a parede inteira.",
     "language": "Idioma",
     "loading": "Carregando a sala 3D…",
     "sceneLabel": "Sala 3D de {size} m com paredes de {height} m, {walls} objetos nas paredes e {floor} no chão: {titles}.",
@@ -35,7 +35,10 @@
     "metas": "Metas da semana: duas missões",
     "aviso": "Aviso: a prova abre na segunda",
     "boasVindas": "Boas-vindas! Comece pela aula magna",
-    "novo": "Quadro novo"
+    "novo": "Quadro novo",
+    "placaRetrato": "Placa: o pôster em pé (imagem 600 × 900)",
+    "placaFaixa": "Placa: a faixa deitada (imagem 1024 × 256)",
+    "novaPlaca": "Placa nova"
   },
   "hud": {
     "watch": "Assistir",
@@ -60,7 +63,8 @@
     "item": "Objeto",
     "kinds": {
       "board": "quadro",
-      "totem": "totem de vídeo"
+      "totem": "totem de vídeo",
+      "sign": "placa de imagem"
     },
     "placement": "Onde fica",
     "wall": "Na parede",
@@ -101,7 +105,11 @@
       "FLOOR_ITEM_BLOCKS_DOOR": "{item} está no corredor da porta",
       "FLOOR_ITEMS_OVERLAP": "{item} está sobre uma mesa ou outro objeto do chão",
       "FLOOR_ITEM_BLOCKS_PATH": "{item} fecha a passagem até {target}",
-      "SIZE_ON_FLOOR": "{item} está no chão: o tamanho só vale na parede"
+      "SIZE_ON_FLOOR": "{item} está no chão: o tamanho só vale na parede",
+      "SIGN_IMAGE_MISSING": "{item} precisa de uma imagem",
+      "HEIGHT_NOT_ALLOWED": "{item}: a altura só vale para a placa de imagem na parede",
+      "SIGN_HEIGHT_INVALID": "{item}: a altura da placa vai de 0,3 a 11 m",
+      "WALL_HEIGHT_INVALID": "a altura das paredes vai de 3 a 12 m"
     },
     "size": "Tamanho",
     "sizes": {
@@ -110,7 +118,17 @@
       "large": "grande (a parede inteira)"
     },
     "addSize": "Tamanho",
-    "height": "Altura das paredes: {height} m"
+    "height": "Altura das paredes: {height} m",
+    "image": "Imagem",
+    "images": {
+      "portrait": "pôster em pé (600 × 900)",
+      "strip": "faixa deitada (1024 × 256)"
+    },
+    "signHeight": "Altura da placa (m; vazio = a da imagem)",
+    "wallHeightInput": "Altura das paredes (m, de 3 a 12; vazio = 3)",
+    "wallHeightHint": "A parede usa a maior entre a escolhida e a que cabe o objeto mais alto: nada fica cortado.",
+    "addSign": "Acrescentar placa de imagem",
+    "signAdded": "Placa acrescentada na parede {wall}."
   },
   "joystick": {
     "label": "Joystick: arraste para andar e girar"

@@ -2,7 +2,10 @@
 // documento do produto. Todo objeto de parede ganha um campo opcional `size`: pequeno, médio ou grande. A parede tem 15
 // partes, e cada tamanho ocupa 3, 5 ou 15 delas; a soma não passa de 15, e os tamanhos se misturam. Sem o campo, vale
 // o pequeno: 5 por parede, o limite de antes, e os documentos publicados continuam iguais. O médio e o grande ficam em
-// 16:9 da largura, e a parede da sala cresce até caber o mais alto (decisão do Pablo, 2026-12-06). TypeScript puro.
+// 16:9 da largura, e a parede da sala cresce até caber o mais alto (decisão do Pablo, 2026-12-06). Complemento
+// (pedido do Pablo, 2026-12-06): a placa de imagem, que nunca deforma a imagem (ela cabe na moldura com a proporção do
+// arquivo), com uma altura opcional escolhida no editor; e a altura das paredes da sala, também escolhida no editor (a
+// parede usa a maior entre a escolhida e a que cabe o objeto mais alto). TypeScript puro.
 import type { Building, Campus } from './Campus';
 import { DEFAULT_MOVEMENT } from './Movement';
 import { VIDEO_ID } from './YouTube';
@@ -11,12 +14,15 @@ export const WALLS = ['north', 'east', 'south', 'west'] as const;
 /** Uma parede da sala (a porta fica sempre na sul, +z). No chão, é também para onde a frente do objeto olha. */
 export type Wall = (typeof WALLS)[number];
 export type Placement = 'wall' | 'floor';
-export type ItemKind = 'board' | 'totem';
+export type ItemKind = 'board' | 'totem' | 'sign';
+/** As imagens de exemplo da placa (no produto, um arquivo da biblioteca do curso). */
+export const SIGN_IMAGES = ['portrait', 'strip'] as const;
+export type SignImage = (typeof SIGN_IMAGES)[number];
 export const SIZES = ['small', 'medium', 'large'] as const;
 /** O tamanho de um objeto de parede (US82). */
 export type ItemSize = (typeof SIZES)[number];
 
-/** Um objeto da sala: o quadro de texto (no chão, a placa de aviso) ou o totem de vídeo. */
+/** Um objeto da sala: o quadro de texto (no chão, a placa de aviso), o totem de vídeo ou a placa de imagem. */
 export interface RoomItem {
   readonly id: string;
   readonly kind: ItemKind;
@@ -39,6 +45,13 @@ export interface RoomItem {
   readonly facing?: Wall;
   /** Totem: o ID do vídeo (11 caracteres), nunca o link. */
   readonly videoId?: string;
+  /** Placa: a imagem. */
+  readonly image?: SignImage;
+  /**
+   * Placa na parede: a altura da moldura, em metros (a imagem cabe dentro dela, sem deformar). Sem o campo, a pequena
+   * fica com a altura da imagem (até 1,5 m, centrada em 1,6 m) e a média e a grande, em 16:9 da largura.
+   */
+  readonly height?: number;
 }
 
 /** Uma estação da sala (a mesa de uma missão): é obstáculo e alvo, como no produto. */
@@ -53,6 +66,8 @@ export interface Station {
 export interface Room {
   readonly halfSize: number;
   readonly doorX: number;
+  /** A altura das paredes escolhida no editor, de 3 a 12 m; sem o campo, 3 m. A parede sobe mais se um objeto pedir. */
+  readonly wallHeight?: number;
   readonly stations: readonly Station[];
   readonly items: readonly RoomItem[];
 }
@@ -75,10 +90,14 @@ export const WALL_PARTS = 15;
 export const SIZE_PARTS: Readonly<Record<ItemSize, number>> = { small: 3, medium: 5, large: 15 };
 /** A altura mínima da parede (a de sempre), em metros. */
 export const WALL_HEIGHT_MIN = 3;
+/** A maior altura de parede que o editor aceita, em metros. */
+export const WALL_HEIGHT_MAX = 12;
+/** A menor altura de placa que o editor aceita, em metros. */
+export const SIGN_HEIGHT_MIN = 0.3;
 /** O espaço livre acima do objeto mais alto, em metros. */
 const WALL_HEADROOM = 0.4;
 /** A altura do quadro e do totem pequenos (os de antes) e o centro deles na parede. */
-export const SMALL_HEIGHT: Readonly<Record<ItemKind, number>> = { board: 1.2, totem: 1.5 };
+export const SMALL_HEIGHT: Readonly<Record<ItemKind, number>> = { board: 1.2, totem: 1.5, sign: 1.5 };
 const SMALL_CENTER_Y = 1.6;
 /** A base do médio e do grande, em metros acima do chão: o avatar vê a tela inteira de perto. */
 const BIG_BOTTOM = 0.6;
@@ -102,10 +121,26 @@ export const partLength = (halfSize: number): number => (2 * halfSize) / WALL_PA
  * médio 4,8 m e o grande 16,8 m (a parede inteira, com 60 cm em cada canto). Em centímetros inteiros.
  */
 export const sizeWidth = (halfSize: number, size: ItemSize): number => Math.round((SIZE_PARTS[size] - 1) * partLength(halfSize) * 100) / 100;
-/** A altura de um objeto de parede: o pequeno, a de antes; o médio e o grande, 16:9 da largura (o vídeo não fica cortado). */
-export const itemHeight = (item: RoomItem): number => (sizeOf(item) === 'small' ? SMALL_HEIGHT[item.kind] : Math.round(((item.width * 9) / 16) * 100) / 100);
-/** A altura do centro de um objeto de parede. */
-export const itemCenterY = (item: RoomItem): number => (sizeOf(item) === 'small' ? SMALL_CENTER_Y : BIG_BOTTOM + itemHeight(item) / 2);
+/** A placa com a altura escolhida no editor (só na parede). */
+const tallSign = (item: RoomItem): boolean => item.kind === 'sign' && item.height !== undefined;
+/**
+ * A altura de um objeto de parede: a placa com altura, a escolhida; o pequeno, a de antes (a placa pequena, no máximo
+ * 1,5 m); o médio e o grande, 16:9 da largura (o vídeo não fica cortado).
+ */
+export const itemHeight = (item: RoomItem): number =>
+  tallSign(item) ? (item.height as number) : sizeOf(item) === 'small' ? SMALL_HEIGHT[item.kind] : Math.round(((item.width * 9) / 16) * 100) / 100;
+/** A altura do centro de um objeto de parede: o pequeno sem altura escolhida, em 1,6 m; os outros, com a base em 0,6 m. */
+export const itemCenterY = (item: RoomItem): number => (sizeOf(item) === 'small' && !tallSign(item) ? SMALL_CENTER_Y : BIG_BOTTOM + itemHeight(item) / 2);
+
+/**
+ * A imagem dentro da moldura, sem deformar: o maior tamanho com a proporção da imagem (altura/largura) que cabe em
+ * `boxWidth` × `boxHeight`. A imagem em pé numa placa larga fica com a altura toda e a largura menor; a deitada, o
+ * contrário. Nunca estica.
+ */
+export function signFit(boxWidth: number, boxHeight: number, aspect: number): { width: number; height: number } {
+  const height = Math.min(boxWidth * aspect, boxHeight);
+  return { width: height / aspect, height };
+}
 /**
  * A altura das paredes da sala (US82): a de sempre (3 m), ou a que cabe o objeto de parede mais alto com uma folga
  * (decisão do Pablo, 2026-12-06: a parede cresce, em vez de o vídeo grande ficar pequeno no meio de um painel).
@@ -113,8 +148,12 @@ export const itemCenterY = (item: RoomItem): number => (sizeOf(item) === 'small'
 export function wallHeight(room: Room): number {
   const top = Math.max(0, ...room.items.filter((i) => placementOf(i) === 'wall').map((i) => itemCenterY(i) + itemHeight(i) / 2));
   // Em décimos de metro, para cima; o arredondamento antes do ceil evita que 3,7 vire 3,8 pelo ponto flutuante.
-  return Math.max(WALL_HEIGHT_MIN, Math.ceil(Math.round((top + WALL_HEADROOM) * 1000) / 100) / 10);
+  const needed = Math.ceil(Math.round((top + WALL_HEADROOM) * 1000) / 100) / 10;
+  // A escolhida no editor (complemento, 2026-12-06) só sobe a parede: um objeto mais alto nunca fica cortado.
+  return Math.max(WALL_HEIGHT_MIN, room.wallHeight ?? WALL_HEIGHT_MIN, needed);
 }
+/** A maior altura de placa que cabe numa parede de até 12 m, com a base em 0,6 m e a folga de cima. */
+export const SIGN_HEIGHT_MAX = Math.round((WALL_HEIGHT_MAX - BIG_BOTTOM - WALL_HEADROOM) * 10) / 10;
 /** As partes já usadas em cada parede. */
 export function wallParts(room: Room): Record<Wall, number> {
   const out: Record<Wall, number> = { north: 0, east: 0, south: 0, west: 0 };
@@ -183,12 +222,16 @@ export type ProblemCode =
   | 'WALL_PARTS_FULL'
   | 'WIDTH_OVER_SIZE'
   | 'SIZE_ON_FLOOR'
+  | 'SIGN_IMAGE_MISSING'
+  | 'HEIGHT_NOT_ALLOWED'
+  | 'SIGN_HEIGHT_INVALID'
+  | 'WALL_HEIGHT_INVALID'
   | 'FLOOR_ITEM_OUTSIDE'
   | 'FLOOR_ITEM_BLOCKS_DOOR'
   | 'FLOOR_ITEMS_OVERLAP'
   | 'FLOOR_ITEM_BLOCKS_PATH';
 
-/** Um problema da sala: código estável (a tela traduz), o objeto apontado e, quando ajuda, a parede ou o alvo. */
+/** Um problema da sala: código estável (a tela traduz), o objeto apontado ("room" para a sala) e, quando ajuda, a parede ou o alvo. */
 export interface RoomProblem {
   readonly code: ProblemCode;
   readonly itemId: string;
@@ -272,11 +315,16 @@ export function roomProblems(room: Room): RoomProblem[] {
   const floorBoxes: { id: string; box: Box }[] = [];
   const stations = room.stations.map(stationBox);
   const corridor = doorCorridor(room);
+  if (room.wallHeight !== undefined && !(room.wallHeight >= WALL_HEIGHT_MIN && room.wallHeight <= WALL_HEIGHT_MAX)) add('WALL_HEIGHT_INVALID', 'room');
   room.items.forEach((it, i) => {
     if (seen.has(it.id)) add('ID_DUPLICATE', it.id);
     seen.add(it.id);
     if (i >= ITEMS_PER_ROOM) add('ITEMS_TOO_MANY', it.id);
     if (it.kind === 'totem' && !VIDEO_ID.test(it.videoId ?? '')) add('VIDEO_ID_INVALID', it.id);
+    if (it.kind === 'sign' && !SIGN_IMAGES.includes(it.image as SignImage)) add('SIGN_IMAGE_MISSING', it.id);
+    // A altura escolhida é só da placa na parede: no chão, a placa fica no poste, na altura de sempre.
+    if (it.height !== undefined && (it.kind !== 'sign' || placementOf(it) === 'floor')) add('HEIGHT_NOT_ALLOWED', it.id);
+    else if (it.height !== undefined && !(it.height >= SIGN_HEIGHT_MIN && it.height <= SIGN_HEIGHT_MAX)) add('SIGN_HEIGHT_INVALID', it.id);
     if (!(it.width > 0)) {
       add('SIZE_NOT_POSITIVE', it.id);
       return;
@@ -341,7 +389,7 @@ export function roomAsCampus(room: Room): Campus {
       ...room.stations.map((s) => asBuilding(`station:${s.id}`, s.labelKey, stationBox(s), s.size[1])),
       ...room.items.flatMap((it) => {
         const floor = placementOf(it) === 'floor';
-        if (it.kind === 'board') return floor ? [asBuilding(`sign:${it.id}`, it.textKey, floorBox(it), 1.4)] : [];
+        if (it.kind === 'board' || it.kind === 'sign') return floor ? [asBuilding(`sign:${it.id}`, it.textKey, floorBox(it), 1.4)] : [];
         return [asBuilding(it.id, it.textKey, floor ? floorBox(it) : wallTotemBox(room.halfSize, it), 2, TOTEM_RADIUS)];
       }),
     ],
@@ -369,7 +417,7 @@ export const replaceItem = (room: Room, item: RoomItem): Room => ({ ...room, ite
  */
 export function movePlacement(item: RoomItem, placement: Placement): RoomItem {
   // Só o que todo objeto tem: a posição de antes não vai junto (o documento nunca guarda as duas).
-  const rest: RoomItem = { id: item.id, kind: item.kind, textKey: item.textKey, width: item.width, ...(item.videoId !== undefined ? { videoId: item.videoId } : {}) };
+  const rest: RoomItem = { id: item.id, kind: item.kind, textKey: item.textKey, width: item.width, ...(item.videoId !== undefined ? { videoId: item.videoId } : {}), ...(item.image !== undefined ? { image: item.image } : {}) };
   return placement === 'floor' ? { ...rest, placement: 'floor', x: 0, z: 0, facing: 'south' } : { ...rest, wall: 'north', offset: 0 };
 }
 
@@ -401,7 +449,8 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
  * problema falham ao abrir a página, com o campo ou o código.
  */
 export function toRoom(raw: unknown): Room {
-  const r = raw as { halfSize?: unknown; doorX?: unknown; stations?: unknown; items?: unknown };
+  const r = raw as { halfSize?: unknown; doorX?: unknown; wallHeight?: unknown; stations?: unknown; items?: unknown };
+  if (r.wallHeight !== undefined && !isNum(r.wallHeight)) throw new Error('room: wallHeight precisa ser um número');
   if (!isNum(r.halfSize) || r.halfSize < 3 || r.halfSize > 15) throw new Error('room: halfSize precisa estar entre 3 e 15');
   if (!isNum(r.doorX) || Math.abs(r.doorX) > r.halfSize - DOOR_HALF_WIDTH - 0.5) throw new Error('room: a porta precisa caber na parede sul');
   if (!Array.isArray(r.stations) || !Array.isArray(r.items)) throw new Error('room: stations e items precisam ser listas');
@@ -415,10 +464,19 @@ export function toRoom(raw: unknown): Room {
   });
   const items = (r.items as Record<string, unknown>[]).map((t, i): RoomItem => {
     const at = `room.items[${i}]`;
-    if (typeof t.id !== 'string' || (t.kind !== 'board' && t.kind !== 'totem') || typeof t.textKey !== 'string' || !isNum(t.width)) throw new Error(`${at}: id, kind (board ou totem), textKey e width`);
+    if (typeof t.id !== 'string' || (t.kind !== 'board' && t.kind !== 'totem' && t.kind !== 'sign') || typeof t.textKey !== 'string' || !isNum(t.width)) throw new Error(`${at}: id, kind (board, totem ou sign), textKey e width`);
+    if (t.height !== undefined && !isNum(t.height)) throw new Error(`${at}: height precisa ser um número`);
     if (t.placement !== undefined && t.placement !== 'wall' && t.placement !== 'floor') throw new Error(`${at}: placement precisa ser wall ou floor`);
     if (t.size !== undefined && !SIZES.includes(t.size as ItemSize)) throw new Error(`${at}: size precisa ser small, medium ou large`);
-    const base = { id: t.id, kind: t.kind as ItemKind, textKey: t.textKey, width: t.width, ...(t.kind === 'totem' ? { videoId: String(t.videoId ?? '') } : {}) };
+    const base = {
+      id: t.id,
+      kind: t.kind as ItemKind,
+      textKey: t.textKey,
+      width: t.width,
+      ...(t.kind === 'totem' ? { videoId: String(t.videoId ?? '') } : {}),
+      ...(t.kind === 'sign' ? { image: t.image as SignImage } : {}),
+      ...(t.height !== undefined ? { height: t.height as number } : {}),
+    };
     if (t.placement === 'floor') {
       if (t.size !== undefined) throw new Error(`${at}: o tamanho só vale na parede`);
       if (!isNum(t.x) || !isNum(t.z) || !WALLS.includes(t.facing as Wall)) throw new Error(`${at}: no chão, x, z e facing`);
@@ -427,7 +485,7 @@ export function toRoom(raw: unknown): Room {
     if (!WALLS.includes(t.wall as Wall) || !isNum(t.offset)) throw new Error(`${at}: na parede, wall e offset`);
     return { ...base, ...(t.placement === 'wall' ? { placement: 'wall' as const } : {}), ...(t.size !== undefined ? { size: t.size as ItemSize } : {}), wall: t.wall as Wall, offset: t.offset };
   });
-  const room: Room = { halfSize: r.halfSize, doorX: r.doorX, stations, items };
+  const room: Room = { halfSize: r.halfSize, doorX: r.doorX, ...(r.wallHeight !== undefined ? { wallHeight: r.wallHeight as number } : {}), stations, items };
   const problems = roomProblems(room);
   if (problems.length > 0) throw new Error(`room: ${problems.map((p) => `${p.code}@${p.itemId}`).join('; ')}`);
   return room;

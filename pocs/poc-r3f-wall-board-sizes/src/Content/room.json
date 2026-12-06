@@ -1,5 +1,5 @@
 {
-  "$comment": "Uma sala de exemplo, fictícia (US82): paredes de 18 m (15 partes de 1,2 m; o pequeno tem 2,4 m, o médio 4,8 m e o grande 16,8 m) e a porta perto do canto. Norte: 1 totem grande, a parede inteira (15 partes). Leste: 3 quadros médios (15). Oeste: 1 médio e 3 pequenos (14). Sul (a da porta): um totem de antes, sem o tamanho (vale o pequeno), e um quadro pequeno. A placa de aviso fica no chão, sem tamanho.",
+  "$comment": "Uma sala de exemplo, fictícia (US82): paredes de 18 m (15 partes de 1,2 m; o pequeno tem 2,4 m, o médio 4,8 m e o grande 16,8 m) e a porta perto do canto. Norte: 1 totem grande, a parede inteira (15 partes). Leste: 3 quadros médios (15). Oeste: 1 médio e 3 pequenos (14). Sul (a da porta): um totem de antes, sem o tamanho (vale o pequeno), e um quadro pequeno. A placa de aviso fica no chão, sem tamanho. Complemento (2026-12-06): duas placas de imagem pequenas: na oeste, no lugar de um quadro, a imagem em pé com 2,5 m de altura escolhida (a moldura é o retângulo, e a imagem fica no meio, sem deformar); na sul, a faixa deitada sem altura (a moldura abraça a imagem). A altura das paredes pode ser escolhida no editor (de 3 a 12 m).",
   "halfSize": 9,
   "doorX": -6.5,
   "stations": [
@@ -14,9 +14,10 @@
     {"id": "quadro-mapa", "kind": "board", "size": "medium", "wall": "west", "offset": -6, "width": 4.8, "textKey": "items.mapa"},
     {"id": "quadro-regras", "kind": "board", "size": "small", "wall": "west", "offset": -2, "width": 2.4, "textKey": "items.regras"},
     {"id": "quadro-agenda", "kind": "board", "size": "small", "wall": "west", "offset": 1.2, "width": 2.4, "textKey": "items.agenda"},
-    {"id": "quadro-metas", "kind": "board", "size": "small", "wall": "west", "offset": 4.4, "width": 2.4, "textKey": "items.metas"},
+    {"id": "placa-retrato", "kind": "sign", "size": "small", "wall": "west", "offset": 4.4, "width": 2.4, "image": "portrait", "height": 2.5, "textKey": "items.placaRetrato"},
     {"id": "aula-2", "kind": "totem", "wall": "south", "offset": -3, "width": 2.4, "videoId": "M7lc1UVf-VE", "textKey": "items.aula2"},
     {"id": "quadro-aviso", "kind": "board", "size": "small", "wall": "south", "offset": 1, "width": 2.4, "textKey": "items.aviso"},
+    {"id": "placa-faixa", "kind": "sign", "size": "small", "wall": "south", "offset": 7.6, "width": 2.4, "image": "strip", "textKey": "items.placaFaixa"},
     {"id": "placa-boas-vindas", "kind": "board", "placement": "floor", "x": -2, "z": 5, "facing": "south", "width": 1.6, "textKey": "items.boasVindas"}
   ]
 }

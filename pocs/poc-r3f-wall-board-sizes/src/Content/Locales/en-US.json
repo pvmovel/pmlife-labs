@@ -6,7 +6,7 @@
   "page": {
     "eyebrow": "PoC · board sizes",
     "title": "Choose the size of each wall board",
-    "lead": "A room from a fictional course with 18 m walls. Each wall has 15 parts: a small board takes 3 (5 fit), a medium one 5 (3 fit) and a large one 15 (the whole wall). Sizes mix, and the sum never goes over 15. Medium and large boards are 16:9, and the room walls grow to fit the tallest one. Change it in the editor below and publish: the room only changes if there is no problem.",
+    "lead": "A room from a fictional course with 18 m walls. Each wall has 15 parts: a small board takes 3 (5 fit), a medium one 5 (3 fit) and a large one 15 (the whole wall). Sizes mix, and the sum never goes over 15. Medium and large boards are 16:9, and the room walls grow to fit the tallest one. Change it in the editor below and publish: the room only changes if there is no problem. Image signs show the picture without stretching it, and the wall height can be chosen (3 to 12 m): the camera moves back to show the whole wall.",
     "language": "Language",
     "loading": "Loading the 3D room…",
     "sceneLabel": "3D room of {size} m with {height} m walls, {walls} items on the walls and {floor} on the floor: {titles}.",
@@ -35,7 +35,10 @@
     "metas": "Goals of the week: two missions",
     "aviso": "Notice: the test opens on Monday",
     "boasVindas": "Welcome! Start with the keynote",
-    "novo": "New board"
+    "novo": "New board",
+    "placaRetrato": "Sign: the portrait poster (600 × 900 image)",
+    "placaFaixa": "Sign: the wide strip (1024 × 256 image)",
+    "novaPlaca": "New sign"
   },
   "hud": {
     "watch": "Watch",
@@ -60,7 +63,8 @@
     "item": "Object",
     "kinds": {
       "board": "board",
-      "totem": "video totem"
+      "totem": "video totem",
+      "sign": "image sign"
     },
     "placement": "Where it goes",
     "wall": "On the wall",
@@ -101,7 +105,11 @@
       "FLOOR_ITEM_BLOCKS_DOOR": "{item} is in the door corridor",
       "FLOOR_ITEMS_OVERLAP": "{item} is on a desk or another floor object",
       "FLOOR_ITEM_BLOCKS_PATH": "{item} blocks the way to {target}",
-      "SIZE_ON_FLOOR": "{item} is on the floor: the size only applies to walls"
+      "SIZE_ON_FLOOR": "{item} is on the floor: the size only applies to walls",
+      "SIGN_IMAGE_MISSING": "{item} needs an image",
+      "HEIGHT_NOT_ALLOWED": "{item}: the height only applies to an image sign on a wall",
+      "SIGN_HEIGHT_INVALID": "{item}: the sign height goes from 0.3 to 11 m",
+      "WALL_HEIGHT_INVALID": "the wall height goes from 3 to 12 m"
     },
     "size": "Size",
     "sizes": {
@@ -110,7 +118,17 @@
       "large": "large (the whole wall)"
     },
     "addSize": "Size",
-    "height": "Wall height: {height} m"
+    "height": "Wall height: {height} m",
+    "image": "Image",
+    "images": {
+      "portrait": "portrait poster (600 × 900)",
+      "strip": "wide strip (1024 × 256)"
+    },
+    "signHeight": "Sign height (m; empty = the image's)",
+    "wallHeightInput": "Wall height (m, 3 to 12; empty = 3)",
+    "wallHeightHint": "The wall uses the larger of the chosen height and the one that fits the tallest object: nothing gets cut off.",
+    "addSign": "Add image sign",
+    "signAdded": "Sign added on the {wall} wall."
   },
   "joystick": {
     "label": "Joystick: drag to walk and turn"

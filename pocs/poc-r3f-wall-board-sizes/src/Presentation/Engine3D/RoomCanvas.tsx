@@ -1,13 +1,13 @@
-// A sala 3D com os objetos na parede ou no chão (US75) e as paredes na altura do quadro mais alto (US82), carregada com React.lazy num chunk próprio. A sala vem do dado
+// A sala 3D com os objetos na parede ou no chão (US75) e as paredes na altura do quadro mais alto (US82), carregada com React.lazy num chunk próprio. A câmera do avatar se adapta à altura da parede (complemento, 2026-12-06). A sala vem do dado
 // (src/Content/room.json) e do editor: o domínio a converte num mini-campus, e o avatar, a colisão, a proximidade e a
 // câmera são os da sala do produto. Com o vídeo aberto, o Canvas para de desenhar (frameloop "never"): o vídeo usa a CPU e a bateria
 // sozinho, e o avatar volta no mesmo lugar.
 import { Suspense, useEffect, useRef, type MutableRefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { KeyboardControls } from '@react-three/drei';
-import { cameraTarget } from '../../Domain/FollowCamera';
+import { cameraTarget, frontWallDistance, ROOM_FOV } from '../../Domain/FollowCamera';
 import type { AvatarState, MoveInput } from '../../Domain/Movement';
-import { Box3, type Mesh, type BoxGeometry } from 'three';
+import { Box3, Vector3, type Mesh, type BoxGeometry, type PlaneGeometry } from 'three';
 import { DOOR_HALF_WIDTH, roomAsCampus, WALL_HEIGHT_MIN, WALL_THICKNESS, wallHeight, type Room } from '../../Domain/Room';
 import { KEY_MAP } from './controls';
 import { KeyboardAvatar } from './KeyboardAvatar';
@@ -40,6 +40,13 @@ declare global {
     __boxes?: Record<string, { minY: number; maxY: number; width: number }>;
     /** O avatar no último quadro (o e2e usa para virar na direção de um alvo). */
     __avatar?: AvatarState;
+    /**
+     * Onde aparecem na tela (de −1, embaixo, a 1, em cima) o topo e a base da parede da frente do avatar e os pés e a
+     * cabeça dele, a cada quadro: o e2e confere que a parede alta cabe inteira na câmera (complemento da US82).
+     */
+    __view?: { wallTop: number; wallBottom: number; feet: number; head: number; toWall: number };
+    /** A imagem de cada placa desenhada: a proporção desenhada (altura/largura), a do arquivo e a moldura. */
+    __signs?: Record<string, { drawnAspect: number; imageAspect: number; width: number; height: number; frameHeight: number; minY: number; maxY: number }>;
   }
 }
 
@@ -49,20 +56,40 @@ function FrameCounter({ onFrame }: { onFrame?: () => void }) {
 }
 
 /** Publica os objetos que a cena montou, lendo o grafo do three.js, e a posição do avatar. */
-function SceneProbe({ stateRef }: { stateRef: MutableRefObject<AvatarState> }) {
+function SceneProbe({ stateRef, room }: { stateRef: MutableRefObject<AvatarState>; room: Room }) {
   const seen = useRef('');
-  useFrame(({ scene }) => {
+  useFrame(({ scene, camera }) => {
     window.__avatar = stateRef.current;
+    const a = stateRef.current;
+    const toWall = frontWallDistance(a, room.halfSize - WALL_THICKNESS / 2);
+    const wx = a.x + Math.sin(a.heading) * toWall;
+    const wz = a.z + Math.cos(a.heading) * toWall;
+    const y = (x: number, h: number, z: number) => new Vector3(x, h, z).project(camera).y;
+    window.__view = { wallTop: y(wx, wallHeight(room), wz), wallBottom: y(wx, 0, wz), feet: y(a.x, 0, a.z), head: y(a.x, 1.8, a.z), toWall };
+    // As placas, a cada quadro: a imagem carrega depois, e a altura muda no editor sem mudar o nome do objeto.
+    const signs: NonNullable<Window['__signs']> = {};
+    for (const it of room.items.filter((i) => i.kind === 'sign')) {
+      const g = scene.getObjectByName(`item:${it.id}:${(it.placement ?? 'wall') === 'floor' ? 'floor' : `wall:${it.size ?? 'small'}`}`);
+      const img = g?.getObjectByName('imagem') as Mesh<PlaneGeometry> | undefined;
+      const frame = g?.getObjectByName('painel') as Mesh<BoxGeometry> | undefined;
+      if (!img || !frame) continue;
+      g!.updateWorldMatrix(true, true);
+      const box = new Box3().setFromObject(frame);
+      const { width, height } = img.geometry.parameters;
+      signs[it.id] = { drawnAspect: height / width, imageAspect: frame.userData.imageAspect as number, width, height, frameHeight: frame.geometry.parameters.height, minY: box.min.y, maxY: box.max.y };
+    }
+    window.__signs = signs;
     const names: string[] = [];
     scene.traverse((o) => {
       if (o.name.startsWith('item:')) names.push(o.name.slice('item:'.length));
     });
-    const key = names.sort().join(',');
+    // O e2e confere o 3D de verdade (US82): a altura da parede e a caixa de cada objeto, lidas do grafo do three.js. A
+    // altura entra na chave: escolhida no editor, ela muda sem mudar o nome de nenhum objeto.
+    const north = scene.getObjectByName('parede-norte') as Mesh<BoxGeometry> | undefined;
+    const key = `${names.sort().join(',')}|${north?.geometry.parameters.height ?? 0}`;
     if (key !== seen.current) {
       seen.current = key;
       window.__items = names;
-      // O e2e confere o 3D de verdade (US82): a altura da parede e a caixa de cada objeto, lidas do grafo do three.js.
-      const north = scene.getObjectByName('parede-norte') as Mesh<BoxGeometry> | undefined;
       window.__wallHeight = north?.geometry.parameters.height ?? 0;
       const boxes: Record<string, { minY: number; maxY: number; width: number }> = {};
       scene.traverse((o) => {
@@ -122,7 +149,7 @@ export default function RoomCanvas({ room, labelOf, ariaLabel, paused, nearbyId,
         shadows
         dpr={[1, 2]}
         frameloop={paused ? 'never' : 'always'}
-        camera={{ position: [start.x, start.y, Math.min(start.z, bounds)], fov: 60 }}
+        camera={{ position: [start.x, start.y, Math.min(start.z, bounds)], fov: ROOM_FOV }}
         role="img"
         aria-label={ariaLabel}
       >
@@ -140,9 +167,9 @@ export default function RoomCanvas({ room, labelOf, ariaLabel, paused, nearbyId,
         </Suspense>
         <KeyboardAvatar campus={campus} active={!paused} stateRef={stateRef} touchInput={touchInput} />
         <ProximityTrigger campus={campus} stateRef={stateRef} onChange={onNearbyChange} />
-        <ThirdPersonCamera stateRef={stateRef} bounds={bounds} />
+        <ThirdPersonCamera stateRef={stateRef} bounds={bounds} wallHeight={wallHeight(room)} halfSize={room.halfSize} />
         <FrameCounter onFrame={onFrame} />
-        <SceneProbe stateRef={stateRef} />
+        <SceneProbe stateRef={stateRef} room={room} />
       </Canvas>
     </KeyboardControls>
   );

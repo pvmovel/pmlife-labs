@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PoC: o tamanho dos quadros na parede (US82) — pequeno, médio ou grande numa conta de 15 partes por parede, o médio e o grande em 16:9 e a parede da sala que cresce até caber o mais alto, sobre a sala da US75",
+  "description": "PoC: o tamanho dos quadros na parede (US82) — pequeno, médio ou grande numa conta de 15 partes por parede, o médio e o grande em 16:9 e a parede da sala que cresce até caber o mais alto, sobre a sala da US75; com a placa de imagem sem deformar, a altura das paredes escolhida e a câmera que mostra a parede inteira",
   "engines": {
     "node": ">=20"
   },

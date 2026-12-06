@@ -58,7 +58,8 @@ describe('US82: o tamanho dos quadros da parede', () => {
 
   it('a sala de exemplo é válida: a norte com 1 grande, a leste com 3 médios, a oeste com 1 médio e 3 pequenos', () => {
     expect(codes(SAMPLE)).toEqual([]);
-    expect(wallParts(SAMPLE)).toEqual({ north: 15, east: 15, west: 14, south: 6 });
+    // A oeste: o médio, 2 quadros e a placa em pé; a sul: o totem de antes, o quadro e a faixa (complemento).
+    expect(wallParts(SAMPLE)).toEqual({ north: 15, east: 15, west: 14, south: 9 });
   });
 
   it('Gherkin "Três médios numa parede": cabem; o quarto é recusado com as partes livres', () => {

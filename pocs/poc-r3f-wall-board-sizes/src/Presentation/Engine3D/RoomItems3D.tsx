@@ -2,11 +2,17 @@
 // posição vem do wallAnchor (a mesma conta do editor do mundo), e a altura vem do tamanho (o médio e o grande em 16:9,
 // com o texto e o play na mesma escala); no chão, do centro (x, z) e da frente (facing). O
 // totem no chão é a mesma tela num pedestal; o quadro no chão vira uma placa de aviso num poste. Clicar ou tocar num
-// totem abre o vídeo (como o E). O texto usa a fonte Inter do build: nada vem de outra origem.
+// totem abre o vídeo (como o E). O texto usa a fonte Inter do build: nada vem de outra origem. A placa de imagem
+// (complemento, 2026-12-06) mostra a imagem sempre com a proporção do arquivo (signFit): sem altura escolhida, a
+// moldura abraça a imagem; com a altura (ou no médio e no grande), a moldura é o retângulo todo e a imagem fica no meio.
+// As imagens de exemplo são importadas pelo código (com hash no nome, sem cache velho).
 import { Text } from '@react-three/drei';
-import type { ThreeEvent } from '@react-three/fiber';
+import { useLoader, type ThreeEvent } from '@react-three/fiber';
+import { SRGBColorSpace, TextureLoader } from 'three';
+import portraitUrl from '../../Content/images/placa-retrato.png?url';
+import stripUrl from '../../Content/images/placa-faixa.png?url';
 import labelFont from '@fontsource/inter/files/inter-latin-600-normal.woff?url';
-import { FLOOR_DEPTH, facingRotation, itemCenterY, itemHeight, placementOf, SMALL_HEIGHT, TOTEM_DEPTH, WALL_THICKNESS, wallAnchor, type RoomItem, type Station } from '../../Domain/Room';
+import { FLOOR_DEPTH, facingRotation, itemCenterY, itemHeight, placementOf, signFit, SMALL_HEIGHT, TOTEM_DEPTH, WALL_THICKNESS, wallAnchor, type RoomItem, type SignImage, type Station } from '../../Domain/Room';
 
 const BOARD_DEPTH = 0.05;
 
@@ -58,6 +64,35 @@ function BoardFace({ width, height, text }: { width: number; height: number; tex
   );
 }
 
+const SIGN_URLS: Readonly<Record<SignImage, string>> = { portrait: portraitUrl, strip: stripUrl };
+/** A moldura em volta da imagem da placa, em metros. */
+const SIGN_FRAME = 0.06;
+
+/**
+ * A placa de imagem, com a frente em +z. `hug`: a moldura do tamanho da imagem (a placa pequena sem altura escolhida);
+ * senão, a moldura é o retângulo `width` × `height`, e a imagem fica no meio dele, sem deformar.
+ */
+function SignFace({ image, width, height, hug }: { image: SignImage; width: number; height: number; hug: boolean }) {
+  const texture = useLoader(TextureLoader, SIGN_URLS[image]);
+  texture.colorSpace = SRGBColorSpace;
+  const img = texture.image as { width: number; height: number };
+  const fit = signFit(width - 2 * SIGN_FRAME, height - 2 * SIGN_FRAME, img.height / img.width);
+  const frameW = hug ? fit.width + 2 * SIGN_FRAME : width;
+  const frameH = hug ? fit.height + 2 * SIGN_FRAME : height;
+  return (
+    <>
+      <mesh name="painel" castShadow userData={{ imageAspect: img.height / img.width }}>
+        <boxGeometry args={[frameW, frameH, BOARD_DEPTH]} />
+        <meshStandardMaterial color="#334155" roughness={0.5} />
+      </mesh>
+      <mesh name="imagem" position={[0, 0, BOARD_DEPTH / 2 + 0.004]}>
+        <planeGeometry args={[fit.width, fit.height]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
+    </>
+  );
+}
+
 export function RoomItem3D({ item, halfSize, label, highlighted, onPick }: { item: RoomItem; halfSize: number; label: string; highlighted: boolean; onPick: () => void }) {
   const floor = placementOf(item) === 'floor';
   const totem = item.kind === 'totem';
@@ -67,12 +102,19 @@ export function RoomItem3D({ item, halfSize, label, highlighted, onPick }: { ite
   };
   const pointer = totem ? { onClick: pick, onPointerOver: () => (document.body.style.cursor = 'pointer'), onPointerOut: () => (document.body.style.cursor = '') } : {};
   const name = `item:${item.id}:${floor ? 'floor' : `wall:${item.size ?? 'small'}`}`;
+  const sign = item.kind === 'sign';
   if (!floor) {
     const inset = WALL_THICKNESS / 2 + (totem ? TOTEM_DEPTH : BOARD_DEPTH) / 2;
     const a = wallAnchor(halfSize, item.wall ?? 'north', item.offset ?? 0, inset);
     return (
       <group name={name} position={[a.x, itemCenterY(item), a.z]} rotation={[0, a.rotationY, 0]} userData={{ height: itemHeight(item), width: item.width }} {...pointer}>
-        {totem ? <TotemScreen width={item.width} height={itemHeight(item)} title={label} highlighted={highlighted} /> : <BoardFace width={item.width} height={itemHeight(item)} text={label} />}
+        {totem ? (
+          <TotemScreen width={item.width} height={itemHeight(item)} title={label} highlighted={highlighted} />
+        ) : sign ? (
+          <SignFace image={item.image ?? 'portrait'} width={item.width} height={itemHeight(item)} hug={item.height === undefined && (item.size ?? 'small') === 'small'} />
+        ) : (
+          <BoardFace width={item.width} height={itemHeight(item)} text={label} />
+        )}
       </group>
     );
   }
@@ -100,7 +142,7 @@ export function RoomItem3D({ item, halfSize, label, highlighted, onPick }: { ite
             <meshStandardMaterial color="#868e96" />
           </mesh>
           <group position={[0, 1.4, 0.03]}>
-            <BoardFace width={item.width} height={0.8} text={label} />
+            {sign ? <SignFace image={item.image ?? 'portrait'} width={item.width} height={0.8} hug /> : <BoardFace width={item.width} height={0.8} text={label} />}
           </group>
         </>
       )}

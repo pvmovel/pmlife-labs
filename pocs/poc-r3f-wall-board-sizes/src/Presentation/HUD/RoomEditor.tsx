@@ -2,8 +2,10 @@
 // chão", a parede, o tamanho e a posição, ou o centro e a frente; "Acrescentar quadro" numa parede, com o tamanho; as
 // partes usadas em cada parede e a altura das paredes; e "Publicar". As mudanças ficam num
 // rascunho: a sala só muda se o domínio não achar problema, e a recusa diz o problema e o objeto (nada é gravado).
+// Complemento (2026-12-06): a altura das paredes da sala, a placa de imagem (a imagem e a altura dela, vazia = a da
+// imagem) e "Acrescentar placa de imagem".
 import { useState } from 'react';
-import { applyRoom, freeOffset, movePlacement, NEW_ROOM, placementOf, replaceItem, resize, SIZES, sizeOf, sizeWidth, WALL_PARTS, wallHeight, wallParts, WALLS, type ItemSize, type Room, type RoomItem, type RoomProblem, type Wall } from '../../Domain/Room';
+import { applyRoom, freeOffset, movePlacement, NEW_ROOM, placementOf, replaceItem, resize, SIGN_IMAGES, SIZES, sizeOf, sizeWidth, WALL_PARTS, wallHeight, wallParts, WALLS, type ItemSize, type Room, type RoomItem, type RoomProblem, type SignImage, type Wall } from '../../Domain/Room';
 import { useI18n } from '../i18n/I18n';
 
 type Status = { kind: 'ok'; text: string } | { kind: 'refused'; problems: RoomProblem[] } | null;
@@ -22,6 +24,7 @@ export function RoomEditor({ room, onPublish }: { room: Room; onPublish: (room: 
   }
 
   const nameOf = (id: string, inRoom: Room = draft) => {
+    if (id === 'room') return '';
     const it = inRoom.items.find((i) => i.id === id);
     if (it) return `“${t(it.textKey)}”`;
     const st = inRoom.stations.find((s) => s.id === id);
@@ -42,6 +45,19 @@ export function RoomEditor({ room, onPublish }: { room: Room; onPublish: (room: 
     const board: RoomItem = { id: `quadro-novo-${n}`, kind: 'board', textKey: 'items.novo', size: addSize, width, wall: addWall, offset: freeOffset(room, addWall, width) };
     publish({ ...room, items: [...room.items, board] }, t('editor.added', { wall: t(`editor.walls.${addWall}`) }));
   };
+  const addSign = () => {
+    const n = room.items.filter((i) => i.id.startsWith('placa-nova-')).length + 1;
+    const width = sizeWidth(room.halfSize, addSize);
+    const sign: RoomItem = { id: `placa-nova-${n}`, kind: 'sign', textKey: 'items.novaPlaca', image: 'portrait', size: addSize, width, wall: addWall, offset: freeOffset(room, addWall, width) };
+    publish({ ...room, items: [...room.items, sign] }, t('editor.signAdded', { wall: t(`editor.walls.${addWall}`) }));
+  };
+  /** Vazio tira o campo (a altura volta a ser a de sempre); um número, mesmo fora da faixa, vai para o rascunho (o domínio recusa). */
+  const optionalNumber = (v: string): number | undefined => (v.trim() === '' ? undefined : Number(v));
+  const withHeight = (it: RoomItem, height: number | undefined): RoomItem => {
+    const rest = { ...it };
+    delete (rest as { height?: number }).height;
+    return height === undefined ? rest : { ...rest, height };
+  };
   const parts = wallParts(draft);
   const counts = WALLS.map((w) => `${t(`editor.walls.${w}`)} ${parts[w]}`).join(' · ');
 
@@ -54,6 +70,28 @@ export function RoomEditor({ room, onPublish }: { room: Room; onPublish: (room: 
       <p className="muted" data-testid="wall-height">
         {t('editor.height', { height: wallHeight(draft).toLocaleString(language) })}
       </p>
+      <div className="fields">
+        <label>
+          {t('editor.wallHeightInput')}{' '}
+          <input
+            type="number"
+            step="0.1"
+            min="3"
+            max="12"
+            data-testid="wall-height-input"
+            value={draft.wallHeight ?? ''}
+            onChange={(e) => {
+              const v = optionalNumber(e.target.value);
+              setDraft((d) => {
+                const next = { ...d };
+                delete (next as { wallHeight?: number }).wallHeight;
+                return v === undefined ? next : { ...next, wallHeight: v };
+              });
+            }}
+          />
+        </label>
+      </div>
+      <p className="muted">{t('editor.wallHeightHint')}</p>
       <div className="editor-items">
         {draft.items.map((it) => {
           const floor = placementOf(it) === 'floor';
@@ -114,6 +152,26 @@ export function RoomEditor({ room, onPublish }: { room: Room; onPublish: (room: 
                   <label>
                     {t('editor.offset')} <input type="number" step="0.1" data-testid={`offset-${it.id}`} value={Number.isFinite(it.offset) ? it.offset : ''} onChange={(e) => change({ ...it, offset: number(e.target.value) })} />
                   </label>
+                  {it.kind === 'sign' && (
+                    <label>
+                      {t('editor.signHeight')}{' '}
+                      <input type="number" step="0.1" min="0.3" data-testid={`height-${it.id}`} value={it.height ?? ''} onChange={(e) => change(withHeight(it, optionalNumber(e.target.value)))} />
+                    </label>
+                  )}
+                </div>
+              )}
+              {it.kind === 'sign' && (
+                <div className="fields">
+                  <label>
+                    {t('editor.image')}{' '}
+                    <select data-testid={`image-${it.id}`} value={it.image} onChange={(e) => change({ ...it, image: e.target.value as SignImage })}>
+                      {SIGN_IMAGES.map((img) => (
+                        <option key={img} value={img}>
+                          {t(`editor.images.${img}`)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
               )}
             </fieldset>
@@ -152,6 +210,9 @@ export function RoomEditor({ room, onPublish }: { room: Room; onPublish: (room: 
         </label>
         <button type="button" data-testid="add-board" onClick={addBoard}>
           {t('editor.add')}
+        </button>
+        <button type="button" data-testid="add-sign" onClick={addSign}>
+          {t('editor.addSign')}
         </button>
         <button
           type="button"

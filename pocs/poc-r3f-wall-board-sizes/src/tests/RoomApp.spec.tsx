@@ -46,10 +46,11 @@ describe('US82 na tela: o tamanho dos quadros', () => {
     publish();
     expect(screen.getByTestId('editor-status')).toHaveTextContent('Publicado.');
     expect(itemOf('quadro-aviso')).toMatchObject({ size: 'medium', width: 4.8, wall: 'south' });
-    expect(screen.getByTestId('wall-counts')).toHaveTextContent('sul 8');
+    // A sul: o totem, a faixa (3 partes cada) e o médio (5).
+    expect(screen.getByTestId('wall-counts')).toHaveTextContent('sul 11');
   });
 
-  it('Gherkin "Parede cheia": um médio na parede leste (3 médios) é recusado com as partes livres; na sul, cabe', async () => {
+  it('Gherkin "Parede cheia": um médio na parede leste (3 médios) é recusado com as partes livres; na sul, cabe um pequeno', async () => {
     await renderApp();
     const before = room();
     set('add-wall', 'east');
@@ -57,10 +58,13 @@ describe('US82 na tela: o tamanho dos quadros', () => {
     fireEvent.click(screen.getByTestId('add-board'));
     expect(problems().map((li) => li.textContent)).toContain('a parede leste só tem 0 de 15 partes livres (“Quadro novo” não cabe)');
     expect(room()).toBe(before);
+    // A sul tem 9 de 15 partes usadas (o totem, o quadro e a faixa), mas o trecho livre (de 2,2 a 6,4 m) tem 4,2 m:
+    // o médio (4,8 m) não cabe ali, o pequeno sim.
     set('add-wall', 'south');
+    set('add-size', 'small');
     fireEvent.click(screen.getByTestId('add-board'));
     expect(screen.getByTestId('editor-status')).toHaveTextContent('Quadro acrescentado na parede sul.');
-    expect(room().items.at(-1)).toMatchObject({ size: 'medium', width: 4.8, wall: 'south' });
+    expect(room().items.at(-1)).toMatchObject({ size: 'small', width: 2.4, wall: 'south' });
   });
 
   it('Gherkin "O grande na parede da porta": recusado, porque cobre a porta, e nada é gravado', async () => {
@@ -124,5 +128,46 @@ describe('US82 na tela: o tamanho dos quadros', () => {
     fireEvent.click(screen.getByTestId('add-board'));
     expect(problems()[0]).toHaveTextContent('the north wall has only 0 of 15 parts free');
     expect(screen.getByTestId('wall-height')).toHaveTextContent('Wall height: 10.5 m');
+  });
+});
+
+describe('complemento (2026-12-06): a altura das paredes e a placa de imagem no editor', () => {
+  it('a altura das paredes escolhida: 12 publica; 2 é recusado apontando a sala; vazio volta aos 3 m', async () => {
+    await renderApp();
+    set('wall-height-input', '12');
+    publish();
+    expect(room().wallHeight).toBe(12);
+    expect(screen.getByRole('img')).toHaveAccessibleName(/paredes de 12 m/);
+    set('wall-height-input', '2');
+    publish();
+    expect(problems().map((li) => `${li.dataset.code}@${li.dataset.item}`)).toEqual(['WALL_HEIGHT_INVALID@room']);
+    expect(problems()[0]).toHaveTextContent('a altura das paredes vai de 3 a 12 m');
+    expect(room().wallHeight).toBe(12);
+    set('wall-height-input', '');
+    publish();
+    expect(room()).not.toHaveProperty('wallHeight');
+  });
+
+  it('a placa: a altura e a imagem no editor; fora da faixa é recusada; vazio tira a altura', async () => {
+    await renderApp();
+    expect(screen.getByTestId('height-placa-retrato')).toHaveValue(2.5);
+    expect(screen.getByTestId('image-placa-retrato')).toHaveValue('portrait');
+    set('height-placa-retrato', '0.2');
+    publish();
+    expect(problems()[0]).toHaveTextContent('a altura da placa vai de 0,3 a 11 m');
+    set('height-placa-retrato', '');
+    set('image-placa-retrato', 'strip');
+    publish();
+    expect(itemOf('placa-retrato')).not.toHaveProperty('height');
+    expect(itemOf('placa-retrato')).toMatchObject({ image: 'strip' });
+  });
+
+  it('"Acrescentar placa de imagem" põe uma placa pequena na parede escolhida', async () => {
+    await renderApp();
+    set('add-wall', 'south');
+    set('add-size', 'small');
+    fireEvent.click(screen.getByTestId('add-sign'));
+    expect(screen.getByTestId('editor-status')).toHaveTextContent('Placa acrescentada na parede sul.');
+    expect(room().items.at(-1)).toMatchObject({ id: 'placa-nova-1', kind: 'sign', image: 'portrait', width: 2.4, wall: 'south' });
   });
 });

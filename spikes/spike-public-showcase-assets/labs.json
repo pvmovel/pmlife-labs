@@ -1,0 +1,26 @@
+{
+  "title": "O acervo público da vitrine: imagens e PDFs da plataforma para o visitante",
+  "summary": "A placa de imagem aponta para a biblioteca do curso, que só abre com matrícula. O acervo público da plataforma resolve o visitante: os arquivos importados pelo código saem com hash no nome e cache de um ano atrás do Cloudflare, o documento aponta para eles com public:<nome>, e uma regra única, igual no TypeScript e no PHP, diz quem pode usá-los.",
+  "problem": "O curso de demonstração é aberto a qualquer visitante, sem conta, mas a imagem e o PDF da placa vêm da biblioteca protegida do curso. O acervo público precisa passar pelo Cloudflare sem versão antiga e ser usado só pela plataforma. A camada e a cópia que a instituição faz do curso da plataforma precisam continuar válidas, e nada pode abrir caminho para a biblioteca das instituições.",
+  "result": "Funciona. Os 20 casos dão o mesmo resultado no TypeScript e no PHP: o curso da plataforma usa o acervo, o da instituição é recusado, e a camada e a cópia mantêm só o que veio da plataforma. O lugar da placa é identificado pelos ids, não pela posição. O build publica cada arquivo com hash no nome, nada vira data: (o PDF abre em outra aba), e os 3 arquivos de exemplo, desenhados pelo próprio spike, somam 24 KB.",
+  "tags": [
+    "TypeScript",
+    "PHP",
+    "Vite",
+    "Cache imutável",
+    "Cloudflare",
+    "Multi-tenant",
+    "Segurança",
+    "Custo zero"
+  ],
+  "roadmap": "US86",
+  "date": "2026-12-10",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Os arquivos do acervo como a placa os vê, cada um com o nome publicado (com o hash) e o link que abre em outra aba (o PDF incluído), e a tabela dos casos de quem pode usar o acervo, rodados no navegador pela mesma regra do PHP. Os arquivos e os documentos são inventados."
+    }
+  ],
+  "run": "yarn install\nyarn verify     # lint, typecheck, os testes TS e PHP, o build e a conferência do hash\nyarn assets     # refaz as imagens e o PDF de exemplo (Python com o Pillow)\nyarn dev        # a demo"
+}

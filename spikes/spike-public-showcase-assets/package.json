@@ -1,0 +1,30 @@
+{
+  "name": "spike-public-showcase-assets",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: o acervo público da vitrine. Imagens e PDFs da plataforma importados pelo código (nome com hash, cache imutável atrás do Cloudflare), apontados pela placa com o prefixo public:, e a regra de quem pode usá-los, igual no TypeScript e no PHP: o curso da plataforma sim, o da instituição não, e a camada da instituição não acrescenta referência pública",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "assets": "python3 scripts/make-assets.py",
+    "verify": "eslint . && tsc --noEmit && vitest run --reporter=verbose && php scripts/verify.php && vite build --outDir .cache-build --emptyOutDir && node scripts/check-build.mjs .cache-build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24",
+    "eslint": "^10.12.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.2.0",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.4"
+  }
+}

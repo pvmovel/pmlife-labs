@@ -1,0 +1,8 @@
+{
+  "$comment": "O acervo público da vitrine: os arquivos da plataforma que o curso da plataforma pode pôr nas placas, vistos por qualquer visitante. O nome é o que o documento guarda (public:<nome>); o arquivo fica em showcase-assets/ e é importado pelo código, para sair com hash no nome. O tipo diz onde ele pode entrar: a imagem na placa (image) e na ação, o PDF só na ação (actionFile).",
+  "assets": [
+    { "name": "jornada-discovery", "file": "jornada-discovery.png", "kind": "image" },
+    { "name": "funil-metricas", "file": "funil-metricas.png", "kind": "image" },
+    { "name": "template-entrevista", "file": "template-entrevista.pdf", "kind": "pdf" }
+  ]
+}

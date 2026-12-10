@@ -1,0 +1,1064 @@
+{
+  "$comment": "Os casos da regra do acervo público (US86), rodados pelo TypeScript (src/tests) e pelo PHP (scripts/verify.php). O contexto diz quem publica: platform (o curso da plataforma), tenant (o curso da instituição) overlay (a camada da instituição, com base = o curso da plataforma) ou copy (a cópia dele, com base = a versão copiada). Dados fictícios.",
+  "cases": [
+    {
+      "name": "plataforma: a imagem do acervo na placa",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "plataforma: a placa que abre o PDF do acervo",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "plataforma: a placa no chão, numa sala da cidade e não da fase",
+      "context": "platform",
+      "doc": {
+        "city": {
+          "interiors": [
+            {
+              "buildingId": "hall",
+              "wallItems": [
+                {
+                  "id": "chao",
+                  "kind": "sign",
+                  "textKey": "x",
+                  "width": 2.4,
+                  "placement": "floor",
+                  "x": 1,
+                  "z": 1,
+                  "facing": "south",
+                  "image": "public:funil-metricas"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected": []
+    },
+    {
+      "name": "plataforma: um nome que não está no manifesto",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:mapa-inexistente"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_UNKNOWN",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "plataforma: o nome forjado com caminho não lê arquivo",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:../../php/config"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_UNKNOWN",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "plataforma: o PDF não serve de imagem da placa",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_KIND",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "plataforma: a biblioteca do curso continua valendo ao lado do acervo",
+      "context": "platform",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "0123456789abcdef0123456789abcdef",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "instituição: o curso dela apontando para o acervo é recusado (Gherkin)",
+      "context": "tenant",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "marca",
+                      "kind": "sign",
+                      "textKey": "rooms.marca",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "instituição: a ação para o PDF do acervo também é recusada",
+      "context": "tenant",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "marca",
+                      "kind": "sign",
+                      "textKey": "rooms.marca",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "0123456789abcdef0123456789abcdef",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/0/city/interiors/0/wallItems/0/actionFile"
+        }
+      ]
+    },
+    {
+      "name": "instituição: a biblioteca do curso, como antes da US86",
+      "context": "tenant",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "marca",
+                      "kind": "sign",
+                      "textKey": "rooms.marca",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "0123456789abcdef0123456789abcdef",
+                      "actionFile": "0123456789abcdef0123456789abcdef"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "instituição: id fora do formato",
+      "context": "tenant",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "marca",
+                      "kind": "sign",
+                      "textKey": "rooms.marca",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "logo.png"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "FILE_ID_INVALID",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "camada: as referências que vieram da plataforma continuam valendo",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "camada: um objeto a mais da instituição não desloca as da plataforma",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "marca-da-escola",
+                      "kind": "sign",
+                      "textKey": "rooms.marca-da-escola",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "0123456789abcdef0123456789abcdef"
+                    },
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "camada: a placa nova da instituição com o acervo é recusada",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    },
+                    {
+                      "id": "copia",
+                      "kind": "sign",
+                      "textKey": "rooms.copia",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/0/city/interiors/0/wallItems/2/image"
+        }
+      ]
+    },
+    {
+      "name": "camada: trocar a imagem da plataforma por outra do acervo é recusado",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/0/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "camada: trocar a imagem da plataforma por um arquivo da instituição vale",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "0123456789abcdef0123456789abcdef"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "camada: a mesma placa em outro prédio não herda a referência",
+      "context": "overlay",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "fase-5",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/1/city/interiors/0/wallItems/0/image"
+        }
+      ]
+    },
+    {
+      "name": "cópia: o curso copiado da plataforma mantém as placas do acervo",
+      "context": "copy",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "cópia: a placa nova da instituição na cópia não usa o acervo",
+      "context": "copy",
+      "base": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "mapa",
+                      "kind": "sign",
+                      "textKey": "rooms.mapa",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    },
+                    {
+                      "id": "roteiro",
+                      "kind": "sign",
+                      "textKey": "rooms.roteiro",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:funil-metricas",
+                      "actionFile": "public:template-entrevista"
+                    },
+                    {
+                      "id": "nova",
+                      "kind": "sign",
+                      "textKey": "rooms.nova",
+                      "width": 2.4,
+                      "wall": "south",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": [
+        {
+          "code": "PUBLIC_ASSET_NOT_ALLOWED",
+          "path": "/phases/0/city/interiors/0/wallItems/2/image"
+        }
+      ]
+    },
+    {
+      "name": "objetos que não são placa ficam de fora (o quadro com um campo image)",
+      "context": "tenant",
+      "doc": {
+        "phases": [
+          {
+            "id": "fase-4",
+            "city": {
+              "interiors": [
+                {
+                  "buildingId": "discovery",
+                  "wallItems": [
+                    {
+                      "id": "q",
+                      "kind": "board",
+                      "textKey": "x",
+                      "width": 2.4,
+                      "wall": "north",
+                      "offset": 0,
+                      "image": "public:jornada-discovery"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "expected": []
+    }
+  ]
+}

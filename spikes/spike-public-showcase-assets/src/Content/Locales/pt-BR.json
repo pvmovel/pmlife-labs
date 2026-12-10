@@ -1,0 +1,18 @@
+{
+  "title": "O acervo público da vitrine",
+  "intro": "As placas do curso da plataforma mostram estes arquivos a qualquer visitante, sem conta. Cada um é importado pelo código e sai do build com o hash do conteúdo no nome: o Cloudflare pode guardá-lo por um ano, e a versão nova tem outro nome.",
+  "assets": "Os arquivos do acervo",
+  "open": "Abrir em outra aba",
+  "file": "Arquivo publicado",
+  "rule": "Quem pode usar o acervo: os casos, rodados aqui no navegador pela mesma regra do PHP",
+  "case": "Caso",
+  "context": "Quem publica",
+  "result": "Resultado",
+  "accepted": "aceito",
+  "platform": "plataforma",
+  "tenant": "instituição",
+  "overlay": "camada da instituição",
+  "ok": "confere com o esperado",
+  "wrong": "diferente do esperado",
+  "copy": "cópia da instituição"
+}

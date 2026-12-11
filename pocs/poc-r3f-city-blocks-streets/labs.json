@@ -1,0 +1,30 @@
+{
+  "title": "Cidade em quadras: o avatar menor, ruas em grade e traçado radial",
+  "summary": "O mesmo mapa de 30 × 30 m em quatro traçados: sem ruas (como antes), grade 3×3, grade 5×5 e radial, com um prédio central e uma rua até cada prédio ao redor. O avatar fica com 60% do tamanho, e o mapa não muda: na grade 5×5 cabem o dobro de prédios. As ruas de cada traçado são desenhadas numa malha só (2 draw calls, com 6 ou com 10 ruas), e a publicação com um prédio sobre a rua é recusada, apontando o prédio.",
+  "problem": "A cidade era um quadrado com prédios soltos, e o avatar, com 2 m de altura, fazia os prédios de 3 a 6 m parecerem caixas. O autor quer que o campus pareça uma cidade, com ruas e quadras ou com um prédio central e ruas saindo dele, e que caibam mais prédios sem aumentar o mapa. Isso precisa vir antes do avatar animado e do catálogo de modelos 3D, que senão nasceriam na escala antiga, e sem estourar o orçamento de 100 draw calls no celular.",
+  "result": "Um campo opcional (streets) na cidade: a grade, com até 5 ruas por eixo de borda a borda, ou o radial, com o id do prédio central. Sem ele, a cidade é a de antes. As regras ficam no domínio, em TypeScript puro: a distância exata entre o eixo da rua e o retângulo do prédio (encostar na calçada não conta), as quadras entre as ruas, os limites (5 por eixo, 2 a 6 m de largura, dentro do mapa, sem ruas sobrepostas) e, no radial, o prédio no caminho da rua de outro. Todas as ruas viram os vértices de uma malha só, e as calçadas de outra: o e2e esconde o traçado na mesma pose da câmera e mede 2 draw calls a mais, com 6 ou com 10 ruas; o pior caso da página fica em 47 dos 100. A escala do avatar é um número só, que muda junto o corpo, a caixa de colisão (0,5 ➔ 0,3 m), a velocidade (pela raiz da escala, 6 ➔ 4,6 m/s) e a câmera (7 ➔ 5,4 m atrás, 4,5 ➔ 3,5 m de altura).",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Geometria",
+    "Desempenho",
+    "Draw calls",
+    "Clean Architecture",
+    "Validação",
+    "Acessibilidade",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US79",
+  "date": "2026-12-11",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre na grade 5×5 com a escala nova. As teclas 1 a 4 trocam o traçado (sem ruas, grade 3×3, grade 5×5 e radial), K troca a escala do avatar (compare o tamanho dele diante dos prédios) e P tenta publicar a cidade com um prédio sobre a rua: a publicação é recusada, apontando o prédio, e nada muda. O painel abaixo da cena mostra os draw calls de cada quadro. No celular, os botões e o joystick fazem o mesmo. A cidade e os nomes dos prédios são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

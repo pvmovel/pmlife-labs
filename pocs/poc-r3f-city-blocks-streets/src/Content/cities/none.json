@@ -1,0 +1,80 @@
+{
+  "halfSize": 15,
+  "start": {
+    "x": 0,
+    "z": 12.5,
+    "heading": 3.141592653589793
+  },
+  "buildings": [
+    {
+      "id": "biblioteca",
+      "labelKey": "buildings.biblioteca",
+      "position": [
+        -8,
+        -4
+      ],
+      "size": [
+        5,
+        4,
+        4
+      ],
+      "color": "#0c8599"
+    },
+    {
+      "id": "laboratorio",
+      "labelKey": "buildings.laboratorio",
+      "position": [
+        0,
+        -9
+      ],
+      "size": [
+        6,
+        5,
+        4
+      ],
+      "color": "#5f3dc4"
+    },
+    {
+      "id": "auditorio",
+      "labelKey": "buildings.auditorio",
+      "position": [
+        8,
+        -4
+      ],
+      "size": [
+        4,
+        3,
+        5
+      ],
+      "color": "#e8590c"
+    },
+    {
+      "id": "oficina",
+      "labelKey": "buildings.oficina",
+      "position": [
+        -8,
+        6
+      ],
+      "size": [
+        4,
+        3,
+        4
+      ],
+      "color": "#2f9e44"
+    },
+    {
+      "id": "cafe",
+      "labelKey": "buildings.cafe",
+      "position": [
+        8,
+        6
+      ],
+      "size": [
+        4,
+        3,
+        4
+      ],
+      "color": "#c2255c"
+    }
+  ]
+}

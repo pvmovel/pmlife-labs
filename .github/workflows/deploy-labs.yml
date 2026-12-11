@@ -514,6 +514,18 @@ jobs:
           [ -n "$WB_JS" ] && header "/pocs/poc-r3f-wall-board-sizes/dist/${WB_JS}" "immutable" || { echo "::error::não achei o bundle com hash do tamanho dos quadros"; fail=1; }
           WB_3D=$(curl -sS -A "pmlife-labs-smoke" "${WB_BASE}/${WB_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$WB_3D" ] && header "/pocs/poc-r3f-wall-board-sizes/dist/assets/${WB_3D}" "immutable" || { echo "::error::o bundle do tamanho dos quadros não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
+          # US79: a cidade em quadras (só front). O HTML sem cache; o bundle e o pedaço da cidade 3D com hash e imutáveis;
+          # o código-fonte e as cidades de exemplo bloqueados.
+          check "/catalogo/poc-r3f-city-blocks-streets/" 200
+          check "/pocs/poc-r3f-city-blocks-streets/dist/" 200
+          header "/pocs/poc-r3f-city-blocks-streets/dist/" "no-cache"
+          check "/pocs/poc-r3f-city-blocks-streets/src/Domain/Streets.ts" 403
+          check "/pocs/poc-r3f-city-blocks-streets/src/Content/cities/grid5.json" 403
+          CB_BASE="${LABS_URL}/pocs/poc-r3f-city-blocks-streets/dist"
+          CB_JS=$(curl -sS -A "pmlife-labs-smoke" "${CB_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$CB_JS" ] && header "/pocs/poc-r3f-city-blocks-streets/dist/${CB_JS}" "immutable" || { echo "::error::não achei o bundle com hash da cidade em quadras"; fail=1; }
+          CB_3D=$(curl -sS -A "pmlife-labs-smoke" "${CB_BASE}/${CB_JS}" | grep -o 'CampusCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$CB_3D" ] && header "/pocs/poc-r3f-city-blocks-streets/dist/assets/${CB_3D}" "immutable" || { echo "::error::o bundle da cidade em quadras não referencia o pedaço da cidade 3D (CampusCanvas-<hash>.js)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

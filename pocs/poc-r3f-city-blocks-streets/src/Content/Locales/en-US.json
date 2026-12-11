@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentation"
+  },
+  "page": {
+    "eyebrow": "PoC · city blocks",
+    "title": "The same city, with streets and blocks",
+    "lead": "A fictional 30 × 30 m map in four layouts: no streets (as before), a 3×3 grid, a 5×5 grid and a radial layout, with a central building and a street to each building around it. The avatar is 60% of its old size and the map does not change: the 5×5 grid holds twice as many buildings. Walk with WASD or the arrow keys and compare the scales.",
+    "language": "Language",
+    "layout": "Layout",
+    "scale": "Avatar scale",
+    "scaleNew": "New scale (0.6)",
+    "loading": "Loading the 3D city…",
+    "sceneLabel": "3D city, {layout} layout, with {count} buildings and {streets} streets.",
+    "layoutInfo": "{buildings} buildings · {streets} streets · {blocks} blocks",
+    "scaleInfo": "{scale} · speed {speed} m/s · collision box {radius} m each side",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} per frame (phone budget: {budget})",
+    "nearby": "Building in reach",
+    "nobody": "none",
+    "keysTitle": "Keys",
+    "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn",
+    "keysLayout": "1 to 4: choose the layout (no streets, 3×3 grid, 5×5 grid, radial)",
+    "keysScale": "K: switch the avatar scale (the new one, 0.6, or the old one, 1)",
+    "keysMisplace": "P: try to publish the city with a building on a street (it is refused and nothing changes)",
+    "keysTouch": "On touch: the joystick walks and turns; the buttons do the rest"
+  },
+  "layouts": {
+    "none": "No streets",
+    "grid3": "3×3 grid",
+    "grid5": "5×5 grid",
+    "radial": "Radial"
+  },
+  "editor": {
+    "misplace": "Put a building on a street",
+    "noStreets": "This city has no streets: there is nowhere to put the building.",
+    "refused": "Publishing refused, nothing changed: {list}.",
+    "problem": "{building} is on a street ({code} at {path})"
+  },
+  "buildings": {
+    "biblioteca": "Library",
+    "laboratorio": "Laboratory",
+    "auditorio": "Auditorium",
+    "oficina": "Workshop",
+    "cafe": "Café",
+    "secretaria": "Registrar",
+    "ginasio": "Gym",
+    "estudio": "Studio",
+    "observatorio": "Observatory",
+    "atelie": "Art studio",
+    "reitoria": "Rectorate"
+  },
+  "joystick": {
+    "label": "Joystick: drag to walk and turn"
+  }
+}

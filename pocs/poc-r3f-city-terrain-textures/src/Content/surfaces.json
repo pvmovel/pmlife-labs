@@ -1,0 +1,19 @@
+[
+  { "id": "grama", "kind": "ground", "default": true, "file": "Grass004", "tile": 4 },
+  { "id": "terra", "kind": "ground", "file": "Ground102", "tile": 4 },
+  { "id": "areia", "kind": "ground", "file": "Ground080", "tile": 4 },
+  { "id": "piso-de-pedra", "kind": "ground", "file": "PavingStones138", "tile": 2 },
+  { "id": "chao-liso", "kind": "ground", "color": "#3b4a63", "tile": 1 },
+  { "id": "asfalto", "kind": "street", "default": true, "file": "Asphalt033", "tile": 3 },
+  { "id": "paralelepipedo", "kind": "street", "file": "PavingStones150", "tile": 2 },
+  { "id": "terra-batida", "kind": "street", "file": "Ground102", "tile": 3 },
+  { "id": "rua-lisa", "kind": "street", "color": "#4a505c", "tile": 1 },
+  { "id": "calcada-de-concreto", "kind": "sidewalk", "default": true, "file": "Concrete048", "tile": 1.5 },
+  { "id": "pedra-portuguesa", "kind": "sidewalk", "file": "PavingStones153", "tile": 1.5 },
+  { "id": "calcada-lisa", "kind": "sidewalk", "color": "#8d96a8", "tile": 1 },
+  { "id": "concreto", "kind": "facade", "default": true, "file": "Concrete046", "tile": 3 },
+  { "id": "tijolo", "kind": "facade", "file": "Bricks105", "tile": 1.5 },
+  { "id": "vidro", "kind": "facade", "file": "Facade024A", "tile": 4 },
+  { "id": "reboco", "kind": "facade", "file": "PaintedPlaster017", "tile": 3 },
+  { "id": "fachada-lisa", "kind": "facade", "tile": 1 }
+]

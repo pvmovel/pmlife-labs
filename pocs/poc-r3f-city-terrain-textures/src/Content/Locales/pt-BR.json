@@ -1,0 +1,99 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentação"
+  },
+  "page": {
+    "eyebrow": "PoC · cidade com textura",
+    "title": "Toda cidade com textura, sem mexer no banco",
+    "lead": "As quatro cidades da PoC das ruas, publicadas sem nenhum campo de textura, como as que já existem no banco de cada instituição. Elas abrem no padrão do catálogo: grama nas quadras, asfalto nas ruas, calçada de concreto e a fachada de concreto na cor de cada prédio. As teclas trocam a textura de cada parte, de uma quadra e de um prédio, e o painel mostra o peso das texturas e os draw calls.",
+    "language": "Idioma",
+    "layout": "Traçado",
+    "surfaces": "Texturas",
+    "loading": "Carregando a cidade 3D…",
+    "sceneLabel": "Cidade 3D, traçado {layout}, com {count} prédios, {streets} ruas e o chão de {ground}.",
+    "default": "(padrão da plataforma)",
+    "chosen": "(escolhida)",
+    "own": "Escolhas próprias",
+    "ownInfo": "{blocks} de {total} quadras · {buildings} prédios",
+    "weight": "Peso das texturas",
+    "weightInfo": "{files} arquivos na cidade · {count} enviados à GPU ({px} px) · {kb} KB baixados · {gpu} MB na GPU",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} por quadro (orçamento do celular: {budget})",
+    "nearby": "Prédio no alcance",
+    "nobody": "nenhum",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
+    "keysLayout": "1 a 4: escolhem a cidade (sem ruas, grade 3×3, grade 5×5, radial)",
+    "keysCity": "G, R, C e F: trocam a textura do chão, das ruas, das calçadas e das fachadas da cidade inteira",
+    "keysOwn": "B: troca a textura da quadra mais perto do avatar · X: troca a fachada do prédio no alcance",
+    "keysReset": "0: volta ao padrão da plataforma · Q: troca a resolução (512 ou 256 px)",
+    "keysUnknown": "P: tenta publicar uma fachada que não está no catálogo (é recusada, e nada muda)",
+    "keysTouch": "No toque: o joystick anda e gira; os botões fazem o resto"
+  },
+  "layouts": {
+    "none": "Sem ruas",
+    "grid3": "Grade 3×3",
+    "grid5": "Grade 5×5",
+    "radial": "Radial"
+  },
+  "kinds": {
+    "ground": "Chão",
+    "street": "Ruas",
+    "sidewalk": "Calçadas",
+    "facade": "Fachadas"
+  },
+  "surfaces": {
+    "grama": "Grama",
+    "terra": "Terra",
+    "areia": "Areia",
+    "piso-de-pedra": "Piso de pedra",
+    "chao-liso": "Lisa (sem textura)",
+    "asfalto": "Asfalto",
+    "paralelepipedo": "Paralelepípedo",
+    "terra-batida": "Terra batida",
+    "rua-lisa": "Lisa (sem textura)",
+    "calcada-de-concreto": "Calçada de concreto",
+    "pedra-portuguesa": "Pedra portuguesa",
+    "calcada-lisa": "Lisa (sem textura)",
+    "concreto": "Concreto",
+    "tijolo": "Tijolo",
+    "vidro": "Vidro",
+    "reboco": "Reboco",
+    "fachada-lisa": "Lisa (sem textura)"
+  },
+  "editor": {
+    "blockButton": "Quadra",
+    "buildingButton": "Prédio",
+    "resetButton": "Padrão da plataforma",
+    "qualityButton": "{px} px",
+    "unknownButton": "Textura fora do catálogo",
+    "city": "{part} da cidade: {surface}.",
+    "block": "Quadra {n}: {surface}.",
+    "building": "Fachada de {building}: {surface}.",
+    "likeGround": "como o chão da cidade",
+    "likeCity": "como a cidade",
+    "noBlocks": "Esta cidade não tem quadras (só a grade tem): escolha o chão com G.",
+    "noBuilding": "Chegue perto de um prédio para trocar a fachada dele.",
+    "reset": "Tudo no padrão da plataforma, como uma cidade publicada antes das texturas.",
+    "quality": "Texturas em {px} px.",
+    "refused": "Publicação recusada, nada mudou: {list}.",
+    "at": "em"
+  },
+  "buildings": {
+    "biblioteca": "Biblioteca",
+    "laboratorio": "Laboratório",
+    "auditorio": "Auditório",
+    "oficina": "Oficina",
+    "cafe": "Café",
+    "secretaria": "Secretaria",
+    "ginasio": "Ginásio",
+    "estudio": "Estúdio",
+    "observatorio": "Observatório",
+    "atelie": "Ateliê",
+    "reitoria": "Reitoria"
+  },
+  "joystick": {
+    "label": "Joystick: arraste para andar e girar"
+  }
+}

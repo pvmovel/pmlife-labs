@@ -1,0 +1,99 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentation"
+  },
+  "page": {
+    "eyebrow": "PoC · textured city",
+    "title": "Every city textured, without touching the database",
+    "lead": "The four cities from the streets PoC, published without any texture field, like the ones already stored in every institution's database. They open with the catalog default: grass on the blocks, asphalt on the streets, concrete sidewalks and a concrete facade in each building's own color. The keys change the texture of each part, of one block and of one building, and the panel shows the texture weight and the draw calls.",
+    "language": "Language",
+    "layout": "Layout",
+    "surfaces": "Textures",
+    "loading": "Loading the 3D city…",
+    "sceneLabel": "3D city, {layout} layout, with {count} buildings, {streets} streets and a {ground} ground.",
+    "default": "(platform default)",
+    "chosen": "(chosen)",
+    "own": "Own choices",
+    "ownInfo": "{blocks} of {total} blocks · {buildings} buildings",
+    "weight": "Texture weight",
+    "weightInfo": "{files} files in the city · {count} sent to the GPU ({px} px) · {kb} KB downloaded · {gpu} MB on the GPU",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} per frame (phone budget: {budget})",
+    "nearby": "Building in reach",
+    "nobody": "none",
+    "keysTitle": "Keys",
+    "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn",
+    "keysLayout": "1 to 4: pick the city (no streets, 3×3 grid, 5×5 grid, radial)",
+    "keysCity": "G, R, C and F: change the ground, street, sidewalk and facade texture of the whole city",
+    "keysOwn": "B: changes the texture of the block nearest the avatar · X: changes the facade of the building in reach",
+    "keysReset": "0: back to the platform default · Q: switches the resolution (512 or 256 px)",
+    "keysUnknown": "P: tries to publish a facade that is not in the catalog (it is refused, and nothing changes)",
+    "keysTouch": "On touch: the joystick walks and turns; the buttons do the rest"
+  },
+  "layouts": {
+    "none": "No streets",
+    "grid3": "3×3 grid",
+    "grid5": "5×5 grid",
+    "radial": "Radial"
+  },
+  "kinds": {
+    "ground": "Ground",
+    "street": "Streets",
+    "sidewalk": "Sidewalks",
+    "facade": "Facades"
+  },
+  "surfaces": {
+    "grama": "Grass",
+    "terra": "Dirt",
+    "areia": "Sand",
+    "piso-de-pedra": "Stone paving",
+    "chao-liso": "Plain (no texture)",
+    "asfalto": "Asphalt",
+    "paralelepipedo": "Cobblestone",
+    "terra-batida": "Packed dirt",
+    "rua-lisa": "Plain (no texture)",
+    "calcada-de-concreto": "Concrete sidewalk",
+    "pedra-portuguesa": "Portuguese pavement",
+    "calcada-lisa": "Plain (no texture)",
+    "concreto": "Concrete",
+    "tijolo": "Brick",
+    "vidro": "Glass",
+    "reboco": "Plaster",
+    "fachada-lisa": "Plain (no texture)"
+  },
+  "editor": {
+    "blockButton": "Block",
+    "buildingButton": "Building",
+    "resetButton": "Platform default",
+    "qualityButton": "{px} px",
+    "unknownButton": "Texture not in the catalog",
+    "city": "City {part}: {surface}.",
+    "block": "Block {n}: {surface}.",
+    "building": "{building} facade: {surface}.",
+    "likeGround": "same as the city ground",
+    "likeCity": "same as the city",
+    "noBlocks": "This city has no blocks (only the grid has them): pick the ground with G.",
+    "noBuilding": "Walk up to a building to change its facade.",
+    "reset": "Everything on the platform default, like a city published before textures.",
+    "quality": "Textures at {px} px.",
+    "refused": "Publication refused, nothing changed: {list}.",
+    "at": "at"
+  },
+  "buildings": {
+    "biblioteca": "Library",
+    "laboratorio": "Laboratory",
+    "auditorio": "Auditorium",
+    "oficina": "Workshop",
+    "cafe": "Café",
+    "secretaria": "Registrar",
+    "ginasio": "Gym",
+    "estudio": "Studio",
+    "observatorio": "Observatory",
+    "atelie": "Art studio",
+    "reitoria": "Rectorate"
+  },
+  "joystick": {
+    "label": "Joystick: drag to walk and turn"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Cidade com textura: o padrão para toda cidade, sem mexer no banco",
+  "summary": "As quatro cidades da PoC das ruas, publicadas sem nenhum campo de textura, abrem no padrão do catálogo: grama nas quadras, asfalto nas ruas, calçada de concreto e a fachada de concreto na cor de cada prédio. O autor troca a textura da cidade inteira, de uma quadra ou de um prédio, e volta ao padrão com uma tecla; uma textura fora do catálogo é recusada, apontando o campo. As texturas não acrescentam nenhum draw call, e o padrão pesa 138 KB baixados (1,3 MB na GPU do celular, em 256 px).",
+  "problem": "O campus era feito de cores lisas: o chão, as ruas e os prédios pareciam maquete. O pedido era dar textura a toda cidade que já existe, em todas as instituições, sem que ninguém precise republicar nada, e deixar o autor trocar depois. Os documentos publicados são versões imutáveis guardadas no banco de cada instituição, com o hash e o ETag dos bytes exatos: reescrevê-los seria arriscado. E tudo precisava caber no orçamento de 100 draw calls e na memória de um celular.",
+  "result": "A ausência do campo passou a significar o padrão: sem `surfaces`, cada parte usa a textura `default` do catálogo, e toda cidade antiga ganha a textura no deploy, sem migration. As escolhas são opcionais em três níveis (a cidade, a quadra pelo ponto que ela contém e o prédio), com a prioridade prédio ou quadra ➔ cidade ➔ padrão, e as regras ficam no domínio em TypeScript puro. A fachada é tingida pela cor do prédio; o chão e as ruas usam coordenadas de textura em metros, sem emenda entre as quadras. As 12 imagens CC0 (ambientCG) são WebP de 512 e 256 px importados pelo código, com hash, baixados e enviados à GPU uma vez só. O e2e lê do grafo do three.js a textura de cada parte e mede os draw calls: 27 a 46, os mesmos de antes.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Texturas",
+    "WebP",
+    "Desempenho",
+    "Draw calls",
+    "Cache",
+    "Clean Architecture",
+    "Validação",
+    "Acessibilidade",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US90",
+  "date": "2026-12-11",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre na grade 3×3, no padrão do catálogo. As teclas 1 a 4 trocam a cidade; G, R, C e F trocam a textura do chão, das ruas, das calçadas e das fachadas; B troca a textura da quadra mais perto do avatar e X a fachada do prédio no alcance; 0 volta ao padrão; Q troca a resolução (512 ou 256 px); P tenta publicar uma textura fora do catálogo e é recusada. O painel mostra o peso das texturas e os draw calls. No celular, os botões e o joystick fazem o mesmo, em 256 px. A cidade e os nomes dos prédios são inventados; as texturas são CC0 do ambientCG."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

@@ -526,6 +526,21 @@ jobs:
           [ -n "$CB_JS" ] && header "/pocs/poc-r3f-city-blocks-streets/dist/${CB_JS}" "immutable" || { echo "::error::não achei o bundle com hash da cidade em quadras"; fail=1; }
           CB_3D=$(curl -sS -A "pmlife-labs-smoke" "${CB_BASE}/${CB_JS}" | grep -o 'CampusCanvas-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$CB_3D" ] && header "/pocs/poc-r3f-city-blocks-streets/dist/assets/${CB_3D}" "immutable" || { echo "::error::o bundle da cidade em quadras não referencia o pedaço da cidade 3D (CampusCanvas-<hash>.js)"; fail=1; }
+          # US90: a cidade com textura (só front). O HTML sem cache; o bundle, o pedaço da cidade 3D e as texturas com hash
+          # e imutáveis; o código-fonte, o catálogo e as imagens originais bloqueados.
+          check "/catalogo/poc-r3f-city-terrain-textures/" 200
+          check "/pocs/poc-r3f-city-terrain-textures/dist/" 200
+          header "/pocs/poc-r3f-city-terrain-textures/dist/" "no-cache"
+          check "/pocs/poc-r3f-city-terrain-textures/src/Domain/Surfaces.ts" 403
+          check "/pocs/poc-r3f-city-terrain-textures/src/Content/surfaces.json" 403
+          check "/pocs/poc-r3f-city-terrain-textures/src/Content/surfaces/Grass004-512.webp" 403
+          TT_BASE="${LABS_URL}/pocs/poc-r3f-city-terrain-textures/dist"
+          TT_JS=$(curl -sS -A "pmlife-labs-smoke" "${TT_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$TT_JS" ] && header "/pocs/poc-r3f-city-terrain-textures/dist/${TT_JS}" "immutable" || { echo "::error::não achei o bundle com hash da cidade com textura"; fail=1; }
+          TT_3D=$(curl -sS -A "pmlife-labs-smoke" "${TT_BASE}/${TT_JS}" | grep -o 'CampusCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$TT_3D" ] && header "/pocs/poc-r3f-city-terrain-textures/dist/assets/${TT_3D}" "immutable" || { echo "::error::o bundle da cidade com textura não referencia o pedaço da cidade 3D (CampusCanvas-<hash>.js)"; fail=1; }
+          TT_IMG=$(curl -sS -A "pmlife-labs-smoke" "${TT_BASE}/assets/${TT_3D}" | grep -o 'Grass004-512-[A-Za-z0-9_-]*\.webp' | head -1)
+          [ -n "$TT_IMG" ] && header "/pocs/poc-r3f-city-terrain-textures/dist/assets/${TT_IMG}" "immutable" || { echo "::error::o pedaço da cidade 3D não referencia a grama com hash (Grass004-512-<hash>.webp)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

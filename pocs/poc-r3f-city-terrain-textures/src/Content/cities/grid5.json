@@ -1,0 +1,168 @@
+{
+  "halfSize": 15,
+  "start": {
+    "x": 0,
+    "z": 12.5,
+    "heading": 3.141592653589793
+  },
+  "streets": {
+    "layout": "grid",
+    "width": 2,
+    "x": [
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ],
+    "z": [
+      -10,
+      -5,
+      0,
+      5,
+      10
+    ]
+  },
+  "buildings": [
+    {
+      "id": "biblioteca",
+      "labelKey": "buildings.biblioteca",
+      "position": [
+        -13,
+        -13
+      ],
+      "size": [
+        3.4,
+        4,
+        3.4
+      ],
+      "color": "#0c8599"
+    },
+    {
+      "id": "laboratorio",
+      "labelKey": "buildings.laboratorio",
+      "position": [
+        -7.5,
+        -13
+      ],
+      "size": [
+        2.6,
+        5,
+        3.4
+      ],
+      "color": "#5f3dc4"
+    },
+    {
+      "id": "auditorio",
+      "labelKey": "buildings.auditorio",
+      "position": [
+        2.5,
+        -13
+      ],
+      "size": [
+        2.6,
+        3,
+        3.4
+      ],
+      "color": "#e8590c"
+    },
+    {
+      "id": "oficina",
+      "labelKey": "buildings.oficina",
+      "position": [
+        13,
+        -13
+      ],
+      "size": [
+        3.4,
+        3,
+        3.4
+      ],
+      "color": "#2f9e44"
+    },
+    {
+      "id": "cafe",
+      "labelKey": "buildings.cafe",
+      "position": [
+        -13,
+        -2.5
+      ],
+      "size": [
+        3.4,
+        3,
+        2.6
+      ],
+      "color": "#c2255c"
+    },
+    {
+      "id": "secretaria",
+      "labelKey": "buildings.secretaria",
+      "position": [
+        -2.5,
+        -7.5
+      ],
+      "size": [
+        2.6,
+        4,
+        2.6
+      ],
+      "color": "#1971c2"
+    },
+    {
+      "id": "ginasio",
+      "labelKey": "buildings.ginasio",
+      "position": [
+        7.5,
+        -2.5
+      ],
+      "size": [
+        2.6,
+        3.5,
+        2.6
+      ],
+      "color": "#f08c00"
+    },
+    {
+      "id": "estudio",
+      "labelKey": "buildings.estudio",
+      "position": [
+        13,
+        7.5
+      ],
+      "size": [
+        3.4,
+        3,
+        2.6
+      ],
+      "color": "#7048e8"
+    },
+    {
+      "id": "observatorio",
+      "labelKey": "buildings.observatorio",
+      "position": [
+        -7.5,
+        7.5
+      ],
+      "size": [
+        2.6,
+        6,
+        2.6
+      ],
+      "color": "#495057"
+    },
+    {
+      "id": "atelie",
+      "labelKey": "buildings.atelie",
+      "position": [
+        2.5,
+        13
+      ],
+      "size": [
+        2.6,
+        3,
+        3.4
+      ],
+      "color": "#d6336c"
+    }
+  ]
+}

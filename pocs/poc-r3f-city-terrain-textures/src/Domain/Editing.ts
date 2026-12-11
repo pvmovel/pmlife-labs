@@ -90,6 +90,23 @@ export function cycleBuildingSurface(c: Campus, catalog: readonly Surface[], bui
   };
 }
 
+/**
+ * O mostruário: cada prédio ganha uma fachada diferente do catálogo (só as com textura), para comparar lado a lado.
+ *
+ * @remarks
+ * Chamar de novo continua de onde o primeiro prédio parou: a cidade com menos prédios que fachadas mostra as próximas, e
+ * depois de todas volta ao começo. Sem estado guardado: a página sai da fachada do primeiro prédio.
+ */
+export function showcaseFacades(c: Campus, catalog: readonly Surface[]): Campus {
+  const textured = optionsOf(catalog, 'facade')
+    .filter((s) => s.file)
+    .map((s) => s.id);
+  if (!textured.length || !c.buildings.length) return c;
+  const first = textured.indexOf(c.buildings[0].surface ?? '');
+  const start = first < 0 ? 0 : (first + c.buildings.length) % textured.length;
+  return { ...c, buildings: c.buildings.map((b, i) => ({ ...b, surface: textured[(start + i) % textured.length] })) };
+}
+
 /** Volta ao padrão da plataforma: tira toda escolha de textura (a cidade fica como uma publicada antes da US90). */
 export function resetSurfaces(c: Campus): Campus {
   return { ...omit(c, 'surfaces', 'blocks'), buildings: c.buildings.map((b) => omit(b, 'surface')) };

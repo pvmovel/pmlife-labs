@@ -13,7 +13,17 @@
   { "id": "calcada-lisa", "kind": "sidewalk", "color": "#8d96a8", "tile": 1 },
   { "id": "concreto", "kind": "facade", "default": true, "file": "Concrete046", "tile": 3 },
   { "id": "tijolo", "kind": "facade", "file": "Bricks105", "tile": 1.5 },
-  { "id": "vidro", "kind": "facade", "file": "Facade024A", "tile": 4 },
+  { "id": "vidro", "kind": "facade", "file": "Facade024A", "tile": 4, "tint": false },
   { "id": "reboco", "kind": "facade", "file": "PaintedPlaster017", "tile": 3 },
+  { "id": "vidro-com-brises", "kind": "facade", "file": "Facade021A", "tile": 15, "tint": false },
+  { "id": "vidro-escuro", "kind": "facade", "file": "Facade023A", "tile": 10, "tint": false },
+  { "id": "vidro-espelhado", "kind": "facade", "file": "Facade001", "tile": 6, "tint": false },
+  { "id": "escritorio-aceso", "kind": "facade", "file": "Facade017", "tile": 15, "tint": false },
+  { "id": "escritorio-com-janelas", "kind": "facade", "file": "Facade019A", "tile": 5, "tint": false },
+  { "id": "porcelanato", "kind": "facade", "file": "Tiles040", "tile": 4 },
+  { "id": "metal-ondulado", "kind": "facade", "file": "CorrugatedSteel009", "tile": 2 },
+  { "id": "paineis-de-concreto", "kind": "facade", "file": "concrete_panels", "tile": 3 },
+  { "id": "placas-escuras", "kind": "facade", "file": "concrete_tile_facade", "tile": 3, "tint": false },
+  { "id": "telha-metalica", "kind": "facade", "file": "box_profile_metal_sheet", "tile": 2 },
   { "id": "fachada-lisa", "kind": "facade", "tile": 1 }
 ]

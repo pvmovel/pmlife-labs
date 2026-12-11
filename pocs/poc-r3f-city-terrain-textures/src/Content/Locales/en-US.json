@@ -26,7 +26,7 @@
     "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn",
     "keysLayout": "1 to 4: pick the city (no streets, 3×3 grid, 5×5 grid, radial)",
     "keysCity": "G, R, C and F: change the ground, street, sidewalk and facade texture of the whole city",
-    "keysOwn": "B: changes the texture of the block nearest the avatar · X: changes the facade of the building in reach",
+    "keysOwn": "B: changes the texture of the block nearest the avatar · X: changes the facade of the building in reach · Y: showcase, each building with a different facade (again: the next ones)",
     "keysReset": "0: back to the platform default · Q: switches the resolution (512 or 256 px)",
     "keysUnknown": "P: tries to publish a facade that is not in the catalog (it is refused, and nothing changes)",
     "keysTouch": "On touch: the joystick walks and turns; the buttons do the rest"
@@ -60,10 +60,21 @@
     "tijolo": "Brick",
     "vidro": "Glass",
     "reboco": "Plaster",
+    "vidro-com-brises": "Glass with fins",
+    "vidro-escuro": "Dark glass",
+    "vidro-espelhado": "Mirrored glass",
+    "escritorio-aceso": "Lit offices",
+    "escritorio-com-janelas": "Office windows",
+    "porcelanato": "Porcelain panels",
+    "metal-ondulado": "Corrugated metal",
+    "paineis-de-concreto": "Concrete panels",
+    "placas-escuras": "Dark panels",
+    "telha-metalica": "Metal sheet",
     "fachada-lisa": "Plain (no texture)"
   },
   "editor": {
     "blockButton": "Block",
+    "showcaseButton": "Showcase",
     "buildingButton": "Building",
     "resetButton": "Platform default",
     "qualityButton": "{px} px",
@@ -77,6 +88,7 @@
     "noBuilding": "Walk up to a building to change its facade.",
     "reset": "Everything on the platform default, like a city published before textures.",
     "quality": "Textures at {px} px.",
+    "showcase": "Facade showcase: {list}.",
     "refused": "Publication refused, nothing changed: {list}.",
     "at": "at"
   },

@@ -1,8 +1,8 @@
 // Um prédio: só traduz o dado (posição, tamanho, cor, rótulo) em objetos 3D. Nenhum prédio existe no código. Desde a
 // US90, a fachada tem a textura da cidade (ou a do prédio), TINGIDA pela cor dele: cada prédio continua com a sua cor,
-// e a fachada ganha o desenho. A repetição segue o tamanho do prédio, para o tijolo não esticar num prédio largo.
+// e a fachada ganha o desenho. As fachadas com janelas (`tint: false`) só ganham um toque da cor. A repetição segue o tamanho do prédio, para o tijolo não esticar num prédio largo.
 import { Billboard, Text } from '@react-three/drei';
-import { MeshBasicMaterial } from 'three';
+import { Color, MeshBasicMaterial } from 'three';
 import type { Building } from '../../Domain/Campus';
 import type { Surface } from '../../Domain/Surfaces';
 import { useSurfaceTexture, type TextureQuality } from './surfaceTextures';
@@ -17,6 +17,8 @@ export function Building3D({ building, label, facade, quality, highlighted = fal
   const [w, h, d] = building.size;
   // Cada face da caixa vai de 0 a 1 na textura: a repetição usa o lado maior, para o desenho não esticar.
   const map = useSurfaceTexture(facade, quality, [Math.max(w, d) / facade.tile, h / facade.tile]);
+  // Fachada com janelas (tint: false): a cor do prédio só tinge de leve (20%), para o vidro não sair colorido.
+  const color = map && facade.tint === false ? '#' + new Color('#ffffff').lerp(new Color(building.color), 0.2).getHexString() : building.color;
   return (
     <group name={building.id} position={[x, 0, z]}>
       {/* Contorno no chão quando o avatar está no alcance: mostra com qual prédio o aviso fala. */}
@@ -28,7 +30,7 @@ export function Building3D({ building, label, facade, quality, highlighted = fal
       )}
       <mesh name={`${building.id}:corpo`} position={[0, h / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[w, h, d]} />
-        <meshStandardMaterial key={map ? map.uuid : 'liso'} map={map} color={building.color} roughness={0.6} metalness={0.05} />
+        <meshStandardMaterial key={map ? map.uuid : 'liso'} map={map} color={color} roughness={0.6} metalness={0.05} />
       </mesh>
       {/* Fonte local, importada pelo código (sai com hash no build): nada de CDN nem cache velho. */}
       <Billboard position={[0, h + 0.8, 0]}>

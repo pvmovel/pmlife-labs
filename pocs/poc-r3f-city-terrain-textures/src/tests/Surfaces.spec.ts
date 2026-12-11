@@ -3,7 +3,7 @@
 // coordenadas em metros e uma malha por textura).
 import { describe, expect, it } from 'vitest';
 import { toCampus, type Campus } from '../Domain/Campus';
-import { cycleBlockSurface, cycleBuildingSurface, cycleCitySurface, nearestBlock, publish, resetSurfaces, withUnknownSurface } from '../Domain/Editing';
+import { cycleBlockSurface, cycleBuildingSurface, cycleCitySurface, nearestBlock, publish, resetSurfaces, showcaseFacades, withUnknownSurface } from '../Domain/Editing';
 import { blocksOf } from '../Domain/Streets';
 import {
   blockAt,
@@ -43,6 +43,25 @@ describe('o catálogo', () => {
       expect(options.length).toBeGreaterThan(2);
       expect(options.some((s) => !s.file)).toBe(true);
     }
+  });
+  it('as fachadas: as 4 primeiras continuam, mais 10 modernas, e a lisa por último', () => {
+    const facades = optionsOf(CATALOG, 'facade').map(ids);
+    expect(facades).toHaveLength(15);
+    expect(facades.slice(0, 4)).toEqual(['concreto', 'tijolo', 'vidro', 'reboco']);
+    expect(facades.at(-1)).toBe('fachada-lisa');
+  });
+  it('as fachadas com janelas só levam um toque da cor do prédio (tint: false); tijolo e chapas levam a cor inteira', () => {
+    const untinted = CATALOG.filter((s) => s.tint === false).map(ids);
+    expect(untinted).toEqual(['vidro', 'vidro-com-brises', 'vidro-escuro', 'vidro-espelhado', 'escritorio-aceso', 'escritorio-com-janelas', 'placas-escuras']);
+    expect(CATALOG.filter((s) => s.tint === false).every((s) => s.kind === 'facade' && s.file)).toBe(true);
+    // Só o `false` vale: qualquer outro valor é como não ter o campo (a cor inteira).
+    const withTrue = toCatalog(surfaces.map((s) => (s.id === 'concreto' ? { ...s, tint: true } : s)));
+    expect(withTrue.find((s) => s.id === 'concreto')?.tint).toBeUndefined();
+  });
+  it('toda textura com arquivo tem as duas resoluções na pasta (512 e 256 px), e a pasta não tem arquivo sobrando', () => {
+    const files = new Set(Object.keys(import.meta.glob('../Content/surfaces/*.webp')).map((p) => p.split('/').pop()));
+    const expected = new Set([...new Set(CATALOG.flatMap((s) => (s.file ? [s.file] : [])))].flatMap((f) => [`${f}-512.webp`, `${f}-256.webp`]));
+    expect(files).toEqual(expected);
   });
   it('um catálogo com dois padrões, sem padrão ou com id repetido é recusado', () => {
     const broken: Surface[] = [...CATALOG, { id: 'grama', kind: 'ground', default: true, tile: 1 }];
@@ -158,7 +177,19 @@ describe('o editor: trocar, voltar ao padrão e a cor lisa por escolha', () => {
       c = cycleBuildingSurface(c, CATALOG, id);
       seen.push(c.buildings[0].surface);
     }
-    expect(seen).toEqual(['concreto', 'tijolo', 'vidro', 'reboco', 'fachada-lisa', undefined]);
+    expect(seen).toEqual([...optionsOf(CATALOG, 'facade').map(ids), undefined]);
+    expect(seen.slice(0, 4)).toEqual(['concreto', 'tijolo', 'vidro', 'reboco']);
+  });
+  it('o mostruário: cada prédio com uma fachada diferente; de novo, as próximas, até voltar ao começo', () => {
+    const textured = optionsOf(CATALOG, 'facade').filter((s) => s.file).map(ids);
+    const first = showcaseFacades(GRID3, CATALOG);
+    expect(first.buildings.map((b) => b.surface)).toEqual(textured.slice(0, GRID3.buildings.length));
+    expect(codes(first)).toEqual([]);
+    const second = showcaseFacades(first, CATALOG);
+    expect(second.buildings[0].surface).toBe(textured[GRID3.buildings.length]);
+    const seen = new Set([...first.buildings, ...second.buildings].map((b) => b.surface));
+    expect(seen).toEqual(new Set(textured)); // 8 prédios, 14 fachadas: duas vezes mostram todas
+    expect(resetSurfaces(second)).toEqual(GRID3);
   });
   it('o padrão da plataforma tira toda escolha: a cidade volta a ser a publicada antes da US90', () => {
     const edited = cycleBuildingSurface(cycleBlockSurface(cycleCitySurface(GRID3, CATALOG, 'street'), CATALOG, -11, -11)!.campus, CATALOG, 'biblioteca');

@@ -84,6 +84,19 @@ describe('a cidade com textura na tela', () => {
     expect(screen.getByTestId('building-prompt')).toHaveTextContent('Tijolo');
   });
 
+  it('Y monta o mostruário: cada prédio com uma fachada diferente; de novo, as próximas', async () => {
+    await renderApp();
+    expect(screen.getByTestId('showcase')).toHaveAttribute('aria-keyshortcuts', 'Y');
+    key('y');
+    const first = Object.values(scene.props!.resolved.facades).map((s) => s.id);
+    expect(new Set(first).size).toBe(CITIES.grid3.buildings.length);
+    expect(said()).toMatch(/^Mostruário das fachadas: Biblioteca: Concreto · .*Vidro com brises/);
+    key('y');
+    expect(said()).toMatch(/^Mostruário das fachadas: Biblioteca: Escritório com janelas · /);
+    key('0');
+    await waitFor(() => expect(scene.props?.campus).toEqual(CITIES.grid3));
+  });
+
   it('0 volta ao padrão da plataforma: a cidade fica igual à publicada antes das texturas', async () => {
     await renderApp();
     key('g');

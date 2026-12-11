@@ -4,6 +4,7 @@
 //   2. quadra com textura (B) e prédio com fachada própria (X), só naquela quadra e naquele prédio;
 //   3. a cor lisa por escolha (G até "lisa"): o chão sem textura e a grade de antes;
 //   4. textura desconhecida recusada (P): o aviso aponta o campo, e a cena não muda; 0 volta ao padrão;
+//      o mostruário (Y): cada prédio com uma fachada diferente, sem draw call a mais, e de novo as próximas;
 //   5. Q troca para 256 px; no celular emulado, as texturas já abrem em 256 px, e nada passa da largura da tela;
 //   6. toda textura baixada tem hash no nome (o cache do Cloudflare não segura versão velha).
 // E nenhum erro nem requisição externa. No WebGL por software, a cena com textura roda a poucos quadros por segundo: as
@@ -188,6 +189,23 @@ try {
   await page.keyboard.press('Digit0');
   await page.waitForFunction(() => window.__drawnSurfaces?.blocks.length === 0 && window.__drawnSurfaces?.facades.ginasio === 'concreto', { timeout: 120000, polling: 100 });
   check(true, '0 volta ao padrão da plataforma: sem quadra nem fachada própria');
+
+  // O mostruário (Y): cada prédio com uma fachada diferente; de novo, as próximas fachadas do catálogo.
+  step('mostruário das fachadas');
+  const noShow = await drawn(page);
+  await page.keyboard.press('KeyY');
+  await page.waitForFunction(() => { const f = Object.values(window.__drawnSurfaces?.facades ?? {}); return f.length > 0 && new Set(f).size === f.length && !f.includes('liso'); }, { timeout: 120000, polling: 100 });
+  const show1 = await drawn(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/3-mostruario-1.png` });
+  await page.keyboard.press('KeyY');
+  await page.waitForFunction((prev) => { const f = window.__drawnSurfaces?.facades ?? {}; return Object.values(f).every((x) => x !== 'liso') && JSON.stringify(f) !== prev; }, { timeout: 120000, polling: 100 }, JSON.stringify(show1.surfaces.facades));
+  await page.waitForFunction(() => !Object.values(window.__drawnSurfaces?.facades ?? {}).includes('liso'), { timeout: 120000, polling: 100 });
+  const show2 = await drawn(page);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/3-mostruario-2.png` });
+  const seen = new Set([...Object.values(show1.surfaces.facades), ...Object.values(show2.surfaces.facades)]);
+  check(show1.calls === noShow.calls && seen.size >= 14, `Y monta o mostruário: ${seen.size} fachadas diferentes em duas vezes, sem draw call a mais (${noShow.calls} ➔ ${show1.calls})`, await text(page, '[data-testid="game-said"]'));
+  await page.keyboard.press('Digit0');
+  await page.waitForFunction(() => Object.values(window.__drawnSurfaces?.facades ?? {}).every((f) => f === 'concreto'), { timeout: 120000, polling: 100 });
 
   // 4. A cor lisa por escolha, na cidade sem ruas: o chão sem textura e a grade de antes.
   await choose(page, '1', 'none');

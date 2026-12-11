@@ -4,7 +4,7 @@
 // catálogo (recusada). O painel mostra os draw calls e o peso das texturas, contra o orçamento da US56.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toCampus, type Campus } from '../Domain/Campus';
-import { cycleBlockSurface, cycleBuildingSurface, cycleCitySurface, FIELD_OF, publish, resetSurfaces, withUnknownSurface } from '../Domain/Editing';
+import { cycleBlockSurface, cycleBuildingSurface, cycleCitySurface, FIELD_OF, publish, resetSurfaces, showcaseFacades, withUnknownSurface } from '../Domain/Editing';
 import type { AvatarState, MoveInput } from '../Domain/Movement';
 import { startIsFree } from '../Domain/Movement';
 import { AVATAR_SCALE, followAt, movementAt } from '../Domain/Scale';
@@ -136,6 +136,11 @@ export function App() {
         const own = (r.campus.blocks ?? []).find((b) => blockAt(r.campus, b.at[0], b.at[1]) === r.block)?.surface;
         return apply(r.campus, t('editor.block', { n: r.block + 1, surface: own ? name(CATALOG.find((s) => s.id === own)!) : t('editor.likeGround') }));
       }
+      if (key === 'showcase') {
+        const draft = showcaseFacades(campus, CATALOG);
+        const list = draft.buildings.map((b) => `${t(b.labelKey)}: ${name(CATALOG.find((s) => s.id === b.surface)!)}`).join(' · ');
+        return apply(draft, t('editor.showcase', { list }));
+      }
       if (key === 'building') {
         if (!nearby) return setSaid(t('editor.noBuilding'));
         const draft = cycleBuildingSurface(campus, CATALOG, nearby.id);
@@ -211,6 +216,7 @@ export function App() {
           {SURFACE_KINDS.map((k) => button(KIND_HOTKEY[k], t(`kinds.${k}`), `kind-${k}`))}
           {button('block', t('editor.blockButton'), 'block')}
           {button('building', t('editor.buildingButton'), 'building')}
+          {button('showcase', t('editor.showcaseButton'), 'showcase')}
         </div>
         <div className="group">
           {button('reset', t('editor.resetButton'), 'reset')}

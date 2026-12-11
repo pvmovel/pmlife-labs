@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentação"
+  },
+  "page": {
+    "eyebrow": "PoC · cidade em quadras",
+    "title": "A mesma cidade, com ruas e quadras",
+    "lead": "Um mapa fictício de 30 × 30 m em quatro traçados: sem ruas (como antes), grade 3×3, grade 5×5 e radial, com um prédio central e uma rua até cada prédio ao redor. O avatar fica com 60% do tamanho, e o mapa não muda: na grade 5×5 cabem o dobro de prédios. Ande com WASD ou as setas e compare as escalas.",
+    "language": "Idioma",
+    "layout": "Traçado",
+    "scale": "Escala do avatar",
+    "scaleNew": "Escala nova (0,6)",
+    "loading": "Carregando a cidade 3D…",
+    "sceneLabel": "Cidade 3D, traçado {layout}, com {count} prédios e {streets} ruas.",
+    "layoutInfo": "{buildings} prédios · {streets} ruas · {blocks} quadras",
+    "scaleInfo": "{scale} · velocidade {speed} m/s · colisão de {radius} m de cada lado",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} por quadro (orçamento do celular: {budget})",
+    "nearby": "Prédio no alcance",
+    "nobody": "nenhum",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
+    "keysLayout": "1 a 4: escolhem o traçado (sem ruas, grade 3×3, grade 5×5, radial)",
+    "keysScale": "K: troca a escala do avatar (a nova, 0,6, ou a de antes, 1)",
+    "keysMisplace": "P: tenta publicar a cidade com um prédio sobre a rua (é recusada, e nada muda)",
+    "keysTouch": "No toque: o joystick anda e gira; os botões fazem o resto"
+  },
+  "layouts": {
+    "none": "Sem ruas",
+    "grid3": "Grade 3×3",
+    "grid5": "Grade 5×5",
+    "radial": "Radial"
+  },
+  "editor": {
+    "misplace": "Pôr um prédio sobre a rua",
+    "noStreets": "Esta cidade não tem ruas: não há onde pôr o prédio.",
+    "refused": "Publicação recusada, nada mudou: {list}.",
+    "problem": "{building} está sobre a rua ({code} em {path})"
+  },
+  "buildings": {
+    "biblioteca": "Biblioteca",
+    "laboratorio": "Laboratório",
+    "auditorio": "Auditório",
+    "oficina": "Oficina",
+    "cafe": "Café",
+    "secretaria": "Secretaria",
+    "ginasio": "Ginásio",
+    "estudio": "Estúdio",
+    "observatorio": "Observatório",
+    "atelie": "Ateliê",
+    "reitoria": "Reitoria"
+  },
+  "joystick": {
+    "label": "Joystick: arraste para andar e girar"
+  }
+}

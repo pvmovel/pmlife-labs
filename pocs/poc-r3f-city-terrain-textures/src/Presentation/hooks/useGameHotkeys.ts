@@ -1,5 +1,5 @@
 // Atalhos da PoC: 1 a 4 escolhem o traçado; G, R, C e F trocam a textura do chão, das ruas, das calçadas e das
-// fachadas; B troca a da quadra mais perto do avatar e X a fachada do prédio no alcance; 0 volta ao padrão; Q troca a
+// fachadas; B troca a da quadra mais perto do avatar, X a fachada do prédio no alcance e Y monta o mostruário das fachadas; 0 volta ao padrão; Q troca a
 // resolução; P tenta publicar uma textura fora do catálogo. Nunca disparam enquanto se digita (input, textarea, select ou
 // editor), nem com Ctrl/Cmd/Alt, nem ao segurar a tecla.
 import { useEffect } from 'react';
@@ -15,6 +15,7 @@ export type GameHotkey =
   | 'facade'
   | 'block'
   | 'building'
+  | 'showcase'
   | 'reset'
   | 'quality'
   | 'unknown';
@@ -30,6 +31,7 @@ const KEYS: Record<string, GameHotkey> = {
   f: 'facade',
   b: 'block',
   x: 'building',
+  y: 'showcase',
   '0': 'reset',
   q: 'quality',
   p: 'unknown',

@@ -26,7 +26,7 @@
     "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
     "keysLayout": "1 a 4: escolhem a cidade (sem ruas, grade 3×3, grade 5×5, radial)",
     "keysCity": "G, R, C e F: trocam a textura do chão, das ruas, das calçadas e das fachadas da cidade inteira",
-    "keysOwn": "B: troca a textura da quadra mais perto do avatar · X: troca a fachada do prédio no alcance",
+    "keysOwn": "B: troca a textura da quadra mais perto do avatar · X: troca a fachada do prédio no alcance · Y: mostruário, cada prédio com uma fachada diferente (de novo: as próximas)",
     "keysReset": "0: volta ao padrão da plataforma · Q: troca a resolução (512 ou 256 px)",
     "keysUnknown": "P: tenta publicar uma fachada que não está no catálogo (é recusada, e nada muda)",
     "keysTouch": "No toque: o joystick anda e gira; os botões fazem o resto"
@@ -60,10 +60,21 @@
     "tijolo": "Tijolo",
     "vidro": "Vidro",
     "reboco": "Reboco",
+    "vidro-com-brises": "Vidro com brises",
+    "vidro-escuro": "Vidro escuro",
+    "vidro-espelhado": "Vidro espelhado",
+    "escritorio-aceso": "Escritório aceso",
+    "escritorio-com-janelas": "Escritório com janelas",
+    "porcelanato": "Porcelanato",
+    "metal-ondulado": "Metal ondulado",
+    "paineis-de-concreto": "Painéis de concreto",
+    "placas-escuras": "Placas escuras",
+    "telha-metalica": "Telha metálica",
     "fachada-lisa": "Lisa (sem textura)"
   },
   "editor": {
     "blockButton": "Quadra",
+    "showcaseButton": "Mostruário",
     "buildingButton": "Prédio",
     "resetButton": "Padrão da plataforma",
     "qualityButton": "{px} px",
@@ -77,6 +88,7 @@
     "noBuilding": "Chegue perto de um prédio para trocar a fachada dele.",
     "reset": "Tudo no padrão da plataforma, como uma cidade publicada antes das texturas.",
     "quality": "Texturas em {px} px.",
+    "showcase": "Mostruário das fachadas: {list}.",
     "refused": "Publicação recusada, nada mudou: {list}.",
     "at": "em"
   },

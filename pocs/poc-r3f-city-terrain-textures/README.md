@@ -13,6 +13,7 @@ prédio**. Nenhuma cidade precisou ser republicada, e nenhum dado mudou.
 | **G, R, C e F** | trocam a textura do chão, das ruas, das calçadas e das fachadas da cidade inteira, até a "Lisa (sem textura)" |
 | **B** | troca a textura da quadra mais perto do avatar: "como o chão" ➔ cada textura de chão ➔ "como o chão" |
 | **X** | troca a fachada do prédio no alcance: "como a cidade" ➔ cada fachada ➔ "como a cidade" |
+| **Y** | o **mostruário**: cada prédio ganha uma fachada diferente, para comparar lado a lado; de novo, as próximas (duas vezes mostram todas) |
 | **0** | volta ao padrão da plataforma: a cidade fica igual à publicada antes das texturas |
 | **Q** | troca a resolução das texturas: 512 px (computador) ou 256 px (celular) |
 | **P** | tenta publicar uma fachada que não está no catálogo: **recusada**, apontando o campo (`SURFACE_UNKNOWN em /buildings/0/surface`), e nada muda |
@@ -28,10 +29,15 @@ draw calls de cada quadro. A cidade e os nomes dos prédios são inventados.
 | Chão (e quadras) | grama | terra, areia, piso de pedra, lisa |
 | Ruas | asfalto | paralelepípedo, terra batida, lisa |
 | Calçadas | calçada de concreto | pedra portuguesa, lisa |
-| Fachadas | concreto | tijolo, vidro, reboco, lisa |
+| Fachadas | concreto | tijolo, vidro, reboco, vidro com brises, vidro escuro, vidro espelhado, escritório aceso, escritório com janelas, porcelanato, metal ondulado, painéis de concreto, placas escuras, telha metálica, lisa |
 
-As 12 imagens vêm do [ambientCG](https://ambientcg.com/), em **CC0** (domínio público). De cada material, só o mapa de
-cor, reduzido para **WebP** de 512 e de 256 px. A fonte de cada arquivo está em
+As 22 imagens são **CC0** (domínio público): 19 do [ambientCG](https://ambientcg.com/) e 3 do
+[Poly Haven](https://polyhaven.com/). De cada material, só o mapa de cor, reduzido para **WebP** de 512 e de 256 px.
+
+**As fachadas com janelas** (os vidros, os escritórios e as placas escuras) têm `tint: false` no catálogo: a cor do
+prédio só tinge de leve (20%), senão o vidro sairia vermelho ou roxo. As outras (concreto, tijolo, reboco, porcelanato e
+as chapas) são multiplicadas pela cor inteira do prédio. O mosaico das fachadas com janelas faz cada andar ter cerca de
+1,25 m, na escala dos prédios da demo. A fonte de cada arquivo está em
 [`src/Content/surfaces/LICENSES.md`](src/Content/surfaces/LICENSES.md).
 
 ## Como funciona
@@ -73,8 +79,8 @@ src/
 | radial | 37 | 37 | 4 | 5,3 MB (512 px) |
 | grade 3×3 no celular | 28 | — | 4 | **1,3 MB (256 px)** |
 
-O padrão inteiro (4 imagens de 512 px) pesa **138 KB baixados**; em 256 px, menos de 30 KB. O catálogo inteiro, nas duas
-resoluções, soma cerca de 500 KB. As texturas **não acrescentam nenhum draw call**, e o pior caso continua 46 de 100.
+O padrão inteiro (4 imagens de 512 px) pesa **138 KB baixados**; em 256 px, menos de 30 KB. O catálogo inteiro (22 imagens), nas duas
+resoluções, soma cerca de 1 MB, mas só se baixa o que a cidade usa. As texturas **não acrescentam nenhum draw call**, e o pior caso continua 46 de 100.
 
 ### WebP ou KTX2
 
@@ -99,7 +105,8 @@ caminho se o catálogo crescer para texturas de 1024 px ou mais.
 
 1. as 4 cidades, sem campo de textura, desenham o padrão (lido do grafo do three.js), dentro do orçamento, com o peso medido;
 2. B pinta a quadra mais perto de terra (1 draw call a mais), e X troca só a fachada do Ginásio para tijolo;
-3. P: a publicação recusada, apontando o campo, e a cena igual; 0 volta ao padrão;
+3. P: a publicação recusada, apontando o campo, e a cena igual; 0 volta ao padrão; Y monta o mostruário (14 fachadas em
+   duas vezes, sem draw call a mais);
 4. a cor lisa no chão da cidade sem ruas, com a grade de antes;
 5. Q troca para 256 px; no celular emulado, as texturas já abrem em 256 px, sem teclas na tela e nada passando da largura;
 6. toda imagem baixada tem hash no nome, nenhum erro na página e nenhuma requisição a outra origem.

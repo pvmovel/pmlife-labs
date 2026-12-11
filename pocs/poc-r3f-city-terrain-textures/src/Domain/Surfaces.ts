@@ -22,6 +22,11 @@ export interface Surface {
   readonly tile: number;
   /** A cor lisa, quando não há arquivo (nas fachadas, a cor é a do próprio prédio). */
   readonly color?: string;
+  /**
+   * `false` nas fachadas com janelas (vidro, escritório): a cor do prédio só tinge de leve, senão o vidro sairia vermelho
+   * ou verde. Sem o campo, a textura é multiplicada pela cor inteira do prédio (tijolo, concreto, reboco, chapas).
+   */
+  readonly tint?: false;
 }
 
 /** As escolhas da cidade inteira; o que faltar usa o padrão do catálogo. */
@@ -228,6 +233,7 @@ export function toCatalog(raw: unknown): Surface[] {
       ...(r.default === true ? { default: true } : {}),
       ...(typeof r.file === 'string' ? { file: r.file } : {}),
       ...(typeof r.color === 'string' ? { color: r.color } : {}),
+      ...(r.tint === false ? { tint: false as const } : {}),
     };
   });
   const problems = catalogProblems(list);

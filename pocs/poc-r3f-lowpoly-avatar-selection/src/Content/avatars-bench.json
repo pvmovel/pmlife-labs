@@ -1,0 +1,310 @@
+[
+  {
+    "id": "kenney:male-a",
+    "original": 245232,
+    "plain": 164256,
+    "meshopt": 33024,
+    "draco": 76816
+  },
+  {
+    "id": "kenney:male-b",
+    "original": 238300,
+    "plain": 158408,
+    "meshopt": 32068,
+    "draco": 76176
+  },
+  {
+    "id": "kenney:male-c",
+    "original": 259876,
+    "plain": 176416,
+    "meshopt": 35844,
+    "draco": 77320
+  },
+  {
+    "id": "kenney:male-d",
+    "original": 243700,
+    "plain": 162984,
+    "meshopt": 33044,
+    "draco": 76800
+  },
+  {
+    "id": "kenney:male-e",
+    "original": 235644,
+    "plain": 156316,
+    "meshopt": 30972,
+    "draco": 76852
+  },
+  {
+    "id": "kenney:male-f",
+    "original": 247520,
+    "plain": 166048,
+    "meshopt": 33552,
+    "draco": 76632
+  },
+  {
+    "id": "kenney:male-g",
+    "original": 263036,
+    "plain": 179056,
+    "meshopt": 36396,
+    "draco": 77368
+  },
+  {
+    "id": "kenney:female-a",
+    "original": 269200,
+    "plain": 184200,
+    "meshopt": 37456,
+    "draco": 77436
+  },
+  {
+    "id": "kenney:female-b",
+    "original": 249988,
+    "plain": 168156,
+    "meshopt": 34396,
+    "draco": 76796
+  },
+  {
+    "id": "kenney:female-c",
+    "original": 249904,
+    "plain": 168076,
+    "meshopt": 34268,
+    "draco": 76932
+  },
+  {
+    "id": "kenney:female-d",
+    "original": 255988,
+    "plain": 173228,
+    "meshopt": 35500,
+    "draco": 77212
+  },
+  {
+    "id": "kenney:female-e",
+    "original": 245116,
+    "plain": 164160,
+    "meshopt": 33188,
+    "draco": 76700
+  },
+  {
+    "id": "kenney:female-f",
+    "original": 256600,
+    "plain": 173712,
+    "meshopt": 35340,
+    "draco": 77232
+  },
+  {
+    "id": "kenney:worker",
+    "original": 260236,
+    "plain": 176752,
+    "meshopt": 35664,
+    "draco": 77340
+  },
+  {
+    "id": "kenney:soldier",
+    "original": 281620,
+    "plain": 194480,
+    "meshopt": 40168,
+    "draco": 77552
+  },
+  {
+    "id": "kenney:knight",
+    "original": 258268,
+    "plain": 174988,
+    "meshopt": 36128,
+    "draco": 76580
+  },
+  {
+    "id": "kenney:raider",
+    "original": 264756,
+    "plain": 180448,
+    "meshopt": 36832,
+    "draco": 77276
+  },
+  {
+    "id": "kenney:alien",
+    "original": 273272,
+    "plain": 187564,
+    "meshopt": 38104,
+    "draco": 77168
+  },
+  {
+    "id": "kenney:robot",
+    "original": 264540,
+    "plain": 180264,
+    "meshopt": 36260,
+    "draco": 76480
+  },
+  {
+    "id": "kenney:zombie",
+    "original": 239680,
+    "plain": 159532,
+    "meshopt": 32432,
+    "draco": 76320
+  },
+  {
+    "id": "kaykit:barbarian",
+    "original": 3613268,
+    "plain": 2364968,
+    "meshopt": 212672,
+    "draco": 2134624
+  },
+  {
+    "id": "kaykit:knight",
+    "original": 3659532,
+    "plain": 2385688,
+    "meshopt": 217700,
+    "draco": 2133704
+  },
+  {
+    "id": "kaykit:mage",
+    "original": 3589240,
+    "plain": 2356264,
+    "meshopt": 208416,
+    "draco": 2132064
+  },
+  {
+    "id": "kaykit:rogue",
+    "original": 3616284,
+    "plain": 2340732,
+    "meshopt": 204000,
+    "draco": 2129376
+  },
+  {
+    "id": "kaykit:rogue-hooded",
+    "original": 3597652,
+    "plain": 2319788,
+    "meshopt": 199548,
+    "draco": 2127376
+  },
+  {
+    "id": "kaykit:skeleton-mage",
+    "original": 4761048,
+    "plain": 3287048,
+    "meshopt": 215216,
+    "draco": 3047856
+  },
+  {
+    "id": "kaykit:skeleton-minion",
+    "original": 4814296,
+    "plain": 3339372,
+    "meshopt": 229776,
+    "draco": 3053780
+  },
+  {
+    "id": "kaykit:skeleton-rogue",
+    "original": 4827024,
+    "plain": 3363392,
+    "meshopt": 235536,
+    "draco": 3055076
+  },
+  {
+    "id": "kaykit:skeleton-warrior",
+    "original": 4863620,
+    "plain": 3418792,
+    "meshopt": 247128,
+    "draco": 3059568
+  },
+  {
+    "id": "vuena:hero",
+    "original": 370184,
+    "plain": 333804,
+    "meshopt": 97388,
+    "draco": 153512
+  },
+  {
+    "id": "vuena:knight",
+    "original": 409540,
+    "plain": 378408,
+    "meshopt": 106016,
+    "draco": 155852
+  },
+  {
+    "id": "vuena:wizard",
+    "original": 415396,
+    "plain": 385032,
+    "meshopt": 106248,
+    "draco": 157316
+  },
+  {
+    "id": "vuena:pirate",
+    "original": 449348,
+    "plain": 423720,
+    "meshopt": 113144,
+    "draco": 158956
+  },
+  {
+    "id": "vuena:astronaut",
+    "original": 450796,
+    "plain": 425244,
+    "meshopt": 113484,
+    "draco": 159376
+  },
+  {
+    "id": "vuena:robot",
+    "original": 339320,
+    "plain": 298632,
+    "meshopt": 91284,
+    "draco": 152380
+  },
+  {
+    "id": "vuena:zombie",
+    "original": 344240,
+    "plain": 304344,
+    "meshopt": 91560,
+    "draco": 151732
+  },
+  {
+    "id": "vuena:princess",
+    "original": 386828,
+    "plain": 352660,
+    "meshopt": 100596,
+    "draco": 154912
+  },
+  {
+    "id": "gobkit:office-lady",
+    "original": 444100,
+    "plain": 402808,
+    "meshopt": 109360,
+    "draco": 77848
+  },
+  {
+    "id": "gobkit:schoolkid",
+    "original": 357372,
+    "plain": 306092,
+    "meshopt": 83104,
+    "draco": 71564
+  },
+  {
+    "id": "gobkit:cashier",
+    "original": 469516,
+    "plain": 425916,
+    "meshopt": 105164,
+    "draco": 72288
+  },
+  {
+    "id": "gobkit:food-courier",
+    "original": 510424,
+    "plain": 469572,
+    "meshopt": 111416,
+    "draco": 77716
+  },
+  {
+    "id": "gobkit:grandma",
+    "original": 533092,
+    "plain": 498048,
+    "meshopt": 124492,
+    "draco": 80044
+  },
+  {
+    "id": "gobkit:stock-clerk",
+    "original": 483456,
+    "plain": 440716,
+    "meshopt": 105976,
+    "draco": 73608
+  },
+  {
+    "id": "gobkit:store-manager",
+    "original": 461788,
+    "plain": 421608,
+    "meshopt": 108948,
+    "draco": 73792
+  }
+]

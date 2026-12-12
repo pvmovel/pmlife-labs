@@ -1,0 +1,1207 @@
+{
+  "$comment": "Gerado por scripts/prepare-avatars.mjs: não editar à mão.",
+  "packs": [
+    {
+      "id": "kenney",
+      "author": "Kenney",
+      "title": "Mini Characters 2.0",
+      "url": "https://kenney.nl/assets/mini-characters",
+      "license": "CC0-1.0",
+      "filter": "nearest"
+    },
+    {
+      "id": "kaykit",
+      "author": "Kay Lousberg",
+      "title": "KayKit Adventurers 1.0 + Skeletons 1.0",
+      "url": "https://github.com/KayKit-Game-Assets",
+      "license": "CC0-1.0",
+      "filter": "linear"
+    },
+    {
+      "id": "vuena",
+      "author": "Vuena",
+      "title": "8 Free Blocky Characters 1.1",
+      "url": "https://github.com/Vuena/free-low-poly-characters-cc0",
+      "license": "CC0-1.0",
+      "filter": "nearest"
+    },
+    {
+      "id": "gobkit",
+      "author": "Gobkit",
+      "title": "Free Character Pack Vol.1",
+      "url": "https://gobkit.itch.io/gobkit-free-character-pack-vol-1",
+      "license": "CC0-1.0",
+      "filter": "nearest"
+    }
+  ],
+  "models": [
+    {
+      "id": "kenney:male-a",
+      "pack": "kenney",
+      "file": "kenney-male-a.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6713,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.149,
+        "top": 0.313,
+        "bottom": 0.362
+      },
+      "draws": 1,
+      "triangles": 771
+    },
+    {
+      "id": "kenney:male-b",
+      "pack": "kenney",
+      "file": "kenney-male-b.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6613,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.285,
+        "top": 0.322,
+        "bottom": 0.237
+      },
+      "draws": 1,
+      "triangles": 686
+    },
+    {
+      "id": "kenney:male-c",
+      "pack": "kenney",
+      "file": "kenney-male-c.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7928,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.304,
+        "top": 0.241,
+        "bottom": 0.066
+      },
+      "draws": 1,
+      "triangles": 837
+    },
+    {
+      "id": "kenney:male-d",
+      "pack": "kenney",
+      "file": "kenney-male-d.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7218,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.31,
+        "top": 0.215,
+        "bottom": 0.049
+      },
+      "draws": 1,
+      "triangles": 759
+    },
+    {
+      "id": "kenney:male-e",
+      "pack": "kenney",
+      "file": "kenney-male-e.glb",
+      "map": "kenney-c8893935",
+      "height": 0.676,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.451,
+        "bottom": 0.291
+      },
+      "draws": 1,
+      "triangles": 758
+    },
+    {
+      "id": "kenney:male-f",
+      "pack": "kenney",
+      "file": "kenney-male-f.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6713,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.296,
+        "top": 0.275,
+        "bottom": 0.35
+      },
+      "draws": 1,
+      "triangles": 749
+    },
+    {
+      "id": "kenney:male-g",
+      "pack": "kenney",
+      "file": "kenney-male-g.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6713,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.447,
+        "top": 0.305,
+        "bottom": 0.219
+      },
+      "draws": 1,
+      "triangles": 877
+    },
+    {
+      "id": "kenney:female-a",
+      "pack": "kenney",
+      "file": "kenney-female-a.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7755,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.16,
+        "top": 0.211,
+        "bottom": 0.323
+      },
+      "draws": 1,
+      "triangles": 924
+    },
+    {
+      "id": "kenney:female-b",
+      "pack": "kenney",
+      "file": "kenney-female-b.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7234,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.303,
+        "top": 0.477,
+        "bottom": 0.2
+      },
+      "draws": 1,
+      "triangles": 790
+    },
+    {
+      "id": "kenney:female-c",
+      "pack": "kenney",
+      "file": "kenney-female-c.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7755,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.295,
+        "top": 0.346,
+        "bottom": 0.283
+      },
+      "draws": 1,
+      "triangles": 780
+    },
+    {
+      "id": "kenney:female-d",
+      "pack": "kenney",
+      "file": "kenney-female-d.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7755,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.309,
+        "top": 0.269,
+        "bottom": 0.097
+      },
+      "draws": 1,
+      "triangles": 845
+    },
+    {
+      "id": "kenney:female-e",
+      "pack": "kenney",
+      "file": "kenney-female-e.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7165,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.487,
+        "bottom": 0.208
+      },
+      "draws": 1,
+      "triangles": 804
+    },
+    {
+      "id": "kenney:female-f",
+      "pack": "kenney",
+      "file": "kenney-female-f.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6713,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.227,
+        "top": 0.286,
+        "bottom": 0.251
+      },
+      "draws": 1,
+      "triangles": 836
+    },
+    {
+      "id": "kenney:worker",
+      "pack": "kenney",
+      "file": "kenney-worker.glb",
+      "map": "kenney-c8893935",
+      "height": 0.8241,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.149,
+        "top": 0.241,
+        "bottom": 0.363
+      },
+      "draws": 1,
+      "triangles": 893
+    },
+    {
+      "id": "kenney:soldier",
+      "pack": "kenney",
+      "file": "kenney-soldier.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7549,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.316,
+        "top": 0.313,
+        "bottom": 0.248
+      },
+      "draws": 1,
+      "triangles": 947
+    },
+    {
+      "id": "kenney:knight",
+      "pack": "kenney",
+      "file": "kenney-knight.glb",
+      "map": "kenney-c8893935",
+      "height": 0.8136,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.268,
+        "bottom": 0.273
+      },
+      "draws": 1,
+      "triangles": 780
+    },
+    {
+      "id": "kenney:raider",
+      "pack": "kenney",
+      "file": "kenney-raider.glb",
+      "map": "kenney-c8893935",
+      "height": 0.7165,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.485,
+        "top": 0.288,
+        "bottom": 0.192
+      },
+      "draws": 1,
+      "triangles": 880
+    },
+    {
+      "id": "kenney:alien",
+      "pack": "kenney",
+      "file": "kenney-alien.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6976,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.485,
+        "bottom": 0.238
+      },
+      "draws": 1,
+      "triangles": 926
+    },
+    {
+      "id": "kenney:robot",
+      "pack": "kenney",
+      "file": "kenney-robot.glb",
+      "map": "kenney-c8893935",
+      "height": 0.8445,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.394,
+        "bottom": 0.288
+      },
+      "draws": 1,
+      "triangles": 870
+    },
+    {
+      "id": "kenney:zombie",
+      "pack": "kenney",
+      "file": "kenney-zombie.glb",
+      "map": "kenney-c8893935",
+      "height": 0.6713,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.206,
+        "bottom": 0.298
+      },
+      "draws": 1,
+      "triangles": 703
+    },
+    {
+      "id": "kaykit:barbarian",
+      "pack": "kaykit",
+      "file": "kaykit-barbarian.glb",
+      "map": "kaykit-765eb454",
+      "height": 2.3978,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.123,
+        "top": 0.28,
+        "bottom": 0.433
+      },
+      "draws": 1,
+      "triangles": 4777
+    },
+    {
+      "id": "kaykit:knight",
+      "pack": "kaykit",
+      "file": "kaykit-knight.glb",
+      "map": "kaykit-72612cb8",
+      "height": 2.4666,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.22,
+        "bottom": 0.188
+      },
+      "draws": 1,
+      "triangles": 4712
+    },
+    {
+      "id": "kaykit:mage",
+      "pack": "kaykit",
+      "file": "kaykit-mage.glb",
+      "map": "kaykit-1866934f",
+      "height": 2.7157,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.564,
+        "top": 0.173,
+        "bottom": 0.116
+      },
+      "draws": 1,
+      "triangles": 4509
+    },
+    {
+      "id": "kaykit:rogue",
+      "pack": "kaykit",
+      "file": "kaykit-rogue.glb",
+      "map": "kaykit-176edb2b",
+      "height": 2.187,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top"
+      ],
+      "meanLuma": {
+        "skin": 0.168,
+        "top": 0.18,
+        "bottom": 0.554
+      },
+      "draws": 1,
+      "triangles": 4347
+    },
+    {
+      "id": "kaykit:rogue-hooded",
+      "pack": "kaykit",
+      "file": "kaykit-rogue-hooded.glb",
+      "map": "kaykit-176edb2b",
+      "height": 2.2513,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top"
+      ],
+      "meanLuma": {
+        "skin": 0.173,
+        "top": 0.18,
+        "bottom": 0.554
+      },
+      "draws": 1,
+      "triangles": 4005
+    },
+    {
+      "id": "kaykit:skeleton-mage",
+      "pack": "kaykit",
+      "file": "kaykit-skeleton-mage.glb",
+      "map": "kaykit-4097ba17",
+      "height": 2.6303,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.599,
+        "top": 0.16,
+        "bottom": 0.305
+      },
+      "draws": 2,
+      "triangles": 4588
+    },
+    {
+      "id": "kaykit:skeleton-minion",
+      "pack": "kaykit",
+      "file": "kaykit-skeleton-minion.glb",
+      "map": "kaykit-4097ba17",
+      "height": 2.1661,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.6,
+        "top": 0.318,
+        "bottom": 0.259
+      },
+      "draws": 2,
+      "triangles": 5288
+    },
+    {
+      "id": "kaykit:skeleton-rogue",
+      "pack": "kaykit",
+      "file": "kaykit-skeleton-rogue.glb",
+      "map": "kaykit-4097ba17",
+      "height": 2.3079,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.269,
+        "bottom": 0.2
+      },
+      "draws": 2,
+      "triangles": 5278
+    },
+    {
+      "id": "kaykit:skeleton-warrior",
+      "pack": "kaykit",
+      "file": "kaykit-skeleton-warrior.glb",
+      "map": "kaykit-4097ba17",
+      "height": 2.5905,
+      "minY": 0,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.264,
+        "bottom": 0.275
+      },
+      "draws": 2,
+      "triangles": 5934
+    },
+    {
+      "id": "vuena:hero",
+      "pack": "vuena",
+      "file": "vuena-hero.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 1.7958,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.633,
+        "top": 0.386,
+        "bottom": 0.302
+      },
+      "draws": 1,
+      "triangles": 2976
+    },
+    {
+      "id": "vuena:knight",
+      "pack": "vuena",
+      "file": "vuena-knight.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.132,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.334,
+        "bottom": 0.13
+      },
+      "draws": 1,
+      "triangles": 3792
+    },
+    {
+      "id": "vuena:wizard",
+      "pack": "vuena",
+      "file": "vuena-wizard.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.7882,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.256,
+        "bottom": 0.044
+      },
+      "draws": 1,
+      "triangles": 3936
+    },
+    {
+      "id": "vuena:pirate",
+      "pack": "vuena",
+      "file": "vuena-pirate.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.1025,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.473,
+        "bottom": 0.03
+      },
+      "draws": 1,
+      "triangles": 4464
+    },
+    {
+      "id": "vuena:astronaut",
+      "pack": "vuena",
+      "file": "vuena-astronaut.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.378,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.599,
+        "bottom": 0.583
+      },
+      "draws": 1,
+      "triangles": 4628
+    },
+    {
+      "id": "vuena:robot",
+      "pack": "vuena",
+      "file": "vuena-robot.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.1238,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.361,
+        "bottom": 0.091
+      },
+      "draws": 1,
+      "triangles": 2504
+    },
+    {
+      "id": "vuena:zombie",
+      "pack": "vuena",
+      "file": "vuena-zombie.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.0746,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.5,
+        "top": 0.33,
+        "bottom": 0.059
+      },
+      "draws": 1,
+      "triangles": 2466
+    },
+    {
+      "id": "vuena:princess",
+      "pack": "vuena",
+      "file": "vuena-princess.glb",
+      "map": "vuena-4183d381",
+      "emissive": "vuena-d079abe2",
+      "height": 2.1566,
+      "minY": 0,
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.633,
+        "top": 0.584,
+        "bottom": 0.653
+      },
+      "draws": 1,
+      "triangles": 3300
+    },
+    {
+      "id": "gobkit:office-lady",
+      "pack": "gobkit",
+      "file": "gobkit-office-lady.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1504,
+      "minY": -0.0008,
+      "clips": [
+        "idle",
+        "run",
+        "walk",
+        "greet"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.439,
+        "top": 0.467,
+        "bottom": 0.122
+      },
+      "draws": 1,
+      "triangles": 2372
+    },
+    {
+      "id": "gobkit:schoolkid",
+      "pack": "gobkit",
+      "file": "gobkit-schoolkid.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1326,
+      "minY": -0.0004,
+      "clips": [
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top"
+      ],
+      "meanLuma": {
+        "skin": 0.439,
+        "top": 0.23,
+        "bottom": 0.5
+      },
+      "draws": 1,
+      "triangles": 1700
+    },
+    {
+      "id": "gobkit:cashier",
+      "pack": "gobkit",
+      "file": "gobkit-cashier.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1457,
+      "minY": -0.0007,
+      "clips": [
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.439,
+        "top": 0.398,
+        "bottom": 0.025
+      },
+      "draws": 1,
+      "triangles": 2328
+    },
+    {
+      "id": "gobkit:food-courier",
+      "pack": "gobkit",
+      "file": "gobkit-food-courier.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1504,
+      "minY": -0.0009,
+      "clips": [
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.439,
+        "top": 0.523,
+        "bottom": 0.039
+      },
+      "draws": 1,
+      "triangles": 2886
+    },
+    {
+      "id": "gobkit:grandma",
+      "pack": "gobkit",
+      "file": "gobkit-grandma.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1503,
+      "minY": -0.0007,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.413,
+        "top": 0.491,
+        "bottom": 0.122
+      },
+      "draws": 1,
+      "triangles": 2984
+    },
+    {
+      "id": "gobkit:stock-clerk",
+      "pack": "gobkit",
+      "file": "gobkit-stock-clerk.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.133,
+      "minY": -0.0007,
+      "clips": [
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.433,
+        "top": 0.465,
+        "bottom": 0.046
+      },
+      "draws": 1,
+      "triangles": 2652
+    },
+    {
+      "id": "gobkit:store-manager",
+      "pack": "gobkit",
+      "file": "gobkit-store-manager.glb",
+      "map": "gobkit-b70f147c",
+      "height": 0.1403,
+      "minY": -0.0007,
+      "clips": [
+        "greet",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "parts": [
+        "skin",
+        "top",
+        "bottom"
+      ],
+      "meanLuma": {
+        "skin": 0.439,
+        "top": 0.446,
+        "bottom": 0.026
+      },
+      "draws": 1,
+      "triangles": 2532
+    }
+  ],
+  "textures": [
+    {
+      "key": "kenney-c8893935",
+      "source": 512
+    },
+    {
+      "key": "kaykit-765eb454",
+      "source": 1024
+    },
+    {
+      "key": "kaykit-72612cb8",
+      "source": 1024
+    },
+    {
+      "key": "kaykit-1866934f",
+      "source": 1024
+    },
+    {
+      "key": "kaykit-176edb2b",
+      "source": 1024
+    },
+    {
+      "key": "kaykit-4097ba17",
+      "source": 1024
+    },
+    {
+      "key": "vuena-4183d381",
+      "source": 256
+    },
+    {
+      "key": "vuena-d079abe2",
+      "source": 256
+    },
+    {
+      "key": "gobkit-b70f147c",
+      "source": 2048
+    }
+  ]
+}

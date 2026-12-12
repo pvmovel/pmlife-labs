@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentation"
+  },
+  "page": {
+    "eyebrow": "PoC · animated low-poly avatar",
+    "title": "Pick your avatar and see your classmates with theirs",
+    "lead": "44 CC0 characters from 4 packs (Kenney, KayKit, Vuena and Gobkit), prepared into a single format: animated, compressed and with skin and clothing colors swapped in the shader. Up to 24 classmates walk around the square, each with their own character and colors. The institution can enable only some packs, and a choice that is no longer allowed becomes the default character with the same colors.",
+    "language": "Language",
+    "loading": "Loading the 3D square…",
+    "sceneLabel": "3D square with your avatar ({model}) and {count} classmates.",
+    "keysTitle": "Keys",
+    "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn · Shift: run",
+    "keysPicker": "P: opens the \"My avatar\" window (↑/↓ pick the row, ←/→ change the character or the color, Enter saves, Esc cancels)",
+    "keysOthers": "N: how many classmates (24, 8 or 0) · M: showcase with every enabled character · J: the list enabled by the institution · X: a broken choice coming from the server · Q: phone mode (256 px palette) · K: shows the parts that take color",
+    "keysTouch": "On a phone: the buttons do the same, and the joystick in the corner of the scene walks."
+  },
+  "packs": {
+    "kenney": "Kenney",
+    "kaykit": "KayKit",
+    "vuena": "Vuena",
+    "gobkit": "Gobkit"
+  },
+  "parts": {
+    "skin": "Skin",
+    "top": "Top",
+    "bottom": "Bottom",
+    "show": "Show the parts",
+    "hide": "Hide the parts"
+  },
+  "picker": {
+    "open": "My avatar",
+    "title": "My avatar",
+    "hint": "↑/↓ pick the row · ←/→ change · Enter saves · Esc cancels",
+    "hintTouch": "Tap the arrows and the colors, then Save.",
+    "model": "Character",
+    "previous": "Previous character",
+    "next": "Next character",
+    "original": "Character's original color",
+    "notColorable": "this character has no such part",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Avatar saved on this device: {model} ({code}).",
+    "refused": "Choice refused: {problems}."
+  },
+  "crowd": {
+    "button": "{count} classmates",
+    "said": "{count} classmates in the square."
+  },
+  "institution": {
+    "button": "Institution list",
+    "list0": "all packs (no list)",
+    "list1": "Kenney only",
+    "list2": "Kenney and Gobkit (people)",
+    "list3": "KayKit and Vuena (fantasy)",
+    "said": "The institution enabled: {list}. Your avatar: {model}.",
+    "fallback": "Your character is not on the list: the default applies, with your colors."
+  },
+  "broken": {
+    "button": "Broken choice",
+    "said": "The server sent \"{code}\": it is not valid, and the scene draws {model}."
+  },
+  "quality": {
+    "button": "{px} px palette",
+    "said": "Palettes at {px} px."
+  },
+  "panel": {
+    "avatar": "Your avatar",
+    "institution": "Institution list",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} per frame with {count} avatars (phone budget: {budget})",
+    "fps": "Frames",
+    "fpsInfo": "{fps} per second · {triangles} triangles",
+    "weight": "Weight",
+    "weightInfo": "{models} characters downloaded · {kb} KB · palettes: {gpu} MB on the GPU ({px} px)"
+  },
+  "lineup": {
+    "on": "Showcase: the {count} enabled characters, in their original colors.",
+    "off": "Showcase closed: the classmates walk again.",
+    "show": "Showcase",
+    "hide": "Close the showcase"
+  }
+}

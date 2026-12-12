@@ -1,0 +1,84 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentação"
+  },
+  "page": {
+    "eyebrow": "PoC · avatar low-poly animado",
+    "title": "Escolha o seu avatar e veja os colegas com os deles",
+    "lead": "44 personagens CC0 de 4 pacotes (Kenney, KayKit, Vuena e Gobkit), preparados num formato só: animados, comprimidos e com a cor da pele e da roupa trocada no shader. Até 24 colegas andam pela praça, cada um com o personagem e as cores dele. A instituição pode liberar só parte dos pacotes, e uma escolha que deixou de valer vira o personagem padrão com as mesmas cores.",
+    "language": "Idioma",
+    "loading": "Carregando a praça 3D…",
+    "sceneLabel": "Praça 3D com o seu avatar ({model}) e {count} colegas.",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira · Shift: corre",
+    "keysPicker": "P: abre a janela \"Meu avatar\" (↑/↓ escolhem a linha, ←/→ trocam o personagem ou a cor, Enter salva, Esc cancela)",
+    "keysOthers": "N: quantos colegas (24, 8 ou 0) · M: mostruário com todos os personagens liberados · J: a lista liberada pela instituição · X: uma escolha quebrada vinda do servidor · Q: modo celular (paleta de 256 px) · K: mostra as partes que aceitam cor",
+    "keysTouch": "No celular: os botões fazem o mesmo, e o joystick no canto da cena anda."
+  },
+  "packs": {
+    "kenney": "Kenney",
+    "kaykit": "KayKit",
+    "vuena": "Vuena",
+    "gobkit": "Gobkit"
+  },
+  "parts": {
+    "skin": "Pele",
+    "top": "Roupa de cima",
+    "bottom": "Roupa de baixo",
+    "show": "Ver as partes",
+    "hide": "Esconder as partes"
+  },
+  "picker": {
+    "open": "Meu avatar",
+    "title": "Meu avatar",
+    "hint": "↑/↓ escolhem a linha · ←/→ trocam · Enter salva · Esc cancela",
+    "hintTouch": "Toque nas setas e nas cores, depois em Salvar.",
+    "model": "Personagem",
+    "previous": "Personagem anterior",
+    "next": "Próximo personagem",
+    "original": "Cor original do personagem",
+    "notColorable": "este personagem não tem esta parte",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "saved": "Avatar salvo neste aparelho: {model} ({code}).",
+    "refused": "Escolha recusada: {problems}."
+  },
+  "crowd": {
+    "button": "{count} colegas",
+    "said": "{count} colegas na praça."
+  },
+  "institution": {
+    "button": "Lista da instituição",
+    "list0": "todos os pacotes (sem lista)",
+    "list1": "só Kenney",
+    "list2": "Kenney e Gobkit (pessoas)",
+    "list3": "KayKit e Vuena (fantasia)",
+    "said": "A instituição liberou: {list}. O seu avatar: {model}.",
+    "fallback": "O seu personagem não está na lista: vale o padrão, com as suas cores."
+  },
+  "broken": {
+    "button": "Escolha quebrada",
+    "said": "Chegou do servidor \"{code}\": não vale, e a cena desenha {model}."
+  },
+  "quality": {
+    "button": "Paleta de {px} px",
+    "said": "Paletas em {px} px."
+  },
+  "panel": {
+    "avatar": "Seu avatar",
+    "institution": "Lista da instituição",
+    "drawCalls": "Draw calls",
+    "drawCallsInfo": "{calls} por quadro com {count} avatares (orçamento do celular: {budget})",
+    "fps": "Quadros",
+    "fpsInfo": "{fps} por segundo · {triangles} triângulos",
+    "weight": "Peso",
+    "weightInfo": "{models} personagens baixados · {kb} KB · paletas: {gpu} MB na GPU ({px} px)"
+  },
+  "lineup": {
+    "on": "Mostruário: os {count} personagens liberados, com as cores originais.",
+    "off": "Mostruário fechado: os colegas voltam a andar.",
+    "show": "Mostruário",
+    "hide": "Fechar o mostruário"
+  }
+}

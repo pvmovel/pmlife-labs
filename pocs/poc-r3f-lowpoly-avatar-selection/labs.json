@@ -1,0 +1,34 @@
+{
+  "title": "Avatar low-poly animado: o aluno escolhe o personagem e as cores, e os colegas o veem assim",
+  "summary": "44 personagens CC0 de 4 pacotes (Kenney, KayKit, Vuena e Gobkit), preparados num formato só: animados (parado, andando e correndo), 1 draw call por personagem e comprimidos com Meshopt (46,6 MB viraram 4 MB). O aluno troca a cor da pele, da roupa de cima e da roupa de baixo numa janela inteira pelo teclado, e até 24 colegas andam pela praça, cada um com a escolha dele, em 48 draw calls. A instituição pode liberar só parte dos pacotes, e a escolha que deixou de valer vira o personagem padrão com as mesmas cores.",
+  "problem": "O avatar era uma cápsula amarela, e todos os colegas eram iguais. O pedido era um personagem animado que o aluno escolhe e personaliza o bastante para ficar diferente dos outros na turma, com mais de um pacote (a instituição vai poder escolher quais liberar), tudo gratuito e liberado para uso comercial. Os pacotes gratuitos chegam em formatos diferentes, com dezenas de animações, armas na mão e várias malhas por personagem; e tudo precisava caber no orçamento de 100 draw calls e na memória de um celular.",
+  "result": "Uma pesquisa de licenças deixou 4 pacotes CC0 e tirou a Quaternius (a licença nova do site proíbe redistribuir) e o Mixamo. Um script de preparo, com o glTF Transform, guarda só 4 clipes com o mesmo nome em todos os pacotes, tira as armas, junta o personagem numa malha por material e marca em cada vértice a parte que aceita cor (pele, roupa de cima e de baixo). A cor muda no shader, com a paleta do pacote dividida por todos os avatares: 7,7 MB na GPU para 25 avatares diferentes, contra cerca de 35 MB com uma cópia repintada por avatar, e 2,4 MB no celular em 256 px. O Meshopt venceu o Draco (4 MB contra 25 MB), porque comprime também as animações. A escolha viaja como um texto curto, as regras ficam no domínio em TypeScript puro, e um teste barra qualquer arquivo de avatar fora do manifesto de licenças. O e2e lê do grafo do three.js o personagem, as cores e a animação de cada avatar.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "glTF",
+    "Meshopt",
+    "Animação",
+    "Shaders",
+    "Licenças CC0",
+    "Desempenho",
+    "Draw calls",
+    "Cache",
+    "Clean Architecture",
+    "Acessibilidade",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US65",
+  "date": "2026-12-12",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre com o personagem padrão e 24 colegas andando. P abre a janela \"Meu avatar\" (↑/↓ escolhem a linha, ←/→ trocam o personagem ou a cor, Enter salva neste aparelho, Esc cancela); WASD ou as setas andam, e Shift corre. N troca quantos colegas aparecem; M monta o mostruário com todos os personagens liberados; J troca a lista liberada pela instituição; X simula uma escolha quebrada vinda do servidor; Q troca o modo celular (paletas de 256 px); K mostra as partes que aceitam cor. O painel mostra os draw calls, os quadros por segundo e o peso. No celular, os botões e o joystick fazem o mesmo. Os personagens são CC0 da Kenney, da Kay Lousberg (KayKit), da Vuena e da Gobkit."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

@@ -541,6 +541,25 @@ jobs:
           [ -n "$TT_3D" ] && header "/pocs/poc-r3f-city-terrain-textures/dist/assets/${TT_3D}" "immutable" || { echo "::error::o bundle da cidade com textura não referencia o pedaço da cidade 3D (CampusCanvas-<hash>.js)"; fail=1; }
           TT_IMG=$(curl -sS -A "pmlife-labs-smoke" "${TT_BASE}/assets/${TT_3D}" | grep -o 'Grass004-512-[A-Za-z0-9_-]*\.webp' | head -1)
           [ -n "$TT_IMG" ] && header "/pocs/poc-r3f-city-terrain-textures/dist/assets/${TT_IMG}" "immutable" || { echo "::error::o pedaço da cidade 3D não referencia a grama com hash (Grass004-512-<hash>.webp)"; fail=1; }
+          # US65: o avatar low-poly animado (só front). O HTML sem cache; o bundle, o pedaço da cena 3D, o GLB do personagem
+          # padrão e a paleta dele com hash e imutáveis; o código-fonte, o catálogo, os GLB originais e o manifesto bloqueados.
+          check "/catalogo/poc-r3f-lowpoly-avatar-selection/" 200
+          check "/pocs/poc-r3f-lowpoly-avatar-selection/dist/" 200
+          header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/" "no-cache"
+          check "/pocs/poc-r3f-lowpoly-avatar-selection/src/Domain/AvatarLook.ts" 403
+          check "/pocs/poc-r3f-lowpoly-avatar-selection/src/Content/avatars.generated.json" 403
+          check "/pocs/poc-r3f-lowpoly-avatar-selection/src/Content/avatars/models/kenney-female-b.glb" 403
+          check "/pocs/poc-r3f-lowpoly-avatar-selection/src/Content/avatars/LICENSES.md" 403
+          AV_BASE="${LABS_URL}/pocs/poc-r3f-lowpoly-avatar-selection/dist"
+          AV_JS=$(curl -sS -A "pmlife-labs-smoke" "${AV_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$AV_JS" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/${AV_JS}" "immutable" || { echo "::error::não achei o bundle com hash do avatar"; fail=1; }
+          AV_BUNDLE=$(curl -sS -A "pmlife-labs-smoke" "${AV_BASE}/${AV_JS}")
+          AV_3D=$(printf '%s' "$AV_BUNDLE" | grep -o 'SceneCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$AV_3D" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/assets/${AV_3D}" "immutable" || { echo "::error::o bundle do avatar não referencia o pedaço da cena 3D (SceneCanvas-<hash>.js)"; fail=1; }
+          AV_GLB=$(printf '%s' "$AV_BUNDLE" | grep -o 'kenney-female-b-[A-Za-z0-9_-]*\.glb' | head -1)
+          [ -n "$AV_GLB" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/assets/${AV_GLB}" "immutable" || { echo "::error::o bundle do avatar não referencia o personagem padrão com hash (kenney-female-b-<hash>.glb)"; fail=1; }
+          AV_IMG=$(printf '%s' "$AV_BUNDLE" | grep -o 'kenney-c8893935-512-[A-Za-z0-9_-]*\.png' | head -1)
+          [ -n "$AV_IMG" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/assets/${AV_IMG}" "immutable" || { echo "::error::o bundle do avatar não referencia a paleta da Kenney com hash (kenney-c8893935-512-<hash>.png)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

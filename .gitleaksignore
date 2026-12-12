@@ -4,3 +4,5 @@
 118152dc28cb27db8c73e71728b72599bad692c8:spikes/spike-badges-verifiable-certificates/cases/006-medalhas-invalidas.json:generic-api-key:34
 # US45: a primeira versão deste arquivo repetia esse valor no comentário.
 7ec1c0f4ad2278a17daf46ba4cbd80090d0ec054:.gitleaksignore:generic-api-key:2
+# US65: o nome de uma paleta no catálogo gerado dos avatares (pacote mais o hash do conteúdo) parecia uma chave de API.
+46815849f6c8ef8c7672cc816b22071e73c29a1f:pocs/poc-r3f-lowpoly-avatar-selection/src/Content/avatars.generated.json:generic-api-key:1199

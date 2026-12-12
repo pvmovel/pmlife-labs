@@ -1,0 +1,55 @@
+{
+  "name": "poc-r3f-lowpoly-avatar-selection",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PoC: avatar low-poly animado (US65) — 44 personagens CC0 de 4 pacotes (Kenney, KayKit, Vuena e Gobkit) preparados num formato só, a escolha do personagem e das cores da pele e da roupa, 24 colegas andando, a lista liberada pela instituição e o peso, os draw calls e o FPS medidos contra o orçamento da US56",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "verify": "eslint . && tsc --noEmit && vitest run --reporter=verbose && node scripts/e2e.mjs",
+    "avatars:prepare": "node scripts/prepare-avatars.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@gltf-transform/core": "^4",
+    "@gltf-transform/extensions": "^4",
+    "@gltf-transform/functions": "^4",
+    "@react-three/test-renderer": "^9.1.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "draco3dgltf": "^1.5",
+    "eslint": "^10.12.0",
+    "eslint-import-resolver-typescript": "^4.4.5",
+    "eslint-plugin-boundaries": "^7.2.0",
+    "jsdom": "^30.1.2",
+    "meshoptimizer": "^0.22",
+    "pngjs": "^7",
+    "puppeteer-core": "^24",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.4"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Catálogo de modelos 3D CC0: prédios e decoração da cidade, com instância",
+  "summary": "A cidade das caixas ganha 33 modelos 3D CC0 de quatro pacotes (Kenney e KayKit): lojas, torres, casas e blocos no lugar das caixas, e árvores, arbustos, bancos, postes e hidrantes nas quadras e calçadas. Cada modelo é uma malha instanciada só, com um atlas e um material para todos: 50 árvores custam 2 draw calls, e a cidade cheia, com 310 objetos, fica em 86 de 100. A decoração tem colisão, o modelo fora do catálogo é recusado, e a cidade sem os campos novos fica igual.",
+  "problem": "Os prédios eram caixas coloridas, e a cidade não tinha nada entre eles. O pedido era trocar as caixas por modelos e decorar as quadras sem estourar o orçamento de 100 draw calls do celular, sem quebrar as cidades já publicadas (versões imutáveis no banco de cada instituição) e sem mexer no que depende do tamanho do prédio: a colisão, o alcance do E e o traçado das ruas. E só com modelos de licença livre, num repositório público.",
+  "result": "Os campos `model`, `modelRotation` e `props` são opcionais: sem eles, a cidade continua com as caixas. O modelo cabe na caixa do prédio (esticado ou com a proporção mantida, girado de 90 em 90 graus) e é tingido de leve pela cor dele. A decoração fica em metros da cidade, na escala do avatar, com colisão no mesmo passo do movimento, e as regras ficam no domínio em TypeScript puro: fora do catálogo, no asfalto, dentro de um prédio ou na partida, sempre apontando o campo. Um script prepara os pacotes num formato só (uma malha por modelo, as cores num atlas único e a compressão Meshopt): 1,93 MB viraram 397 KB, com cada GLB e o atlas importados pelo código, com hash. O Draco comprimiria mais (138 KB), mas o Meshopt já está no produto e dispensa outro decodificador. O e2e lê do grafo do three.js as malhas instanciadas e mede os draw calls: 38 com as caixas, 54 com os modelos e 86 na cidade cheia.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Modelos 3D",
+    "InstancedMesh",
+    "glTF",
+    "Meshopt",
+    "Draco",
+    "CC0",
+    "Desempenho",
+    "Draw calls",
+    "Colisão",
+    "Cache",
+    "Clean Architecture",
+    "Validação",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US68",
+  "date": "2026-12-14",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre na cidade com modelos. As teclas 1 a 4 trocam a cena (só caixas, com modelos, 50 árvores e a cidade cheia); M troca o modelo do prédio no alcance e R gira; O escolhe o objeto, T põe à frente do avatar e X tira o mais perto; I liga e desliga a instância para comparar os draw calls; F troca o encaixe na caixa; Q troca o atlas (1024 ou 512 px); P tenta publicar um modelo fora do catálogo e é recusado; 0 volta às caixas. O painel mostra o peso, os triângulos, os draw calls e o FPS do aparelho. No celular, os botões e o joystick fazem o mesmo, em 512 px. A cidade e os nomes dos prédios são inventados; os modelos são CC0 da Kenney e da KayKit."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

@@ -1,0 +1,470 @@
+{
+  "$comment": "Gerado por scripts/prepare-models.mjs. Não editar à mão.",
+  "atlas": {
+    "file1024": "atlas-1024.png",
+    "file512": "atlas-512.png",
+    "sha256": "e7a4fb03674e3744"
+  },
+  "packs": [
+    {
+      "id": "kenney-commercial",
+      "author": "Kenney",
+      "title": "City Kit (Commercial) 2.1",
+      "url": "https://kenney.nl/assets/city-kit-commercial",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-suburban",
+      "author": "Kenney",
+      "title": "City Kit (Suburban) 2.0",
+      "url": "https://kenney.nl/assets/city-kit-suburban",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kaykit-city",
+      "author": "Kay Lousberg (KayKit)",
+      "title": "City Builder Bits 1.0",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kenney-nature",
+      "author": "Kenney",
+      "title": "Nature Kit 2.1",
+      "url": "https://kenney.nl/assets/nature-kit",
+      "license": "CC0-1.0"
+    }
+  ],
+  "models": [
+    {
+      "id": "kenney-commercial:loja-a",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-loja-a.glb",
+      "size": [
+        0.8836,
+        1.293,
+        0.94
+      ],
+      "triangles": 1252
+    },
+    {
+      "id": "kenney-commercial:loja-larga",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-loja-larga.glb",
+      "size": [
+        1.64,
+        0.893,
+        1.0079
+      ],
+      "triangles": 1509
+    },
+    {
+      "id": "kenney-commercial:comercial-i",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-comercial-i.glb",
+      "size": [
+        1.24,
+        1.68,
+        1.302
+      ],
+      "triangles": 2544
+    },
+    {
+      "id": "kenney-commercial:comercial-l",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-comercial-l.glb",
+      "size": [
+        1.37,
+        2.27,
+        1.402
+      ],
+      "triangles": 3512
+    },
+    {
+      "id": "kenney-commercial:torre-a",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-torre-a.glb",
+      "size": [
+        1.36,
+        2.88,
+        1.36
+      ],
+      "triangles": 1292
+    },
+    {
+      "id": "kenney-commercial:torre-d",
+      "pack": "kenney-commercial",
+      "kind": "building",
+      "file": "kenney-commercial-torre-d.glb",
+      "size": [
+        1.28,
+        5.47,
+        1.3879
+      ],
+      "triangles": 1892
+    },
+    {
+      "id": "kenney-suburban:casa-a",
+      "pack": "kenney-suburban",
+      "kind": "building",
+      "file": "kenney-suburban-casa-a.glb",
+      "size": [
+        1.3,
+        0.8335,
+        1.0281
+      ],
+      "triangles": 1174
+    },
+    {
+      "id": "kenney-suburban:casa-b",
+      "pack": "kenney-suburban",
+      "kind": "building",
+      "file": "kenney-suburban-casa-b.glb",
+      "size": [
+        1.828,
+        1.1375,
+        1.14
+      ],
+      "triangles": 1748
+    },
+    {
+      "id": "kenney-suburban:casa-f",
+      "pack": "kenney-suburban",
+      "kind": "building",
+      "file": "kenney-suburban-casa-f.glb",
+      "size": [
+        1.428,
+        1.1375,
+        1.4059
+      ],
+      "triangles": 1616
+    },
+    {
+      "id": "kenney-suburban:casa-t",
+      "pack": "kenney-suburban",
+      "kind": "building",
+      "file": "kenney-suburban-casa-t.glb",
+      "size": [
+        1.3136,
+        1.1563,
+        1.4064
+      ],
+      "triangles": 2062
+    },
+    {
+      "id": "kaykit-city:bloco-a",
+      "pack": "kaykit-city",
+      "kind": "building",
+      "file": "kaykit-city-bloco-a.glb",
+      "size": [
+        1.2067,
+        1.5501,
+        1.45
+      ],
+      "triangles": 435
+    },
+    {
+      "id": "kaykit-city:bloco-c",
+      "pack": "kaykit-city",
+      "kind": "building",
+      "file": "kaykit-city-bloco-c.glb",
+      "size": [
+        1.2067,
+        2.2501,
+        1.3
+      ],
+      "triangles": 666
+    },
+    {
+      "id": "kaykit-city:bloco-e",
+      "pack": "kaykit-city",
+      "kind": "building",
+      "file": "kaykit-city-bloco-e.glb",
+      "size": [
+        2.0067,
+        2.2501,
+        1.45
+      ],
+      "triangles": 950
+    },
+    {
+      "id": "kaykit-city:bloco-h",
+      "pack": "kaykit-city",
+      "kind": "building",
+      "file": "kaykit-city-bloco-h.glb",
+      "size": [
+        2.0067,
+        2.9501,
+        1.3
+      ],
+      "triangles": 1333
+    },
+    {
+      "id": "kenney-nature:arvore",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arvore.glb",
+      "size": [
+        0.755,
+        1.7079,
+        0.6538
+      ],
+      "triangles": 114,
+      "height": 3,
+      "radius": 0.25
+    },
+    {
+      "id": "kenney-nature:arvore-carvalho",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arvore-carvalho.glb",
+      "size": [
+        0.6406,
+        1.2262,
+        0.7396
+      ],
+      "triangles": 196,
+      "height": 2.8,
+      "radius": 0.25
+    },
+    {
+      "id": "kenney-nature:arvore-cone",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arvore-cone.glb",
+      "size": [
+        0.5297,
+        1.4303,
+        0.5297
+      ],
+      "triangles": 132,
+      "height": 3.2,
+      "radius": 0.25
+    },
+    {
+      "id": "kenney-nature:pinheiro",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-pinheiro.glb",
+      "size": [
+        0.617,
+        1.3664,
+        0.7125
+      ],
+      "triangles": 204,
+      "height": 3.2,
+      "radius": 0.3
+    },
+    {
+      "id": "kenney-nature:palmeira",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-palmeira.glb",
+      "size": [
+        1.0343,
+        1.3557,
+        1.0343
+      ],
+      "triangles": 190,
+      "height": 3.6,
+      "radius": 0.2
+    },
+    {
+      "id": "kenney-nature:arvore-pequena",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arvore-pequena.glb",
+      "size": [
+        0.3546,
+        1.11,
+        0.4095
+      ],
+      "triangles": 62,
+      "height": 2,
+      "radius": 0.2
+    },
+    {
+      "id": "kenney-nature:arbusto",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arbusto.glb",
+      "size": [
+        0.396,
+        0.2444,
+        0.396
+      ],
+      "triangles": 32,
+      "height": 0.6
+    },
+    {
+      "id": "kenney-nature:arbusto-grande",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-arbusto-grande.glb",
+      "size": [
+        0.3743,
+        0.2429,
+        0.3357
+      ],
+      "triangles": 60,
+      "height": 0.7
+    },
+    {
+      "id": "kenney-nature:flores",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-flores.glb",
+      "size": [
+        0.1591,
+        0.2925,
+        0.1811
+      ],
+      "triangles": 76,
+      "height": 0.35
+    },
+    {
+      "id": "kenney-nature:grama-alta",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-grama-alta.glb",
+      "size": [
+        0.409,
+        0.254,
+        0.4079
+      ],
+      "triangles": 224,
+      "height": 0.3
+    },
+    {
+      "id": "kenney-nature:pedra",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-pedra.glb",
+      "size": [
+        0.7849,
+        0.2598,
+        1.0155
+      ],
+      "triangles": 80,
+      "height": 0.6,
+      "radius": 0.45
+    },
+    {
+      "id": "kenney-nature:vaso",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-vaso.glb",
+      "size": [
+        0.5636,
+        0.2,
+        0.4881
+      ],
+      "triangles": 68,
+      "height": 0.45,
+      "radius": 0.3
+    },
+    {
+      "id": "kenney-nature:toco",
+      "pack": "kenney-nature",
+      "kind": "prop",
+      "file": "kenney-nature-toco.glb",
+      "size": [
+        0.3213,
+        0.2065,
+        0.371
+      ],
+      "triangles": 56,
+      "height": 0.35,
+      "radius": 0.2
+    },
+    {
+      "id": "kenney-suburban:floreira",
+      "pack": "kenney-suburban",
+      "kind": "prop",
+      "file": "kenney-suburban-floreira.glb",
+      "size": [
+        0.4,
+        0.1771,
+        0.3
+      ],
+      "triangles": 204,
+      "height": 0.45,
+      "radius": 0.4
+    },
+    {
+      "id": "kaykit-city:banco",
+      "pack": "kaykit-city",
+      "kind": "prop",
+      "file": "kaykit-city-banco.glb",
+      "size": [
+        0.4,
+        0.1,
+        0.15
+      ],
+      "triangles": 44,
+      "height": 0.3,
+      "radius": 0.45
+    },
+    {
+      "id": "kaykit-city:poste",
+      "pack": "kaykit-city",
+      "kind": "prop",
+      "file": "kaykit-city-poste.glb",
+      "size": [
+        0.2693,
+        0.9599,
+        0.069
+      ],
+      "triangles": 176,
+      "height": 2.6,
+      "radius": 0.12
+    },
+    {
+      "id": "kaykit-city:semaforo",
+      "pack": "kaykit-city",
+      "kind": "prop",
+      "file": "kaykit-city-semaforo.glb",
+      "size": [
+        0.1744,
+        0.7295,
+        0.1506
+      ],
+      "triangles": 508,
+      "height": 2.2,
+      "radius": 0.12
+    },
+    {
+      "id": "kaykit-city:hidrante",
+      "pack": "kaykit-city",
+      "kind": "prop",
+      "file": "kaykit-city-hidrante.glb",
+      "size": [
+        0.1355,
+        0.2246,
+        0.1313
+      ],
+      "triangles": 180,
+      "height": 0.5,
+      "radius": 0.15
+    },
+    {
+      "id": "kaykit-city:cacamba",
+      "pack": "kaykit-city",
+      "kind": "prop",
+      "file": "kaykit-city-cacamba.glb",
+      "size": [
+        0.5659,
+        0.3173,
+        0.3528
+      ],
+      "triangles": 126,
+      "height": 0.8,
+      "radius": 0.5
+    }
+  ]
+}

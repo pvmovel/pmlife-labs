@@ -1,0 +1,113 @@
+{
+  "halfSize": 15,
+  "start": {
+    "x": 0,
+    "z": 12.5,
+    "heading": 3.141592653589793
+  },
+  "streets": {
+    "layout": "radial",
+    "width": 3,
+    "center": "reitoria"
+  },
+  "buildings": [
+    {
+      "id": "reitoria",
+      "labelKey": "buildings.reitoria",
+      "position": [
+        0,
+        0
+      ],
+      "size": [
+        4,
+        5,
+        4
+      ],
+      "color": "#a61e4d"
+    },
+    {
+      "id": "biblioteca",
+      "labelKey": "buildings.biblioteca",
+      "position": [
+        5.0,
+        8.66
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#0c8599"
+    },
+    {
+      "id": "laboratorio",
+      "labelKey": "buildings.laboratorio",
+      "position": [
+        10.0,
+        0.0
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#5f3dc4"
+    },
+    {
+      "id": "auditorio",
+      "labelKey": "buildings.auditorio",
+      "position": [
+        5.0,
+        -8.66
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#e8590c"
+    },
+    {
+      "id": "oficina",
+      "labelKey": "buildings.oficina",
+      "position": [
+        -5.0,
+        -8.66
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#2f9e44"
+    },
+    {
+      "id": "cafe",
+      "labelKey": "buildings.cafe",
+      "position": [
+        -10.0,
+        -0.0
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#c2255c"
+    },
+    {
+      "id": "secretaria",
+      "labelKey": "buildings.secretaria",
+      "position": [
+        -5.0,
+        8.66
+      ],
+      "size": [
+        3.5,
+        3,
+        3.5
+      ],
+      "color": "#1971c2"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "$comment": "O peso de cada modelo: o original, com Meshopt e com Draco (gerado por scripts/prepare-models.mjs).",
+  "models": [
+    {
+      "id": "kenney-commercial-loja-a",
+      "original": 108936,
+      "meshopt": 19108,
+      "draco": 5516,
+      "triangles": 1252
+    },
+    {
+      "id": "kenney-commercial-loja-larga",
+      "original": 128208,
+      "meshopt": 21988,
+      "draco": 6444,
+      "triangles": 1509
+    },
+    {
+      "id": "kenney-commercial-comercial-i",
+      "original": 209728,
+      "meshopt": 34088,
+      "draco": 8964,
+      "triangles": 2544
+    },
+    {
+      "id": "kenney-commercial-comercial-l",
+      "original": 290516,
+      "meshopt": 46788,
+      "draco": 12100,
+      "triangles": 3512
+    },
+    {
+      "id": "kenney-commercial-torre-a",
+      "original": 111336,
+      "meshopt": 18872,
+      "draco": 5932,
+      "triangles": 1292
+    },
+    {
+      "id": "kenney-commercial-torre-d",
+      "original": 167148,
+      "meshopt": 26980,
+      "draco": 8176,
+      "triangles": 1892
+    },
+    {
+      "id": "kenney-suburban-casa-a",
+      "original": 98604,
+      "meshopt": 18420,
+      "draco": 5916,
+      "triangles": 1174
+    },
+    {
+      "id": "kenney-suburban-casa-b",
+      "original": 146720,
+      "meshopt": 25508,
+      "draco": 8472,
+      "triangles": 1748
+    },
+    {
+      "id": "kenney-suburban-casa-f",
+      "original": 138536,
+      "meshopt": 24872,
+      "draco": 8276,
+      "triangles": 1616
+    },
+    {
+      "id": "kenney-suburban-casa-t",
+      "original": 167512,
+      "meshopt": 29460,
+      "draco": 9164,
+      "triangles": 2062
+    },
+    {
+      "id": "kaykit-city-bloco-a",
+      "original": 31903,
+      "meshopt": 8912,
+      "draco": 4132,
+      "triangles": 435
+    },
+    {
+      "id": "kaykit-city-bloco-c",
+      "original": 46637,
+      "meshopt": 12112,
+      "draco": 4836,
+      "triangles": 666
+    },
+    {
+      "id": "kaykit-city-bloco-e",
+      "original": 65174,
+      "meshopt": 16444,
+      "draco": 6392,
+      "triangles": 950
+    },
+    {
+      "id": "kaykit-city-bloco-h",
+      "original": 89969,
+      "meshopt": 21948,
+      "draco": 7668,
+      "triangles": 1333
+    },
+    {
+      "id": "kenney-nature-arvore",
+      "original": 9428,
+      "meshopt": 3644,
+      "draco": 1724,
+      "triangles": 114
+    },
+    {
+      "id": "kenney-nature-arvore-carvalho",
+      "original": 14644,
+      "meshopt": 4632,
+      "draco": 2064,
+      "triangles": 196
+    },
+    {
+      "id": "kenney-nature-arvore-cone",
+      "original": 10924,
+      "meshopt": 3980,
+      "draco": 1804,
+      "triangles": 132
+    },
+    {
+      "id": "kenney-nature-pinheiro",
+      "original": 14488,
+      "meshopt": 4496,
+      "draco": 2032,
+      "triangles": 204
+    },
+    {
+      "id": "kenney-nature-palmeira",
+      "original": 15592,
+      "meshopt": 4904,
+      "draco": 2056,
+      "triangles": 190
+    },
+    {
+      "id": "kenney-nature-arvore-pequena",
+      "original": 6500,
+      "meshopt": 3156,
+      "draco": 1524,
+      "triangles": 62
+    },
+    {
+      "id": "kenney-nature-arbusto",
+      "original": 4396,
+      "meshopt": 2816,
+      "draco": 1540,
+      "triangles": 32
+    },
+    {
+      "id": "kenney-nature-arbusto-grande",
+      "original": 6436,
+      "meshopt": 3272,
+      "draco": 1824,
+      "triangles": 60
+    },
+    {
+      "id": "kenney-nature-flores",
+      "original": 7104,
+      "meshopt": 3232,
+      "draco": 1736,
+      "triangles": 76
+    },
+    {
+      "id": "kenney-nature-grama-alta",
+      "original": 18504,
+      "meshopt": 5568,
+      "draco": 2776,
+      "triangles": 224
+    },
+    {
+      "id": "kenney-nature-pedra",
+      "original": 7552,
+      "meshopt": 3368,
+      "draco": 1608,
+      "triangles": 80
+    },
+    {
+      "id": "kenney-nature-vaso",
+      "original": 6168,
+      "meshopt": 3008,
+      "draco": 1480,
+      "triangles": 68
+    },
+    {
+      "id": "kenney-nature-toco",
+      "original": 5644,
+      "meshopt": 2920,
+      "draco": 1460,
+      "triangles": 56
+    },
+    {
+      "id": "kenney-suburban-floreira",
+      "original": 20368,
+      "meshopt": 5640,
+      "draco": 2264,
+      "triangles": 204
+    },
+    {
+      "id": "kaykit-city-banco",
+      "original": 5848,
+      "meshopt": 2856,
+      "draco": 1520,
+      "triangles": 44
+    },
+    {
+      "id": "kaykit-city-poste",
+      "original": 10203,
+      "meshopt": 4276,
+      "draco": 2308,
+      "triangles": 176
+    },
+    {
+      "id": "kaykit-city-semaforo",
+      "original": 33743,
+      "meshopt": 10736,
+      "draco": 5148,
+      "triangles": 508
+    },
+    {
+      "id": "kaykit-city-hidrante",
+      "original": 11123,
+      "meshopt": 4484,
+      "draco": 2512,
+      "triangles": 180
+    },
+    {
+      "id": "kaykit-city-cacamba",
+      "original": 11213,
+      "meshopt": 4528,
+      "draco": 2304,
+      "triangles": 126
+    }
+  ]
+}

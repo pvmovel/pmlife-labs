@@ -1,0 +1,229 @@
+{
+  "id": "git-terminal",
+  "title": {
+    "pt-BR": "Git e terminal",
+    "en-US": "Git and the shell"
+  },
+  "cards": [
+    {
+      "id": "git-init",
+      "front": {
+        "pt-BR": "Qual comando cria um repositório Git na pasta atual?",
+        "en-US": "Which command creates a Git repository in the current folder?"
+      },
+      "back": {
+        "pt-BR": "git init",
+        "en-US": "git init"
+      }
+    },
+    {
+      "id": "git-status",
+      "front": {
+        "pt-BR": "Como ver os arquivos alterados e os que estão no stage?",
+        "en-US": "How do you see changed files and what is staged?"
+      },
+      "back": {
+        "pt-BR": "git status",
+        "en-US": "git status"
+      }
+    },
+    {
+      "id": "git-add",
+      "front": {
+        "pt-BR": "Como colocar um arquivo no stage?",
+        "en-US": "How do you stage a file?"
+      },
+      "back": {
+        "pt-BR": "git add <arquivo>",
+        "en-US": "git add <file>"
+      }
+    },
+    {
+      "id": "git-commit",
+      "front": {
+        "pt-BR": "Como gravar o stage com uma mensagem?",
+        "en-US": "How do you record the staged changes with a message?"
+      },
+      "back": {
+        "pt-BR": "git commit -m \"mensagem\"",
+        "en-US": "git commit -m \"message\""
+      }
+    },
+    {
+      "id": "git-log",
+      "front": {
+        "pt-BR": "Como ver o histórico de commits, um por linha?",
+        "en-US": "How do you see the commit history, one per line?"
+      },
+      "back": {
+        "pt-BR": "git log --oneline",
+        "en-US": "git log --oneline"
+      }
+    },
+    {
+      "id": "git-diff",
+      "front": {
+        "pt-BR": "Como ver o que mudou e ainda não está no stage?",
+        "en-US": "How do you see what changed and is not staged yet?"
+      },
+      "back": {
+        "pt-BR": "git diff",
+        "en-US": "git diff"
+      }
+    },
+    {
+      "id": "git-branch",
+      "front": {
+        "pt-BR": "Como criar uma branch nova e já ir para ela?",
+        "en-US": "How do you create a new branch and switch to it?"
+      },
+      "back": {
+        "pt-BR": "git switch -c <nome>",
+        "en-US": "git switch -c <name>"
+      }
+    },
+    {
+      "id": "git-fetch",
+      "front": {
+        "pt-BR": "Qual comando baixa o remoto sem mexer nos seus arquivos?",
+        "en-US": "Which command downloads the remote without touching your files?"
+      },
+      "back": {
+        "pt-BR": "git fetch",
+        "en-US": "git fetch"
+      }
+    },
+    {
+      "id": "git-pull",
+      "front": {
+        "pt-BR": "O que o git pull faz?",
+        "en-US": "What does git pull do?"
+      },
+      "back": {
+        "pt-BR": "git fetch seguido do merge (ou rebase) na branch atual",
+        "en-US": "git fetch followed by a merge (or rebase) into the current branch"
+      }
+    },
+    {
+      "id": "git-push",
+      "front": {
+        "pt-BR": "Como enviar a branch nova e ligá-la ao remoto?",
+        "en-US": "How do you push a new branch and link it to the remote?"
+      },
+      "back": {
+        "pt-BR": "git push -u origin <branch>",
+        "en-US": "git push -u origin <branch>"
+      }
+    },
+    {
+      "id": "git-restore",
+      "front": {
+        "pt-BR": "Como descartar a mudança de um arquivo ainda fora do stage?",
+        "en-US": "How do you discard an unstaged change to a file?"
+      },
+      "back": {
+        "pt-BR": "git restore <arquivo>",
+        "en-US": "git restore <file>"
+      }
+    },
+    {
+      "id": "git-stash",
+      "front": {
+        "pt-BR": "Como guardar mudanças sem commit para trocar de branch?",
+        "en-US": "How do you set aside uncommitted changes to switch branches?"
+      },
+      "back": {
+        "pt-BR": "git stash (e git stash pop para trazer de volta)",
+        "en-US": "git stash (and git stash pop to bring them back)"
+      }
+    },
+    {
+      "id": "gitignore",
+      "front": {
+        "pt-BR": "Qual arquivo lista o que o Git deve ignorar?",
+        "en-US": "Which file lists what Git should ignore?"
+      },
+      "back": {
+        "pt-BR": ".gitignore",
+        "en-US": ".gitignore"
+      }
+    },
+    {
+      "id": "conventional",
+      "front": {
+        "pt-BR": "No Conventional Commits, qual tipo indica uma funcionalidade nova?",
+        "en-US": "In Conventional Commits, which type marks a new feature?"
+      },
+      "back": {
+        "pt-BR": "feat",
+        "en-US": "feat"
+      }
+    },
+    {
+      "id": "sh-pwd",
+      "front": {
+        "pt-BR": "Qual comando mostra a pasta em que você está?",
+        "en-US": "Which command shows the folder you are in?"
+      },
+      "back": {
+        "pt-BR": "pwd",
+        "en-US": "pwd"
+      }
+    },
+    {
+      "id": "sh-ls",
+      "front": {
+        "pt-BR": "Como listar os arquivos, inclusive os ocultos?",
+        "en-US": "How do you list files, hidden ones included?"
+      },
+      "back": {
+        "pt-BR": "ls -a",
+        "en-US": "ls -a"
+      }
+    },
+    {
+      "id": "sh-cd",
+      "front": {
+        "pt-BR": "Como voltar para a pasta de cima?",
+        "en-US": "How do you go up one folder?"
+      },
+      "back": {
+        "pt-BR": "cd ..",
+        "en-US": "cd .."
+      }
+    },
+    {
+      "id": "sh-mkdir",
+      "front": {
+        "pt-BR": "Como criar uma pasta com as pastas do caminho?",
+        "en-US": "How do you create a folder along with its parent folders?"
+      },
+      "back": {
+        "pt-BR": "mkdir -p <caminho>",
+        "en-US": "mkdir -p <path>"
+      }
+    },
+    {
+      "id": "sh-grep",
+      "front": {
+        "pt-BR": "Como procurar um texto em todos os arquivos de uma pasta?",
+        "en-US": "How do you search for text in every file of a folder?"
+      },
+      "back": {
+        "pt-BR": "grep -r \"texto\" <pasta>",
+        "en-US": "grep -r \"text\" <folder>"
+      }
+    },
+    {
+      "id": "sh-pipe",
+      "front": {
+        "pt-BR": "O que faz o | (pipe) no terminal?",
+        "en-US": "What does the | (pipe) do in the shell?"
+      },
+      "back": {
+        "pt-BR": "Liga a saída de um comando à entrada do próximo",
+        "en-US": "It feeds one command's output into the next command's input"
+      }
+    }
+  ]
+}

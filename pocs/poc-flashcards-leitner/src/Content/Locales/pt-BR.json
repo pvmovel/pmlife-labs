@@ -1,0 +1,63 @@
+{
+  "app": {
+    "title": "Flashcards pelo método Leitner",
+    "intro": "Um baralho fictício de Git e terminal. Revise os cartões de hoje: o acerto sobe o cartão de caixa e o faz voltar mais tarde; o erro o devolve à caixa 1, para amanhã. Avance os dias para ver os cartões voltando.",
+    "language": "English",
+    "languageLabel": "Mudar o idioma para o inglês",
+    "practice": "Prática: a revisão não dá XP."
+  },
+  "day": {
+    "heading": "Calendário simulado",
+    "today": "Hoje: {date}",
+    "offset": "(dia +{n} da demo)",
+    "next": "Avançar 1 dia",
+    "reset": "Recomeçar a demo",
+    "resetDone": "Demo recomeçada: todos os cartões voltaram a ser novos."
+  },
+  "session": {
+    "heading": "Sessão de hoje",
+    "summary": "{due} para revisar e {fresh} novos",
+    "start": "Revisar agora",
+    "empty": "Nada para hoje. Avance um dia ou volte amanhã.",
+    "newLimit": "Até {n} cartões novos por dia."
+  },
+  "boxes": {
+    "heading": "As caixas",
+    "fresh": "Novos",
+    "box": "Caixa {n}",
+    "every": "volta em {n} dia",
+    "everyPlural": "volta em {n} dias",
+    "mastered": "dominados",
+    "count": "{n} cartões"
+  },
+  "forecast": {
+    "heading": "Próximos dias",
+    "row": "{date}: {n}",
+    "todayRow": "hoje (com os atrasados)"
+  },
+  "review": {
+    "title": "Revisão: {deck}",
+    "progress": "Cartão {i} de {n}",
+    "fresh": "Novo",
+    "box": "Caixa {n}",
+    "front": "Frente",
+    "back": "Verso",
+    "flip": "Virar",
+    "space": "Espaço",
+    "wrong": "Errei",
+    "right": "Acertei",
+    "hint": "Espaço vira o cartão; depois, ← para errei e → para acertei.",
+    "doneTitle": "Sessão concluída",
+    "done": "{right} acertos e {wrong} erros. Os cartões voltam nas datas das caixas.",
+    "close": "Fechar",
+    "moved": "Foi para a caixa {n}, volta em {date}."
+  },
+  "modal": {
+    "close": "Fechar"
+  },
+  "last": {
+    "heading": "Última sessão",
+    "none": "Nenhuma revisão ainda.",
+    "text": "{right} acertos e {wrong} erros em {date}."
+  }
+}

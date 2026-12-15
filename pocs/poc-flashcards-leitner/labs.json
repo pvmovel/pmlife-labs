@@ -1,0 +1,33 @@
+{
+  "title": "Flashcards pelo método Leitner",
+  "summary": "Um baralho fictício de 20 cartões de Git e terminal, revisado pelo método Leitner: 5 caixas, o acerto sobe o cartão e o faz voltar mais tarde (1, 2, 4, 8 e 16 dias), o erro o devolve à caixa 1. A sessão do dia junta os vencidos e até 10 novos, o calendário simulado mostra os cartões voltando, e a revisão é 100% pelo teclado: o Espaço vira, as setas respondem.",
+  "problem": "A prática espaçada é das técnicas de estudo de maior utilidade, e o curso precisava de um baralho que trouxesse o aluno de volta todo dia, sem virar outro quiz. O progresso de cada cartão fica no aparelho e precisa sincronizar com a conta: o mesmo aluno revisa no celular e no computador, às vezes sem rede, e os dois não podem divergir nem subir o cartão duas vezes por um acerto só. E tudo pelo teclado, como o resto do modo Avatar.",
+  "result": "O Leitner fica no domínio, em TypeScript puro, atrás de uma porta (`SchedulerPort`): o FSRS pode entrar no lugar sem mexer na sessão nem na tela. O dia é a data local do aparelho, e a conta de dias é feita sobre a data, sem hora. A junção entre aparelhos guarda, em cada cartão, a revisão mais recente: é comutativa, associativa e idempotente, e 300 histórias aleatórias com 3 aparelhos, sincronização fora de ordem, respostas perdidas e relógios empatados chegam ao mesmo estado. O baralho é um documento validado com o código e o caminho de cada problema. Testes de domínio e de tela e um e2e no Chrome (teclado, recarga e toque no celular) provam os cenários.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "Repetição espaçada",
+    "Leitner",
+    "Clean Architecture",
+    "Ports and Adapters",
+    "Offline-first",
+    "CRDT",
+    "Property-based testing",
+    "Acessibilidade",
+    "Teclado",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US60",
+  "date": "2026-12-15",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Clique em \"Revisar agora\" (ou chegue nele pelo Tab e aperte Enter). Espaço vira o cartão; → marca acertei e ← errei. Erre alguns de propósito e, no fim, aperte \"Avançar 1 dia\": os errados voltam amanhã, e os certos depois de amanhã. Avance mais dias para ver um cartão subir até a caixa 5. O progresso fica só no seu navegador, e \"Recomeçar a demo\" zera tudo. O baralho é fictício."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes (com as 300 histórias de sincronização) + e2e no Chrome headless\nyarn dev      # demo em http://localhost:5173"
+}

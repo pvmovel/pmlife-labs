@@ -1,0 +1,63 @@
+{
+  "app": {
+    "title": "Flashcards with the Leitner system",
+    "intro": "A made-up Git and shell deck. Review today's cards: a right answer moves the card up a box and brings it back later; a wrong one sends it back to box 1, for tomorrow. Move the days forward to watch the cards come back.",
+    "language": "Português",
+    "languageLabel": "Switch the language to Portuguese",
+    "practice": "Practice: reviewing gives no XP."
+  },
+  "day": {
+    "heading": "Simulated calendar",
+    "today": "Today: {date}",
+    "offset": "(demo day +{n})",
+    "next": "Next day",
+    "reset": "Restart the demo",
+    "resetDone": "Demo restarted: every card is new again."
+  },
+  "session": {
+    "heading": "Today's session",
+    "summary": "{due} to review and {fresh} new",
+    "start": "Review now",
+    "empty": "Nothing for today. Move to the next day or come back tomorrow.",
+    "newLimit": "Up to {n} new cards a day."
+  },
+  "boxes": {
+    "heading": "The boxes",
+    "fresh": "New",
+    "box": "Box {n}",
+    "every": "back in {n} day",
+    "everyPlural": "back in {n} days",
+    "mastered": "mastered",
+    "count": "{n} cards"
+  },
+  "forecast": {
+    "heading": "Coming days",
+    "row": "{date}: {n}",
+    "todayRow": "today (overdue included)"
+  },
+  "review": {
+    "title": "Review: {deck}",
+    "progress": "Card {i} of {n}",
+    "fresh": "New",
+    "box": "Box {n}",
+    "front": "Front",
+    "back": "Back",
+    "flip": "Flip",
+    "space": "Space",
+    "wrong": "Wrong",
+    "right": "Right",
+    "hint": "Space flips the card; then ← for wrong and → for right.",
+    "doneTitle": "Session complete",
+    "done": "{right} right and {wrong} wrong. The cards come back on their boxes' dates.",
+    "close": "Close",
+    "moved": "Moved to box {n}, back on {date}."
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "last": {
+    "heading": "Last session",
+    "none": "No reviews yet.",
+    "text": "{right} right and {wrong} wrong on {date}."
+  }
+}

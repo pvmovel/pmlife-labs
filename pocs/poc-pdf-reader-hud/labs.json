@@ -1,0 +1,31 @@
+{
+  "title": "Leitor de PDF no campus",
+  "summary": "A apostila e os slides da aula dentro do jogo, com o pdf.js (Apache-2.0) baixado só quando o aluno abre o primeiro PDF. Modo slide (página a página, setas e deslize) e modo rolagem (zoom, pinça e índice pelos marcadores do PDF), a camada de texto para o leitor de tela e a busca, a página onde o aluno parou guardada no aparelho e o botão de baixar só quando o autor liga.",
+  "problem": "Apostilas e slides em PDF são o material mais comum de quem já dá aula, e abrir o PDF numa aba nova tira o aluno do campus. Mas o pdf.js pesa mais que o campus inteiro: ele não podia entrar no bundle inicial, nem vir de CDN, nem quebrar a regra de cache. O leitor também tinha de funcionar só pelo teclado, no toque do celular sem estourar a memória com um PDF longo, e lembrar onde o aluno parou.",
+  "result": "O leitor e o pdf.js formam um chunk carregado sob demanda: o bundle inicial fica em 70,9 KB gzip, e o pdf.js (151 KB e o worker de 388 KB, gzip) só vem na primeira abertura, do próprio site e com hash; as fontes e os CMaps vão numa pasta com a versão no nome. A navegação, as teclas por modo, o zoom, os gestos, as opções do autor e onde parou ficam no domínio, em TypeScript puro; o leitor fala com o PDF por uma porta. Na rolagem, só as páginas perto da tela ficam desenhadas. O e2e no Chrome prova os dois cenários do Gherkin, o índice, o zoom, a busca, a recarga, o toque e a pinça, e achou dois defeitos: o build padrão do pdf.js 6 não abre no Chrome 139 (a PoC usa o legacy) e a página trocada no meio do toque engolia o toque seguinte.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "pdf.js",
+    "Code splitting",
+    "Clean Architecture",
+    "Ports and Adapters",
+    "Acessibilidade",
+    "Teclado",
+    "Touch",
+    "Cache busting",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US63",
+  "date": "2026-12-16",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Repare no quadro \"O que já foi baixado\": o pdf.js só vem quando você abre um PDF. Abra os \"Slides da aula\" (ou chegue no botão pelo Tab e aperte Enter): → e ← passam os slides, Home e End vão às pontas. Feche com Esc e reabra: o leitor volta ao slide em que você parou, mesmo depois de recarregar a página. A \"Apostila\" abre na rolagem: use o Índice, + e − para o zoom e o Ctrl+F para buscar. No celular, deslize para passar os slides e use a pinça na rolagem. Ligue \"Permitir baixar\" para ver o botão \"Baixar PDF\". O material é fictício."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (os 2 Gherkin, teclado, toque e pinça)\nyarn dev      # demo em http://localhost:5173\nyarn sample   # gera de novo os 2 PDFs fictícios"
+}

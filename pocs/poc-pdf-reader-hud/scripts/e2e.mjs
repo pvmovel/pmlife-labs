@@ -192,19 +192,21 @@ try {
     const r = el.getBoundingClientRect();
     return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
   });
+  // O deslize na velocidade de um dedo (200 px em ~160 ms, com uma pausa antes de soltar). Um salto de 100 px num
+  // evento só é um "arremesso" (fling) para o Chrome, que então suprime o toque seguinte, de propósito: no celular, o
+  // toque durante um arremesso só o interrompe. Medido: 3 a 4 de 8 toques perdidos com o salto, nenhum assim.
   await phone.touchscreen.touchStart(box.x + 100, box.y);
-  await phone.touchscreen.touchMove(box.x, box.y + 5);
-  await phone.touchscreen.touchMove(box.x - 100, box.y + 8);
+  for (let i = 1; i <= 10; i++) {
+    await phone.touchscreen.touchMove(box.x + 100 - i * 20, box.y + i);
+    await new Promise((resolve) => setTimeout(resolve, 16));
+  }
+  await new Promise((resolve) => setTimeout(resolve, 120));
   await phone.touchscreen.touchEnd();
   await rendered(phone, 2);
   check((await status(phone)).page === 2, 'o deslize para a esquerda passa para a página 2');
   const coarse = await phone.evaluate(() => matchMedia('(pointer: coarse)').matches);
   const hidden = await phone.$eval('.keys-hint', (el) => getComputedStyle(el).display === 'none');
   check(!coarse || hidden, 'no toque, as teclas não aparecem', `pointer coarse: ${coarse}`);
-  // Um toque colado no fim do deslize (menos de meio segundo) às vezes não vira clique no Chrome: é o detector de
-  // gestos dele (medido: 4 de 6 perdidos sem espera, 0 de 6 com 1,5 s e sem deslize). Uma pessoa não toca tão rápido
-  // depois de deslizar; o roteiro espera 1 s, como ela.
-  await new Promise((resolve) => setTimeout(resolve, 1000));
   await phone.tap('[data-testid=mode-scroll]');
   const toScroll = await phone
     .waitForFunction(() => document.querySelector('[data-testid=page-status]')?.dataset.mode === 'scroll', { timeout: 5000 })

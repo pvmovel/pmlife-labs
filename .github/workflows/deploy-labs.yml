@@ -679,4 +679,28 @@ jobs:
           for path in php/bootstrap.php php/Signs/LinkFetcher.php cases/ip-ranges.json migrations/mysql/001_create_poc_is.sql scripts/verify.php scripts/tls-fixture.mjs src/Domain/Room.ts package.json; do
             check "/pocs/poc-r3f-image-sign-action/${path}" 403
           done
+          # US63: o leitor de PDF. A demo sem cache; o bundle inicial com hash e sem o pdf.js; o leitor (pdfjsSource) e o
+          # worker com hash e cache longo, e o worker como JavaScript (o navegador recusa o módulo com outro MIME); as
+          # fontes do pdf.js na pasta com a versão no nome; o código e os scripts bloqueados.
+          check "/catalogo/poc-pdf-reader-hud/" 200
+          check "/pocs/poc-pdf-reader-hud/dist/" 200
+          header "/pocs/poc-pdf-reader-hud/dist/" "no-cache"
+          PR_BASE="${LABS_URL}/pocs/poc-pdf-reader-hud/dist"
+          PR_JS=$(curl -sS -A "pmlife-labs-smoke" "${PR_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$PR_JS" ] && header "/pocs/poc-pdf-reader-hud/dist/${PR_JS}" "immutable" || { echo "::error::não achei o bundle com hash do leitor de PDF"; fail=1; }
+          PR_READER=$(curl -sS -A "pmlife-labs-smoke" "${PR_BASE}/${PR_JS}" | grep -o 'pdfjsSource-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$PR_READER" ] && header "/pocs/poc-pdf-reader-hud/dist/assets/${PR_READER}" "immutable" || { echo "::error::o bundle não referencia o leitor sob demanda (pdfjsSource-<hash>.js)"; fail=1; }
+          PR_WORKER=$(curl -sS -A "pmlife-labs-smoke" "${PR_BASE}/assets/${PR_READER}" | grep -o 'pdf\.worker\.min-[A-Za-z0-9_-]*\.mjs' | head -1)
+          if [ -n "$PR_WORKER" ]; then
+            header "/pocs/poc-pdf-reader-hud/dist/assets/${PR_WORKER}" "immutable"
+            ctype=$(curl -sSI -A "pmlife-labs-smoke" "${PR_BASE}/assets/${PR_WORKER}" | tr -d '\r' | grep -i '^content-type:' | cut -d' ' -f2-)
+            case "$ctype" in text/javascript*|application/javascript*) echo "ok  ${PR_WORKER} -> Content-Type: $ctype" ;; *) echo "::error::${PR_WORKER} -> Content-Type '$ctype' (esperado text/javascript)"; fail=1 ;; esac
+          else
+            echo "::error::o leitor não referencia o worker do pdf.js com hash"; fail=1
+          fi
+          PR_FONTS=$(curl -sS -A "pmlife-labs-smoke" "${PR_BASE}/assets/${PR_READER}" | grep -o 'pdfjs-[0-9][0-9.]*' | head -1)
+          [ -n "$PR_FONTS" ] && check "/pocs/poc-pdf-reader-hud/dist/${PR_FONTS}/standard_fonts/LiberationSans-Regular.ttf" 200 || { echo "::error::o leitor não referencia a pasta versionada do pdf.js"; fail=1; }
+          for path in src/Domain/Reader.ts src/Presentation/pdf/pdfjsSource.ts scripts/e2e.mjs scripts/make-sample-pdfs.mjs package.json; do
+            check "/pocs/poc-pdf-reader-hud/${path}" 403
+          done
           exit $fail

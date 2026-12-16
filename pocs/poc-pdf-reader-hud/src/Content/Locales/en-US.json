@@ -1,0 +1,49 @@
+{
+  "modal": { "close": "Close" },
+  "page": {
+    "title": "PDF reader on campus",
+    "subtitle": "Handouts and lecture slides inside the game: slide mode and scroll mode, with pdf.js downloaded only when the student opens the first PDF. Fictional material.",
+    "language": "Português"
+  },
+  "room": {
+    "title": "Classroom (simulated)",
+    "intro": "Two PDF objects, as the author would place them in the room. On campus, the student walks up and presses E; here, use the buttons.",
+    "startMode": "Opens in {mode} mode",
+    "open": "Open",
+    "allowDownload": "Allow download (the author's field)",
+    "allowDownloadHint": "Off by default. When on, the reader shows a \"Download PDF\" button. It is not a lock: the file reaches the browser either way."
+  },
+  "objects": {
+    "slides": { "title": "Lecture slides", "description": "12 slides of \"Git for beginners\" (fictional), to go through one by one." },
+    "apostila": { "title": "Handout", "description": "12 pages in 4 chapters (fictional), with an outline, to read by scrolling." }
+  },
+  "status": {
+    "title": "What has been downloaded",
+    "notLoaded": "pdf.js has not been downloaded yet: it only comes when a PDF is opened.",
+    "loaded": "pdf.js has been downloaded (the reader is cached; the next opening is instant).",
+    "reset": "Forget where I stopped",
+    "resetDone": "Done: both PDFs open on page 1 again, in the author's mode."
+  },
+  "reader": {
+    "loadingChunk": "Opening the reader…",
+    "loading": "Opening the PDF…",
+    "error": "This PDF could not be opened.",
+    "toolbar": "Reader controls",
+    "mode": "Reading mode",
+    "modes": { "slide": "slide", "scroll": "scroll" },
+    "prev": "Previous page",
+    "next": "Next page",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "zoom": "Zoom",
+    "pageOf": "Page {page} of {count}",
+    "pageShort": "p. {page}",
+    "scrollArea": "The {count} pages of the PDF, scrolling",
+    "outline": "Outline",
+    "download": "Download PDF",
+    "keys": {
+      "slide": "→ or PageDown: next · ← or PageUp: previous · Home/End: first and last · Esc: close",
+      "scroll": "↑ ↓ and PageUp/PageDown: scroll · + and −: zoom · Home/End: first and last · Ctrl+F: search the text · Esc: close"
+    }
+  }
+}

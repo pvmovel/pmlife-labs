@@ -1,0 +1,49 @@
+{
+  "modal": { "close": "Fechar" },
+  "page": {
+    "title": "Leitor de PDF no campus",
+    "subtitle": "A apostila e os slides da aula dentro do jogo: modo slide e modo rolagem, com o pdf.js baixado só quando o aluno abre o primeiro PDF. Material fictício.",
+    "language": "English"
+  },
+  "room": {
+    "title": "Sala de aula (simulada)",
+    "intro": "Dois objetos PDF, como o autor os poria na sala. No campus, o aluno chega perto e aperta E; aqui, use os botões.",
+    "startMode": "Abre no modo {mode}",
+    "open": "Abrir",
+    "allowDownload": "Permitir baixar (o campo do autor)",
+    "allowDownloadHint": "Desligado por padrão. Ligado, o leitor mostra o botão \"Baixar PDF\". Não é uma trava: o arquivo chega ao navegador de qualquer jeito."
+  },
+  "objects": {
+    "slides": { "title": "Slides da aula", "description": "12 slides de \"Git para iniciantes\" (fictícios), para passar um a um." },
+    "apostila": { "title": "Apostila", "description": "12 páginas em 4 capítulos (fictícios), com índice, para ler rolando." }
+  },
+  "status": {
+    "title": "O que já foi baixado",
+    "notLoaded": "O pdf.js ainda não foi baixado: ele só vem quando um PDF é aberto.",
+    "loaded": "O pdf.js foi baixado (o leitor está no cache; a próxima abertura é imediata).",
+    "reset": "Esquecer onde parei",
+    "resetDone": "Pronto: os dois PDFs voltam a abrir na página 1, no modo do autor."
+  },
+  "reader": {
+    "loadingChunk": "Abrindo o leitor…",
+    "loading": "Abrindo o PDF…",
+    "error": "Não foi possível abrir este PDF.",
+    "toolbar": "Controles do leitor",
+    "mode": "Modo de leitura",
+    "modes": { "slide": "slide", "scroll": "rolagem" },
+    "prev": "Página anterior",
+    "next": "Próxima página",
+    "zoomOut": "Diminuir o zoom",
+    "zoomIn": "Aumentar o zoom",
+    "zoom": "Zoom",
+    "pageOf": "Página {page} de {count}",
+    "pageShort": "p. {page}",
+    "scrollArea": "As {count} páginas do PDF, em rolagem",
+    "outline": "Índice",
+    "download": "Baixar PDF",
+    "keys": {
+      "slide": "→ ou PageDown: próxima · ← ou PageUp: anterior · Home/End: primeira e última · Esc: fechar",
+      "scroll": "↑ ↓ e PageUp/PageDown: rolar · + e −: zoom · Home/End: primeira e última · Ctrl+F: buscar no texto · Esc: fechar"
+    }
+  }
+}

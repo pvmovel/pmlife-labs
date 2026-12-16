@@ -8,11 +8,20 @@ import type { KeyValue } from '../storage';
 import { Modal } from './Modal';
 
 /** Avisa a página quando o chunk do leitor chegou (a demo mostra isso, e o e2e confere pela rede). */
-export const readerChunk = { loaded: false };
+export const readerChunk = {
+  loaded: false,
+  listeners: new Set<() => void>(),
+  /** Assina o aviso; devolve a função que cancela a assinatura. */
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => void this.listeners.delete(listener);
+  },
+};
 
 const LazyReader = lazy(async () => {
   const [{ default: PdfReader }, { pdfjsSource }] = await Promise.all([import('./PdfReader'), import('../pdf/pdfjsSource')]);
   readerChunk.loaded = true;
+  readerChunk.listeners.forEach((listener) => listener());
   return {
     default: (props: Omit<Parameters<typeof PdfReader>[0], 'source'>) => <PdfReader {...props} source={pdfjsSource} />,
   };

@@ -150,6 +150,7 @@ yarn sample   # gera de novo os 2 PDFs fictícios
 - **A página trocada no meio do toque engolia o toque seguinte.**
   - No slide, o dedo pousava na página (no canvas ou num trecho da camada de texto). O deslize trocava a página, e esse elemento saía do DOM antes do `touchend`. O Chrome perdia o fim do gesto e descartava o clique do toque seguinte.
   - O e2e pegou isso no botão "rolagem". Agora, no toque, a página do slide não recebe eventos, e o gesto fica com a área do leitor, que não muda.
+  - Mesmo assim, um toque colado no fim do deslize, em menos de meio segundo, às vezes não vira clique. É o detector de gestos do próprio Chrome: medido, 4 de 6 se perderam sem espera, e nenhum com 1,5 s ou sem deslize. Uma pessoa não toca tão rápido, e o e2e espera 1 s, como ela.
 - **O worker é um `.mjs`.** O navegador só aceita o worker de módulo com um MIME de JavaScript, e o Apache pode não conhecer a extensão. O `.htaccess` do labs ganhou `AddType text/javascript .mjs`, e o smoke do Deploy Labs confere o `Content-Type`. O `pmlife` precisa da mesma linha.
 
 ## Limites

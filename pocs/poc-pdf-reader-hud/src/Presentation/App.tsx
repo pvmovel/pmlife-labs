@@ -28,10 +28,8 @@ export function App({ storage = window.localStorage }: { storage?: KeyValue }) {
   const [notice, setNotice] = useState('');
   const opener = useRef<HTMLButtonElement | null>(null);
 
-  useEffect(() => {
-    if (open) return;
-    setChunkLoaded(readerChunk.loaded);
-  }, [open]);
+  // O aviso chega no momento em que o chunk do leitor (e o pdf.js) termina de baixar.
+  useEffect(() => readerChunk.subscribe(() => setChunkLoaded(true)), []);
 
   const openObject = (obj: RoomObject, button: HTMLButtonElement) => {
     // O que o autor gravou no objeto passa pelo mesmo validador da Etapa 2 (os padrões: slide e sem baixar).

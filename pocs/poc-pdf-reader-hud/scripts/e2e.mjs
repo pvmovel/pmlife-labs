@@ -201,7 +201,16 @@ try {
   const coarse = await phone.evaluate(() => matchMedia('(pointer: coarse)').matches);
   const hidden = await phone.$eval('.keys-hint', (el) => getComputedStyle(el).display === 'none');
   check(!coarse || hidden, 'no toque, as teclas não aparecem', `pointer coarse: ${coarse}`);
+  // Um toque colado no fim do deslize (menos de meio segundo) às vezes não vira clique no Chrome: é o detector de
+  // gestos dele (medido: 4 de 6 perdidos sem espera, 0 de 6 com 1,5 s e sem deslize). Uma pessoa não toca tão rápido
+  // depois de deslizar; o roteiro espera 1 s, como ela.
+  await new Promise((resolve) => setTimeout(resolve, 1000));
   await phone.tap('[data-testid=mode-scroll]');
+  const toScroll = await phone
+    .waitForFunction(() => document.querySelector('[data-testid=page-status]')?.dataset.mode === 'scroll', { timeout: 5000 })
+    .then(() => true, () => false);
+  check(toScroll, 'depois do deslize, o toque no botão "rolagem" troca o modo', await status(phone).then((s) => s.mode));
+  if (!toScroll) throw new Error('o toque no botão não trocou o modo; o resto do roteiro do celular depende dele');
   await rendered(phone, 2);
   const client = await phone.createCDPSession();
   const vbox = await phone.$eval('[data-testid=viewer]', (el) => {

@@ -70,7 +70,10 @@ for dir in "$ROOT"/pocs/*/ "$ROOT"/spikes/*/ "$ROOT"/benchmarks/*/; do
   fi
 
   mkdir -p "$OUT/$rel"
-  rsync -a --exclude node_modules --exclude '.cache-*' --exclude '.git*' --exclude '*.env.php' --exclude '.env*' "$dir/" "$OUT/$rel/"
+  # As saídas que só os testes usam (o build do e2e, as capturas de tela e os modelos do benchmark) não sobem: ficariam
+  # bloqueadas (403) no servidor e só pesariam no FTP (o build do e2e do leitor de PDF leva as fontes do pdf.js, US63).
+  rsync -a --exclude node_modules --exclude '.cache-*' --exclude '.git*' --exclude '*.env.php' --exclude '.env*' \
+    --exclude '.e2e-dist*' --exclude 'e2e-dist' --exclude '.e2e-shots' --exclude '.models-bench' "$dir/" "$OUT/$rel/"
 
   # Defesa em profundidade: toda pasta de primeiro nível que não seja public/ ou dist/ ganha "Require all denied".
   for sub in "$OUT/$rel"/*/; do

@@ -1,0 +1,90 @@
+{
+  "modal": { "close": "Close" },
+  "page": {
+    "title": "Code editor in the campus",
+    "subtitle": "The student writes and runs JavaScript, SQL and Python inside the game, with nothing to install and no code sent to any server. The editor and each language are only downloaded when used. Fictional exercises.",
+    "language": "Português"
+  },
+  "room": {
+    "title": "Practice room (simulated)",
+    "intro": "Three exercises, as the author would place them in the room. In the campus, the student walks up and presses E; here, use the buttons. It is practice: the output is checked on the device and gives no XP.",
+    "open": "Open"
+  },
+  "languages": { "javascript": "JavaScript", "sql": "SQL", "python": "Python" },
+  "exercises": {
+    "js-installments": {
+      "title": "Installments total",
+      "description": "A loop that adds values.",
+      "prompt": "Add the values of the installments array into the total variable. The console.log on the last line shows the result."
+    },
+    "sql-overdue": {
+      "title": "Overdue invoices",
+      "description": "A SELECT with a filter and an order, on a sample table.",
+      "prompt": "In the duplicatas table, list the numero and valor of the unpaid ones (pago = 0) that were due before 2026-12-01, oldest first (vencimento). The database is created on your device at every run."
+    },
+    "py-average": {
+      "title": "Grade average",
+      "description": "A calculation and a formatted print.",
+      "prompt": "Print the average of the grades list with two decimal places (for example, 7.75)."
+    }
+  },
+  "toolbar": {
+    "run": "Run",
+    "restart": "Start over",
+    "showSolution": "Show the solution",
+    "hideSolution": "Hide the solution"
+  },
+  "editor": {
+    "loading": "Opening the editor…",
+    "label": "{language} code editor",
+    "keys": "Ctrl+Enter runs · Tab indents · Esc then Tab leave the editor · Esc outside the editor closes the window"
+  },
+  "runner": {
+    "loading": {
+      "javascript": "Getting ready…",
+      "sql": "Loading SQLite…",
+      "python": "Downloading Python (first time only)…"
+    },
+    "running": "Running…",
+    "loadError": "Could not load this language: {message}"
+  },
+  "python": {
+    "title": "Download Python",
+    "message": "Python runs on your device and needs to download about {size} MB once (then it stays in the browser). If you are on mobile data, you may prefer Wi-Fi. Download and run?",
+    "accept": "Download and run",
+    "decline": "Not now"
+  },
+  "verdict": {
+    "pass": "✓ Correct! The output matches the expected one.",
+    "fail": "✗ Not yet: the output differs from the expected one.",
+    "error": "✗ The code raised an error.",
+    "timeout": "⏱ It went over the time limit and was stopped."
+  },
+  "output": {
+    "title": "Result",
+    "took": "({ms} ms)",
+    "noRows": "No rows.",
+    "timeout": "The run was stopped at {seconds} s (an infinite loop?). The campus kept responding.",
+    "truncated": "The output was too large and was cut.",
+    "expected": "Expected output"
+  },
+  "solution": {
+    "title": "Author's solution",
+    "use": "Use the solution in the editor",
+    "after": "The author's solution shows up after {count} more run(s) without getting it right."
+  },
+  "status": {
+    "title": "What has been downloaded",
+    "editorNotLoaded": "The editor has not been downloaded yet: it only comes when an exercise is opened.",
+    "editorLoaded": "The editor was downloaded (it is cached; the next opening is instant).",
+    "runner": "Language",
+    "load": "Load",
+    "firstRun": "1st run",
+    "lastRun": "Last",
+    "runs": "Runs",
+    "noDownload": "nothing to download",
+    "note": "The times are from this device. Loading happens once per visit (the file stays in the browser cache); the time limit only applies to the run itself.",
+    "clear": "Forget my drafts",
+    "cleared": "Done: the exercises go back to the starter code, and the Python notice shows up again."
+  }
+}

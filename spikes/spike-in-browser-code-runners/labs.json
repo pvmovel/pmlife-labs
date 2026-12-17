@@ -1,0 +1,34 @@
+{
+  "title": "Editor de código no navegador: JavaScript, SQL e Python",
+  "summary": "O aluno escreve e roda código dentro do campus, sem instalar nada e sem mandar o código a servidor nenhum: o CodeMirror 6 sob demanda, o JavaScript num worker dentro de um iframe sandbox, o SQL num SQLite WASM em memória e o Python pelo Pyodide hospedado no próprio site, cada um com limite de tempo que para até laço infinito.",
+  "problem": "Praticar programação no curso costuma exigir instalar ferramentas ou mandar o código para um serviço de terceiros (que vê o código do aluno, cobra por execução ou pede um servidor). Rodar no navegador resolve, mas um laço infinito trava a página, o código do aluno não pode alcançar os cookies nem o banco local do site, e o Python pesa mais que o campus inteiro.",
+  "result": "Tudo roda no aparelho: o e2e no Chrome prova que o servidor só entrega arquivos estáticos (na 2ª execução, nenhum pedido). O laço infinito em JS, a CTE recursiva infinita e o while True do Python param no limite enquanto a página continua desenhando. O JavaScript roda numa origem opaca (self.origin é \"null\", sem localStorage). O bundle inicial fica em 72 KB gzip; o editor vem só ao abrir (108 KB + o realce da linguagem, de 6 a 33 KB); o SQLite pesa 457 KB; o Python, 6,1 MB gzip, só baixa depois que o aluno confirma.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "CodeMirror 6",
+    "SQLite WASM",
+    "Pyodide",
+    "Web Workers",
+    "iframe sandbox",
+    "Code splitting",
+    "Clean Architecture",
+    "Ports and Adapters",
+    "Teclado",
+    "Touch",
+    "Cache busting",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US72",
+  "date": "2026-12-17",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Repare no quadro \"O que já foi baixado\": o editor e cada linguagem só vêm quando usados. Abra \"Duplicatas vencidas\" (ou chegue ao botão pelo Tab e aperte Enter), escreva o SELECT e rode com Ctrl+Enter. Para ver o limite de tempo, rode while (true) {} no JavaScript: depois de 3 s a execução para e a página nunca trava. Três execuções erradas liberam a solução do autor. O Python pede a confirmação antes de baixar (cerca de 6 MB). Esc e depois Tab saem do editor; Esc fora dele fecha. Os exercícios são fictícios."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + 25 testes + e2e no Chrome headless (os 2 Gherkin, as 3 linguagens, teclado e toque)\nyarn dev      # demo em http://localhost:5173"
+}

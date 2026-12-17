@@ -703,4 +703,31 @@ jobs:
           for path in src/Domain/Reader.ts src/Presentation/pdf/pdfjsSource.ts scripts/e2e.mjs scripts/make-sample-pdfs.mjs package.json; do
             check "/pocs/poc-pdf-reader-hud/${path}" 403
           done
+          # US72: o editor de código. A demo sem cache; o bundle inicial com hash e sem o editor; a tela do exercício
+          # (CodeExercise) com hash e cache longo; o Pyodide na pasta versionada sob assets/ (cache longo), com o .mjs como
+          # JavaScript e o .wasm como application/wasm (sem o MIME certo o navegador não compila em streaming); o código
+          # e os scripts bloqueados.
+          check "/catalogo/spike-in-browser-code-runners/" 200
+          check "/spikes/spike-in-browser-code-runners/dist/" 200
+          header "/spikes/spike-in-browser-code-runners/dist/" "no-cache"
+          CR_BASE="${LABS_URL}/spikes/spike-in-browser-code-runners/dist"
+          CR_JS=$(curl -sS -A "pmlife-labs-smoke" "${CR_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$CR_JS" ] && header "/spikes/spike-in-browser-code-runners/dist/${CR_JS}" "immutable" || { echo "::error::não achei o bundle com hash do editor de código"; fail=1; }
+          CR_EXERCISE=$(curl -sS -A "pmlife-labs-smoke" "${CR_BASE}/${CR_JS}" | grep -o 'CodeExercise-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$CR_EXERCISE" ] && header "/spikes/spike-in-browser-code-runners/dist/assets/${CR_EXERCISE}" "immutable" || { echo "::error::o bundle não referencia a tela do exercício sob demanda (CodeExercise-<hash>.js)"; fail=1; }
+          CR_PY=$(curl -sS -A "pmlife-labs-smoke" "${CR_BASE}/${CR_JS}" | grep -o 'assets/pyodide-[0-9][0-9.]*' | head -1)
+          if [ -n "$CR_PY" ]; then
+            header "/spikes/spike-in-browser-code-runners/dist/${CR_PY}/pyodide.asm.wasm" "immutable"
+            for pair in "pyodide.asm.wasm:application/wasm" "pyodide.mjs:text/javascript" "pyodide.asm.mjs:text/javascript"; do
+              file=${pair%%:*}; want=${pair#*:}
+              ctype=$(curl -sSI -A "pmlife-labs-smoke" "${CR_BASE}/${CR_PY}/${file}" | tr -d '\r' | grep -i '^content-type:' | cut -d' ' -f2-)
+              case "$ctype" in ${want}*) echo "ok  ${CR_PY}/${file} -> Content-Type: $ctype" ;; *) echo "::error::${CR_PY}/${file} -> Content-Type '$ctype' (esperado ${want})"; fail=1 ;; esac
+            done
+            check "/spikes/spike-in-browser-code-runners/dist/${CR_PY}/python_stdlib.zip" 200
+          else
+            echo "::error::o bundle não referencia a pasta versionada do Pyodide (assets/pyodide-<versão>)"; fail=1
+          fi
+          for path in src/Infrastructure/js/workerSource.ts src/Domain/OutputCheck.ts scripts/e2e.mjs package.json; do
+            check "/spikes/spike-in-browser-code-runners/${path}" 403
+          done
           exit $fail

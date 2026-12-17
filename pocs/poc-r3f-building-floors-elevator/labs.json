@@ -1,0 +1,30 @@
+{
+  "title": "Prédios com andares e o elevador: o andar escolhido pelo número",
+  "summary": "Um prédio de 3 andares, cada andar uma sala, com o elevador numa parede. Perto dele, o E (ou um toque) abre o menu dos andares pela mesma lista do teclado da plataforma: o número ao lado do andar escolhe. O andar que exige uma missão aparece com o cadeado e o motivo; o aberto leva o aluno para a frente do elevador, com o escurecer e o clarear da entrada no prédio. Esc ou V saem do prédio de qualquer andar, e o prédio de antes continua igual, sem elevador.",
+  "problem": "Com até 5 quadros por parede, um prédio com muito conteúdo precisava de salas gigantes. Andares resolvem, mas trazem perguntas: como escolher o andar só pelo teclado e pelo toque, como bloquear um andar por missão sem gravar nada em dobro, como trocar de sala sem recriar o 3D, onde o aluno aparece, e como fazer isso sem mudar os prédios já publicados.",
+  "result": "O prédio ganha a lista opcional `floors` (até 10: o térreo e mais 9); sem ela, o prédio é a sala de hoje. As regras ficam no domínio, em TypeScript puro: um elevador em todo andar, que ocupa 1 dos 5 lugares da parede; só o térreo tem porta e nunca é bloqueado; a missão exigida precisa existir. O cadeado é derivado do progresso. Trocar de andar troca a sala dentro do mesmo Canvas (13 draw calls por andar). O e2e no Chrome prova os cenários do Gherkin pelo teclado, pelo mouse e pelo toque, e achou dois defeitos: o aviso do elevador não voltava depois da viagem, e a chegada a 1,5 m deixava a câmera presa na parede, olhando de cima (a chegada passou para 3 m).",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Clean Architecture",
+    "Validação",
+    "Acessibilidade",
+    "Teclado",
+    "Touch",
+    "WAI-ARIA",
+    "Listbox",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US76",
+  "date": "2026-12-17",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Você começa no térreo do Centro de Dados. Ande até o elevador na parede do fundo (WASD) e aperte E: o menu mostra os 3 andares com o número de cada um. Aperte 3: o 2º andar está bloqueado, e o menu diz o motivo. Feche com Esc, ligue \"Missão concluída\" acima da cena e tente de novo: a tela escurece e você chega ao 2º andar, na frente do elevador. Esc (ou V) sai do prédio de qualquer andar; na cidade, a Biblioteca é o prédio de antes, sem elevador. \"Tentar publicar o prédio com 11 andares\" mostra a recusa. No celular, toque no elevador e no andar. O curso e os textos são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (os Gherkin pelo teclado, mouse e toque)\nyarn dev      # demo em http://localhost:5173"
+}

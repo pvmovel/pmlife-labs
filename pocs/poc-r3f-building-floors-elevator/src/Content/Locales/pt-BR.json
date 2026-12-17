@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentação"
+  },
+  "page": {
+    "eyebrow": "PoC · prédios com andares",
+    "title": "Suba de elevador e escolha o andar pelo número",
+    "lead": "Um prédio de um curso fictício com o térreo e mais 2 andares. Perto do elevador, a tecla E (ou um toque) abre o menu dos andares, escolhidos pelos números, como as outras listas da plataforma. O 2º andar só abre depois da missão \"Montar as consultas\": até lá ele aparece com o cadeado e o motivo. Esc ou V saem do prédio de qualquer andar. A Biblioteca é um prédio de antes: um andar só, sem elevador.",
+    "language": "Idioma",
+    "loading": "Carregando o andar em 3D…",
+    "sceneLabel": "{where}. {elevator}",
+    "withElevator": "Este andar tem um elevador na parede.",
+    "noElevator": "Este prédio tem um andar só, sem elevador.",
+    "mission": "Missão concluída: {mission}",
+    "publish11": "Tentar publicar o prédio com 11 andares",
+    "refused": "Não publicado (nada foi gravado):",
+    "published": "Publicado.",
+    "nearby": "Em foco",
+    "nobody": "nada",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
+    "keysElevator": "Perto do elevador: E abre o menu dos andares (ou clique no elevador)",
+    "keysMenu": "No menu: o número ao lado do andar escolhe · ↑/↓ e Enter · Esc fecha",
+    "keysLeave": "Esc ou V: sai do prédio, de qualquer andar",
+    "keysTouch": "No toque: o joystick no canto anda e gira; toque no elevador ou em \"Escolher o andar\""
+  },
+  "buildings": {
+    "dados": "Centro de Dados",
+    "biblioteca": "Biblioteca"
+  },
+  "floors": {
+    "ground": "Térreo",
+    "nth": "{n}º andar",
+    "terreo": "Recepção",
+    "sql": "Sala de SQL",
+    "lab": "Laboratório de consultas"
+  },
+  "missions": {
+    "montarConsultas": "Montar as consultas"
+  },
+  "stations": {
+    "recepcao": "Recepção",
+    "sql": "Mesa de SQL",
+    "joins": "Bancada de JOINs",
+    "indices": "Bancada de índices",
+    "leitura": "Mesa de leitura"
+  },
+  "boards": {
+    "mapa": "Mapa: 1º andar SQL · 2º andar Laboratório",
+    "boasVindas": "Boas-vindas ao Centro de Dados",
+    "select": "SELECT escolhe as colunas; FROM, a tabela",
+    "where": "WHERE filtra as linhas",
+    "missao": "Missão: montar as consultas do relatório",
+    "lab": "Laboratório: só depois da missão de consultas",
+    "silencio": "Silêncio: sala de leitura"
+  },
+  "hud": {
+    "elevator": "Elevador",
+    "callElevator": "Escolher o andar",
+    "where": "{building} · {floor}: {title}",
+    "outside": "Na cidade",
+    "leave": "Sair do prédio",
+    "entered": "Você está no térreo: {building}.",
+    "left": "Você saiu do prédio e está na cidade."
+  },
+  "elevator": {
+    "title": "Elevador · {building}",
+    "listLabel": "Andares",
+    "here": "Você está aqui",
+    "go": "Ir",
+    "lockedDetail": "Bloqueado: conclua a missão \"{mission}\"",
+    "lockedSay": "{floor} bloqueado: conclua a missão \"{mission}\" para subir.",
+    "arrived": "Você chegou ao {floor}, na frente do elevador."
+  },
+  "city": {
+    "title": "Na cidade: escolha um prédio para entrar",
+    "enter": "Entrar",
+    "floors": "{count} andares, com elevador",
+    "oneFloor": "um andar, sem elevador"
+  },
+  "problems": {
+    "FLOORS_EMPTY": "{building} não tem andares",
+    "FLOORS_TOO_MANY": "{building} passou de {max} andares (o térreo e mais 9)",
+    "FLOOR_ID_DUPLICATE": "um andar de {building} repete o id",
+    "ELEVATOR_MISSING": "um andar de {building} está sem elevador",
+    "ELEVATOR_ALONE": "{building} tem um andar só e não precisa de elevador",
+    "GROUND_HAS_NO_DOOR": "o térreo de {building} está sem porta",
+    "UPPER_FLOOR_HAS_DOOR": "um andar de cima de {building} tem porta para a rua",
+    "GROUND_LOCKED": "o térreo de {building} não pode exigir missão",
+    "REQUIRES_UNKNOWN": "um andar de {building} exige uma missão que não existe",
+    "ID_DUPLICATE": "um objeto de {building} repete o id",
+    "ITEMS_TOO_MANY": "um andar de {building} passou de 20 objetos",
+    "SIZE_NOT_POSITIVE": "um objeto de {building} não tem largura",
+    "WALL_ITEM_OUTSIDE": "um objeto de {building} sai da parede",
+    "WALL_ITEM_ON_DOOR": "um objeto de {building} está sobre a porta",
+    "WALL_ITEMS_OVERLAP": "um objeto de {building} está sobre outro da mesma parede",
+    "WALL_ITEMS_TOO_MANY": "uma parede de {building} passou de 5 objetos (o elevador conta)"
+  },
+  "list": {
+    "page": "Página {page} de {pages}",
+    "hint": "Números 1–9 e 0 escolhem · ←/→ página · ↑/↓ e Enter · Home/End",
+    "empty": "Nada para escolher aqui.",
+    "keyLabel": "tecla {key}"
+  },
+  "modal": {
+    "close": "Fechar"
+  },
+  "joystick": {
+    "label": "Joystick: arraste para andar e girar"
+  }
+}

@@ -560,6 +560,18 @@ jobs:
           [ -n "$AV_GLB" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/assets/${AV_GLB}" "immutable" || { echo "::error::o bundle do avatar não referencia o personagem padrão com hash (kenney-female-b-<hash>.glb)"; fail=1; }
           AV_IMG=$(printf '%s' "$AV_BUNDLE" | grep -o 'kenney-c8893935-512-[A-Za-z0-9_-]*\.png' | head -1)
           [ -n "$AV_IMG" ] && header "/pocs/poc-r3f-lowpoly-avatar-selection/dist/assets/${AV_IMG}" "immutable" || { echo "::error::o bundle do avatar não referencia a paleta da Kenney com hash (kenney-c8893935-512-<hash>.png)"; fail=1; }
+          # US91: personagens por instituição (só front). O HTML sem cache; o bundle e o pedaço do renderizador de miniaturas
+          # com hash e imutáveis; o código-fonte e a turma fictícia bloqueados.
+          check "/catalogo/poc-avatar-catalog-per-institution/" 200
+          check "/pocs/poc-avatar-catalog-per-institution/dist/" 200
+          header "/pocs/poc-avatar-catalog-per-institution/dist/" "no-cache"
+          check "/pocs/poc-avatar-catalog-per-institution/src/Domain/InstitutionAvatars.ts" 403
+          check "/pocs/poc-avatar-catalog-per-institution/src/Content/students.json" 403
+          AI_BASE="${LABS_URL}/pocs/poc-avatar-catalog-per-institution/dist"
+          AI_JS=$(curl -sS -A "pmlife-labs-smoke" "${AI_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$AI_JS" ] && header "/pocs/poc-avatar-catalog-per-institution/dist/${AI_JS}" "immutable" || { echo "::error::não achei o bundle com hash dos personagens por instituição"; fail=1; }
+          AI_R=$(curl -sS -A "pmlife-labs-smoke" "${AI_BASE}/${AI_JS}" | grep -o 'ThumbnailRenderer-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$AI_R" ] && header "/pocs/poc-avatar-catalog-per-institution/dist/assets/${AI_R}" "immutable" || { echo "::error::o bundle não referencia o renderizador de miniaturas (ThumbnailRenderer-<hash>.js)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

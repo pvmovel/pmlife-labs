@@ -1,0 +1,32 @@
+{
+  "title": "Personagens por instituição: o admin escolhe quais avatares do catálogo os alunos dele podem usar",
+  "summary": "A seção \"Avatares\" do admin mostra os 44 personagens do catálogo da plataforma numa grade, por pacote, com a miniatura de cada um. O administrador libera um por um, ou o pacote inteiro de uma vez, e escolhe o personagem padrão entre os liberados. Ao salvar, a tela conta quantos alunos perdem o personagem; eles passam para o padrão, com as mesmas cores, e recebem um aviso ao entrar.",
+  "problem": "Até aqui, todo aluno podia usar qualquer um dos 44 personagens. A instituição que aluga a plataforma precisa escolher o que combina com o público dela (uma escola infantil talvez não queira os esqueletos) e o personagem com que todo aluno novo entra. A lista não pode deixar ninguém sem avatar, e a troca não pode sumir com a escolha de quem já usava um personagem que saiu. A grade precisava mostrar os personagens de verdade, mas 44 cenas 3D na mesma página estourariam o limite de contextos WebGL do navegador (uns 16) e a memória do celular.",
+  "result": "As miniaturas saem de um renderizador só, num canvas fora da página: um personagem por vez é carregado, posto na pose de parado, fotografado e descartado. O e2e conta um contexto WebGL na página inteira e nenhuma malha na GPU no fim, só as paletas dos pacotes; foi ele que achou a textura dos ossos que o three.js cria por esqueleto e não libera com a malha. As regras ficam no domínio em TypeScript puro e são as mesmas que o servidor confere: a lista não fica vazia, o padrão está entre os liberados, e um personagem só pode ser tirado depois que deixa de ser o padrão. O pacote é só um atalho da tela; o que se grava é a lista de personagens, para um pacote que ganhar personagens novos não liberar nada sozinho. A demo usa os personagens já preparados pela PoC da US65, sem copiar os arquivos.",
+  "tags": [
+    "Three.js",
+    "WebGL",
+    "glTF",
+    "Multi-tenant",
+    "Admin",
+    "Memória da GPU",
+    "Desempenho",
+    "Cache",
+    "Clean Architecture",
+    "Acessibilidade",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US91",
+  "date": "2026-12-17",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre com o catálogo inteiro liberado e o padrão da plataforma, e desenha as 44 miniaturas uma por vez. Tab passa pelas caixas, Espaço marca e desmarca (a caixa do pacote marca todos dele), as setas trocam o personagem padrão e Enter salva. Tire o pacote da Vuena e salve: a confirmação conta a Carla, e na turma simulada ela aparece com o padrão e o aviso. Os botões \"O que o servidor recusa\" mandam a lista vazia e o padrão fora da lista. A lista fica salva neste aparelho. Os personagens são CC0 da Kenney, da Kay Lousberg (KayKit), da Vuena e da Gobkit."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (miniaturas, teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

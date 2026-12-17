@@ -1,0 +1,64 @@
+{
+  "nav": { "back": "← PMLife Labs", "language": "English" },
+  "page": {
+    "eyebrow": "PoC · personagens por instituição (US91)",
+    "title": "A instituição escolhe os personagens dos alunos dela",
+    "lead": "O catálogo da plataforma tem 44 personagens de 4 pacotes. Aqui o administrador da instituição marca os que os alunos podem usar (um por um, ou o pacote inteiro de uma vez) e escolhe o personagem padrão. Quem já usava um personagem que saiu da lista passa para o padrão, com as mesmas cores, e recebe um aviso ao entrar.",
+    "keys": "Tudo funciona pelo teclado: Tab passa pelas caixas, Espaço marca e desmarca, as setas trocam o personagem padrão, e Enter salva."
+  },
+  "section": {
+    "title": "Avatares da instituição",
+    "summary": "{on} de {total} personagens liberados · padrão: {default}",
+    "nothingSaved": "Nada salvo ainda: vale o catálogo inteiro, com o padrão da plataforma.",
+    "pack": "{pack} ({on} de {total})",
+    "enable": "Liberar {name}",
+    "default": "Padrão",
+    "defaultOf": "Personagem padrão: {name}",
+    "defaultLocked": "É o padrão: para tirá-lo da lista, escolha outro padrão antes.",
+    "save": "Salvar",
+    "discard": "Descartar as mudanças",
+    "reset": "Apagar a lista salva",
+    "saved": "Lista salva: {on} personagens liberados, padrão {default}.",
+    "noChanges": "Nada mudou.",
+    "discarded": "Mudanças descartadas.",
+    "resetDone": "Lista apagada: vale o catálogo inteiro de novo."
+  },
+  "confirm": {
+    "title": "Alguns alunos vão trocar de personagem",
+    "body": "{count} aluno(s) usam um personagem que sai da lista: {names}. Eles passam para {default}, com as mesmas cores, e veem um aviso ao entrar.",
+    "ok": "Salvar mesmo assim",
+    "cancel": "Voltar"
+  },
+  "server": {
+    "title": "O que o servidor recusa",
+    "hint": "A tela não deixa chegar a estes casos, mas o servidor confere de novo (um pedido feito fora da tela).",
+    "empty": "Enviar a lista vazia",
+    "outside": "Enviar o padrão fora da lista",
+    "refused": "O servidor recusou: {codes}"
+  },
+  "problems": {
+    "LIST_EMPTY": "a lista não pode ficar vazia",
+    "MODEL_UNKNOWN": "um personagem não existe no catálogo",
+    "DEFAULT_NOT_ENABLED": "o padrão precisa estar entre os liberados"
+  },
+  "students": {
+    "person": "Aluno",
+    "title": "A turma (simulada)",
+    "hint": "A escolha salva de cada aluno e o que ele vê com a lista salva.",
+    "saved": "Escolheu",
+    "sees": "Aparece como",
+    "never": "nunca escolheu",
+    "broken": "escolha inválida",
+    "notice": "Aviso ao entrar: \"O personagem {lost} não está mais liberado pela sua instituição. Você está com {now}, com as mesmas cores. Escolha outro em Meu avatar.\"",
+    "noNotice": "Sem aviso."
+  },
+  "thumbs": {
+    "title": "Miniaturas",
+    "loading": "Desenhando {done} de {total}…",
+    "done": "{total} miniaturas em {ms} ms ({avg} ms cada, a primeira em {first} ms)",
+    "bytes": "Baixado: {glb} (modelos e paletas) · miniaturas prontas: {thumbs}",
+    "memory": "Na GPU depois de tudo: {geometries} malhas, {textures} paletas",
+    "unavailable": "Este navegador não tem WebGL: a grade mostra as iniciais."
+  },
+  "packs": { "kenney": "Kenney", "kaykit": "KayKit", "vuena": "Vuena", "gobkit": "Gobkit" }
+}

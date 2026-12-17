@@ -1,0 +1,64 @@
+{
+  "nav": { "back": "← PMLife Labs", "language": "Português" },
+  "page": {
+    "eyebrow": "PoC · characters per institution (US91)",
+    "title": "The institution chooses its learners' characters",
+    "lead": "The platform catalog has 44 characters from 4 packs. Here the institution admin ticks the ones learners may use (one by one, or a whole pack at once) and picks the default character. Anyone already using a character that left the list moves to the default, keeping their colors, and sees a notice when they sign in.",
+    "keys": "Everything works from the keyboard: Tab moves through the boxes, Space ticks and unticks, the arrows change the default character, and Enter saves."
+  },
+  "section": {
+    "title": "Institution avatars",
+    "summary": "{on} of {total} characters enabled · default: {default}",
+    "nothingSaved": "Nothing saved yet: the whole catalog applies, with the platform default.",
+    "pack": "{pack} ({on} of {total})",
+    "enable": "Enable {name}",
+    "default": "Default",
+    "defaultOf": "Default character: {name}",
+    "defaultLocked": "This is the default: to remove it, pick another default first.",
+    "save": "Save",
+    "discard": "Discard changes",
+    "reset": "Delete the saved list",
+    "saved": "List saved: {on} characters enabled, default {default}.",
+    "noChanges": "Nothing changed.",
+    "discarded": "Changes discarded.",
+    "resetDone": "List deleted: the whole catalog applies again."
+  },
+  "confirm": {
+    "title": "Some learners will change character",
+    "body": "{count} learner(s) use a character that leaves the list: {names}. They move to {default}, keeping their colors, and see a notice when they sign in.",
+    "ok": "Save anyway",
+    "cancel": "Go back"
+  },
+  "server": {
+    "title": "What the server refuses",
+    "hint": "The screen never gets to these cases, but the server checks again (a request made outside the screen).",
+    "empty": "Send an empty list",
+    "outside": "Send a default outside the list",
+    "refused": "The server refused: {codes}"
+  },
+  "problems": {
+    "LIST_EMPTY": "the list cannot be empty",
+    "MODEL_UNKNOWN": "a character is not in the catalog",
+    "DEFAULT_NOT_ENABLED": "the default must be one of the enabled characters"
+  },
+  "students": {
+    "person": "Learner",
+    "title": "The class (simulated)",
+    "hint": "Each learner's saved choice and what they see with the saved list.",
+    "saved": "Chose",
+    "sees": "Shows as",
+    "never": "never chose",
+    "broken": "invalid choice",
+    "notice": "Notice on sign-in: \"The character {lost} is no longer enabled by your institution. You are now {now}, with the same colors. Pick another one in My avatar.\"",
+    "noNotice": "No notice."
+  },
+  "thumbs": {
+    "title": "Thumbnails",
+    "loading": "Drawing {done} of {total}…",
+    "done": "{total} thumbnails in {ms} ms ({avg} ms each, the first in {first} ms)",
+    "bytes": "Downloaded: {glb} (models and palettes) · finished thumbnails: {thumbs}",
+    "memory": "On the GPU after all of them: {geometries} meshes, {textures} palettes",
+    "unavailable": "This browser has no WebGL: the grid shows initials."
+  },
+  "packs": { "kenney": "Kenney", "kaykit": "KayKit", "vuena": "Vuena", "gobkit": "Gobkit" }
+}

@@ -1,0 +1,11 @@
+{
+  "$comment": "Turma fictícia da demo (US91): a escolha salva de cada aluno, como o servidor guarda em people.avatar. Elisa nunca escolheu; Fábio tem uma escolha quebrada.",
+  "students": [
+    { "person": "Ana", "look": "kaykit:mage|2|5|" },
+    { "person": "Bruno", "look": "kenney:male-c||7|1" },
+    { "person": "Carla", "look": "vuena:princess|1||" },
+    { "person": "Davi", "look": "gobkit:grandma|||" },
+    { "person": "Elisa", "look": null },
+    { "person": "Fábio", "look": "kenney:male-c|99" }
+  ]
+}

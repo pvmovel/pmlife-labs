@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentation"
+  },
+  "page": {
+    "eyebrow": "PoC · buildings with floors",
+    "title": "Take the elevator and choose the floor by number",
+    "lead": "A building from a fictional course with the ground floor and 2 more floors. Near the elevator, the E key (or a tap) opens the floor menu, chosen by number, like the platform's other lists. The 2nd floor only opens after the \"Build the queries\" mission: until then it shows a lock and the reason. Esc or V leave the building from any floor. The Library is a building from before: a single floor, no elevator.",
+    "language": "Language",
+    "loading": "Loading the 3D floor…",
+    "sceneLabel": "{where}. {elevator}",
+    "withElevator": "This floor has an elevator on the wall.",
+    "noElevator": "This building has a single floor, no elevator.",
+    "mission": "Mission completed: {mission}",
+    "publish11": "Try to publish the building with 11 floors",
+    "refused": "Not published (nothing was saved):",
+    "published": "Published.",
+    "nearby": "In focus",
+    "nobody": "nothing",
+    "keysTitle": "Keys",
+    "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn",
+    "keysElevator": "Near the elevator: E opens the floor menu (or click the elevator)",
+    "keysMenu": "In the menu: the number next to the floor chooses it · ↑/↓ and Enter · Esc closes",
+    "keysLeave": "Esc or V: leave the building, from any floor",
+    "keysTouch": "On touch: the joystick in the corner walks and turns; tap the elevator or \"Choose the floor\""
+  },
+  "buildings": {
+    "dados": "Data Center",
+    "biblioteca": "Library"
+  },
+  "floors": {
+    "ground": "Ground floor",
+    "nth": "Floor {n}",
+    "terreo": "Reception",
+    "sql": "SQL Room",
+    "lab": "Query Lab"
+  },
+  "missions": {
+    "montarConsultas": "Build the queries"
+  },
+  "stations": {
+    "recepcao": "Reception",
+    "sql": "SQL desk",
+    "joins": "JOINs bench",
+    "indices": "Indexes bench",
+    "leitura": "Reading desk"
+  },
+  "boards": {
+    "mapa": "Map: floor 1 SQL · floor 2 Lab",
+    "boasVindas": "Welcome to the Data Center",
+    "select": "SELECT picks the columns; FROM, the table",
+    "where": "WHERE filters the rows",
+    "missao": "Mission: build the report queries",
+    "lab": "Lab: only after the queries mission",
+    "silencio": "Quiet: reading room"
+  },
+  "hud": {
+    "elevator": "Elevator",
+    "callElevator": "Choose the floor",
+    "where": "{building} · {floor}: {title}",
+    "outside": "In the city",
+    "leave": "Leave the building",
+    "entered": "You are on the ground floor: {building}.",
+    "left": "You left the building and are in the city."
+  },
+  "elevator": {
+    "title": "Elevator · {building}",
+    "listLabel": "Floors",
+    "here": "You are here",
+    "go": "Go",
+    "lockedDetail": "Locked: complete the \"{mission}\" mission",
+    "lockedSay": "{floor} locked: complete the \"{mission}\" mission to go up.",
+    "arrived": "You arrived at {floor}, in front of the elevator."
+  },
+  "city": {
+    "title": "In the city: choose a building to enter",
+    "enter": "Enter",
+    "floors": "{count} floors, with an elevator",
+    "oneFloor": "a single floor, no elevator"
+  },
+  "problems": {
+    "FLOORS_EMPTY": "{building} has no floors",
+    "FLOORS_TOO_MANY": "{building} has more than {max} floors (the ground floor and 9 more)",
+    "FLOOR_ID_DUPLICATE": "a floor of {building} repeats its id",
+    "ELEVATOR_MISSING": "a floor of {building} has no elevator",
+    "ELEVATOR_ALONE": "{building} has a single floor and needs no elevator",
+    "GROUND_HAS_NO_DOOR": "the ground floor of {building} has no door",
+    "UPPER_FLOOR_HAS_DOOR": "an upper floor of {building} has a street door",
+    "GROUND_LOCKED": "the ground floor of {building} cannot require a mission",
+    "REQUIRES_UNKNOWN": "a floor of {building} requires a mission that does not exist",
+    "ID_DUPLICATE": "an object of {building} repeats its id",
+    "ITEMS_TOO_MANY": "a floor of {building} has more than 20 objects",
+    "SIZE_NOT_POSITIVE": "an object of {building} has no width",
+    "WALL_ITEM_OUTSIDE": "an object of {building} goes past the wall",
+    "WALL_ITEM_ON_DOOR": "an object of {building} is over the door",
+    "WALL_ITEMS_OVERLAP": "an object of {building} is over another on the same wall",
+    "WALL_ITEMS_TOO_MANY": "a wall of {building} has more than 5 objects (the elevator counts)"
+  },
+  "list": {
+    "page": "Page {page} of {pages}",
+    "hint": "Numbers 1–9 and 0 choose · ←/→ page · ↑/↓ and Enter · Home/End",
+    "empty": "Nothing to choose here.",
+    "keyLabel": "key {key}"
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "joystick": {
+    "label": "Joystick: drag to walk and turn"
+  }
+}

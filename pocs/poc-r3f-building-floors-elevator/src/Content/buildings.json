@@ -1,0 +1,74 @@
+{
+  "$comment": "Prédios de exemplo, fictícios (US76). O Centro de Dados tem o térreo e mais 2 andares, com o elevador na parede norte, no mesmo lugar em todos; o 2º andar exige a missão 'Montar as consultas'. A Biblioteca é um prédio de antes: um andar só, sem elevador.",
+  "missions": [
+    { "id": "montar-consultas", "titleKey": "missions.montarConsultas" }
+  ],
+  "buildings": [
+    {
+      "id": "centro-de-dados",
+      "titleKey": "buildings.dados",
+      "floors": [
+        {
+          "id": "terreo",
+          "titleKey": "floors.terreo",
+          "elevator": { "wall": "north", "offset": 3.5 },
+          "room": {
+            "halfSize": 7,
+            "doorX": -4,
+            "stations": [{ "id": "recepcao", "labelKey": "stations.recepcao", "position": [-3, -1.5], "size": [2.4, 1, 1.2] }],
+            "boards": [
+              { "id": "mapa-andares", "textKey": "boards.mapa", "width": 2.4, "wall": "north", "offset": -2 },
+              { "id": "boas-vindas", "textKey": "boards.boasVindas", "width": 2.4, "wall": "west", "offset": 0 }
+            ]
+          }
+        },
+        {
+          "id": "andar-1",
+          "titleKey": "floors.sql",
+          "elevator": { "wall": "north", "offset": 3.5 },
+          "room": {
+            "halfSize": 7,
+            "doorX": null,
+            "stations": [{ "id": "mesa-sql", "labelKey": "stations.sql", "position": [0, 1], "size": [2.4, 1, 1.2] }],
+            "boards": [
+              { "id": "select-from", "textKey": "boards.select", "width": 2.4, "wall": "west", "offset": -2 },
+              { "id": "where", "textKey": "boards.where", "width": 2.4, "wall": "west", "offset": 2 },
+              { "id": "missao-consultas", "textKey": "boards.missao", "width": 2.4, "wall": "east", "offset": 0 }
+            ]
+          }
+        },
+        {
+          "id": "andar-2",
+          "titleKey": "floors.lab",
+          "elevator": { "wall": "north", "offset": 3.5 },
+          "requires": "montar-consultas",
+          "room": {
+            "halfSize": 7,
+            "doorX": null,
+            "stations": [
+              { "id": "bancada-joins", "labelKey": "stations.joins", "position": [-2.5, 1], "size": [2.4, 1, 1.2] },
+              { "id": "bancada-indices", "labelKey": "stations.indices", "position": [2.5, 1], "size": [2.4, 1, 1.2] }
+            ],
+            "boards": [{ "id": "lab-regras", "textKey": "boards.lab", "width": 2.4, "wall": "west", "offset": 0 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "biblioteca",
+      "titleKey": "buildings.biblioteca",
+      "floors": [
+        {
+          "id": "terreo",
+          "titleKey": "floors.terreo",
+          "room": {
+            "halfSize": 7,
+            "doorX": -4,
+            "stations": [{ "id": "mesa-leitura", "labelKey": "stations.leitura", "position": [0, -1], "size": [2.4, 1, 1.2] }],
+            "boards": [{ "id": "silencio", "textKey": "boards.silencio", "width": 2.4, "wall": "north", "offset": 0 }]
+          }
+        }
+      ]
+    }
+  ]
+}

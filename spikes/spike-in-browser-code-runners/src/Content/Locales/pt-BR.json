@@ -1,0 +1,90 @@
+{
+  "modal": { "close": "Fechar" },
+  "page": {
+    "title": "Editor de código no campus",
+    "subtitle": "O aluno escreve e roda JavaScript, SQL e Python dentro do jogo, sem instalar nada e sem mandar o código a servidor nenhum. O editor e cada linguagem só são baixados quando usados. Exercícios fictícios.",
+    "language": "English"
+  },
+  "room": {
+    "title": "Sala de prática (simulada)",
+    "intro": "Três exercícios, como o autor os poria na sala. No campus, o aluno chega perto e aperta E; aqui, use os botões. É treino: a saída é conferida no aparelho e não dá XP.",
+    "open": "Abrir"
+  },
+  "languages": { "javascript": "JavaScript", "sql": "SQL", "python": "Python" },
+  "exercises": {
+    "js-installments": {
+      "title": "Total das parcelas",
+      "description": "Um laço que soma valores.",
+      "prompt": "Some os valores do vetor installments na variável total. O console.log da última linha mostra o resultado."
+    },
+    "sql-overdue": {
+      "title": "Duplicatas vencidas",
+      "description": "Um SELECT com filtro e ordem, numa tabela de exemplo.",
+      "prompt": "Na tabela duplicatas, liste o numero e o valor das que não foram pagas (pago = 0) e venceram antes de 01/12/2026, da mais antiga para a mais nova (vencimento). O banco é criado no seu aparelho a cada execução."
+    },
+    "py-average": {
+      "title": "Média das notas",
+      "description": "Uma conta e um print formatado.",
+      "prompt": "Mostre com print a média da lista grades, com duas casas decimais (por exemplo, 7.75)."
+    }
+  },
+  "toolbar": {
+    "run": "Rodar",
+    "restart": "Recomeçar",
+    "showSolution": "Ver a solução",
+    "hideSolution": "Esconder a solução"
+  },
+  "editor": {
+    "loading": "Abrindo o editor…",
+    "label": "Editor de código {language}",
+    "keys": "Ctrl+Enter roda · Tab indenta · Esc e depois Tab saem do editor · Esc fora do editor fecha a janela"
+  },
+  "runner": {
+    "loading": {
+      "javascript": "Preparando…",
+      "sql": "Carregando o SQLite…",
+      "python": "Baixando o Python (só na primeira vez)…"
+    },
+    "running": "Rodando…",
+    "loadError": "Não foi possível carregar esta linguagem: {message}"
+  },
+  "python": {
+    "title": "Baixar o Python",
+    "message": "O Python roda no seu aparelho e precisa baixar cerca de {size} MB uma única vez (depois fica guardado no navegador). Se estiver no plano de dados do celular, talvez prefira o Wi-Fi. Baixar e rodar?",
+    "accept": "Baixar e rodar",
+    "decline": "Agora não"
+  },
+  "verdict": {
+    "pass": "✓ Certo! A saída bate com a esperada.",
+    "fail": "✗ Ainda não: a saída é diferente da esperada.",
+    "error": "✗ O código deu erro.",
+    "timeout": "⏱ Passou do limite de tempo e foi interrompido."
+  },
+  "output": {
+    "title": "Resultado",
+    "took": "({ms} ms)",
+    "noRows": "Nenhuma linha.",
+    "timeout": "A execução foi parada em {seconds} s (laço infinito?). O campus continuou respondendo.",
+    "truncated": "A saída era grande demais e foi cortada.",
+    "expected": "Saída esperada"
+  },
+  "solution": {
+    "title": "Solução do autor",
+    "use": "Usar a solução no editor",
+    "after": "A solução do autor aparece depois de mais {count} execução(ões) sem acertar."
+  },
+  "status": {
+    "title": "O que já foi baixado",
+    "editorNotLoaded": "O editor ainda não foi baixado: ele só vem quando um exercício é aberto.",
+    "editorLoaded": "O editor foi baixado (está no cache; a próxima abertura é imediata).",
+    "runner": "Linguagem",
+    "load": "Carregar",
+    "firstRun": "1ª execução",
+    "lastRun": "Última",
+    "runs": "Execuções",
+    "noDownload": "nada a baixar",
+    "note": "Os tempos são deste aparelho. O carregamento acontece uma vez por visita (o arquivo fica no cache do navegador); o limite de tempo vale só para a execução.",
+    "clear": "Esquecer meus rascunhos",
+    "cleared": "Pronto: os exercícios voltam ao código inicial, e o aviso do Python volta a aparecer."
+  }
+}

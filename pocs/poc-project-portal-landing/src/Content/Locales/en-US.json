@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Project portal · PMLife Labs",
+    "description": "A gamified 3D campus for schools, exam-prep courses and companies: what already works, who it is for and the plans."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Portal sections",
+    "works": "What works",
+    "audiences": "Who it is for",
+    "plans": "Plans",
+    "simulator": "Simulator",
+    "language": "Português",
+    "languageLabel": "Switch the language to Portuguese"
+  },
+  "hero": {
+    "eyebrow": "3D learning SaaS",
+    "title": "The course becomes a city. Students walk, talk and learn.",
+    "lead": "Each course is a 3D city in the browser, with rooms, missions, server-graded quizzes, flashcards and a verifiable certificate. The institution builds everything in the panel, with no coding, and the running cost stays near zero.",
+    "demo": "Try the demo, no account",
+    "architecture": "See the architecture",
+    "plans": "See the plans"
+  },
+  "works": {
+    "title": "What already works",
+    "lead": "Everything on this list is live today, across more than 50 released versions.",
+    "campus": { "title": "3D campus", "body": "Headquarters, a city per course and rooms per building, by keyboard only or by mouse and touch." },
+    "tools": { "title": "Teaching tools", "body": "Server-graded quizzes, spaced-repetition flashcards, a PDF reader and code exercises." },
+    "community": { "title": "Community", "body": "Classmates in the same city, cohort chat and the institution's bulletin board." },
+    "certificate": { "title": "Verifiable certificate", "body": "Badges and a certificate with a public verification code, in the Open Badges standard." }
+  },
+  "audiences": {
+    "title": "Who it is for",
+    "university": { "title": "Colleges and schools", "body": "Each course becomes a city, and each semester a phase with buildings for the subjects." },
+    "prep": { "title": "Exam-prep courses", "body": "A city per exam, goals per phase and progress that is never lost." },
+    "corporate": { "title": "Companies", "body": "A building per department and processes as missions, to onboard newcomers." }
+  },
+  "screens": {
+    "title": "What it looks like inside",
+    "city": "The course city, with the phase buildings",
+    "room": "A room with the board, the video and the quiz",
+    "editor": "The world editor, seen from above"
+  },
+  "plans": {
+    "title": "Plans",
+    "lead": "For institutions that want their own campus. The platform charges little at first and grows with the institution's sales.",
+    "reference": "Reference prices, not billed yet: course sales are planned. Final prices come in the contract.",
+    "perMonth": "/month",
+    "from": "{min} to {max}",
+    "revshare": "Revenue share on sales: {value}",
+    "noRevshare": "No revenue share",
+    "mau": "Up to {count} active students a month",
+    "unlimited": "Active students per contract",
+    "custom": "Contact us",
+    "customNote": "Custom contract: fee, revenue share and quota negotiated.",
+    "planned": "planned",
+    "included": "included",
+    "notIncluded": "not included",
+    "caption": "Features of each plan. What is not live yet is marked as planned.",
+    "feature": "Feature",
+    "free": { "name": "Free", "tagline": "Start with no fixed cost" },
+    "growth": { "name": "Growth", "tagline": "For those already selling courses" },
+    "pro": { "name": "Pro", "tagline": "Scale with your own brand" },
+    "corporate": { "name": "Corporate", "tagline": "For companies and school networks" }
+  },
+  "features": {
+    "campus": "3D campus with headquarters, cities and rooms",
+    "editor": "World and course editor, no coding",
+    "tools": "Quizzes, flashcards, PDF reader and code exercises",
+    "community": "Cohorts, chat and bulletin board",
+    "certificate": "Verifiable certificate (Open Badges)",
+    "ai-tutor": "AI tutor grounded in the course material",
+    "sales": "Course sales by Pix, bank slip and card",
+    "labels": "The institution's own names for the levels",
+    "engagement": "Engagement dashboard per cohort",
+    "brand": "The institution's brand on the campus and in the panel",
+    "custom-domain": "Custom domain",
+    "custom-contract": "Custom contract"
+  },
+  "simulator": {
+    "title": "Which plan costs less?",
+    "lead": "Enter the course sales you expect in a month and how many students study that month. The math uses the reference prices.",
+    "sales": "Sales in the month (R$, no cents)",
+    "mau": "Active students in the month",
+    "submit": "Calculate",
+    "resultTitle": "Cost per month, by plan",
+    "range": "{min} to {max}",
+    "single": "{value}",
+    "overQuota": "does not fit: above the student quota",
+    "recommended": "Cheapest that fits: {plan}, up to {max} a month.",
+    "none": "No priced plan fits that many students: the way is Corporate, custom-made.",
+    "badge": "recommended",
+    "errors": {
+      "REQUIRED": "Fill in this field.",
+      "NOT_INTEGER": "Use whole numbers only, no comma or dot.",
+      "NEGATIVE": "The value cannot be negative.",
+      "TOO_LARGE": "The value is above the simulator's limit."
+    }
+  },
+  "cta": {
+    "title": "Want a campus for your institution?",
+    "body": "Talk to us: we show the platform live and put together a proposal.",
+    "contact": "Talk to us"
+  },
+  "footer": "A PMLife Labs PoC: fictional data and reference prices. In the product, the screens are real captures."
+}

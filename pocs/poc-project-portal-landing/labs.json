@@ -1,0 +1,32 @@
+{
+  "title": "Portal do projeto e planos",
+  "summary": "A página de entrada para investidores e instituições que chegam pelo LinkedIn: o pitch, o que já funciona, para quem serve, os planos com valores de referência (Free, Growth, Pro e Corporativo) e um simulador que mostra o plano mais barato para as vendas e os alunos da instituição. Com a prévia do link no LinkedIn, em pt e en, e tudo pelo teclado.",
+  "problem": "Quem chega pelo LinkedIn caía direto no campus 3D ou num site técnico, sem ver em minutos o que o produto faz, para quem e quanto custa. Os planos combinam mensalidade, percentual sobre as vendas e cota de alunos ativos, e comparar isso de cabeça é difícil. E a conta de dinheiro não pode errar um centavo nem prometer como pronto o que ainda é planejado.",
+  "result": "O dinheiro é inteiro em centavos e o percentual em pontos-base, com o arredondamento meio-par, num domínio de TypeScript puro. O catálogo de planos é um documento validado, com o código e o caminho de cada problema. O simulador recomenda o plano que cabe na cota com o menor custo no pior caso, pelos casos de conformidade em JSON que a cobrança no PHP vai rodar depois, e uma propriedade em 300 pares aleatórios prova que vender mais nunca barateia um plano. A tabela marca o que é planejado. Testes de domínio e de tela e um e2e no Chrome (a prévia do link, o percurso só pelo teclado e o celular) provam os cenários.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "Landing page",
+    "Pricing",
+    "Money as integers",
+    "Clean Architecture",
+    "Conformance tests",
+    "Property-based testing",
+    "Open Graph",
+    "Acessibilidade",
+    "Teclado",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US96",
+  "date": "2026-12-22",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Role até \"Qual plano sai mais barato?\" e troque as vendas e os alunos: com R$ 100.000 e 400 alunos, o Pro passa à frente; com 6.000 alunos, só o Corporativo cabe. Num campo, as setas para cima e para baixo mudam o valor e recalculam na hora. O botão do topo troca para o inglês. Os valores são de referência, e os links são marcadores."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes (com a propriedade em 300 pares) + e2e no Chrome headless\nyarn dev      # demo em http://localhost:5173"
+}

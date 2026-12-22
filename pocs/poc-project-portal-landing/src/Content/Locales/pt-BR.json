@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Portal do projeto · PMLife Labs",
+    "description": "Um campus 3D gamificado para instituições de ensino, cursinhos e empresas: o que já funciona, para quem serve e os planos."
+  },
+  "nav": {
+    "skip": "Pular para o conteúdo",
+    "label": "Seções do Portal",
+    "works": "O que funciona",
+    "audiences": "Para quem",
+    "plans": "Planos",
+    "simulator": "Simulador",
+    "language": "English",
+    "languageLabel": "Mudar o idioma para inglês"
+  },
+  "hero": {
+    "eyebrow": "SaaS educacional em 3D",
+    "title": "O curso vira uma cidade. O aluno anda, conversa e aprende.",
+    "lead": "Cada curso é uma cidade 3D no navegador, com salas, missões, quiz corrigido no servidor, flashcards e certificado verificável. A instituição monta tudo pelo painel, sem programar, e o custo de operação fica perto de zero.",
+    "demo": "Entrar na demo sem conta",
+    "architecture": "Ver a arquitetura",
+    "plans": "Ver os planos"
+  },
+  "works": {
+    "title": "O que já funciona",
+    "lead": "Tudo nesta lista está no ar hoje, em mais de 50 versões publicadas.",
+    "campus": { "title": "Campus 3D", "body": "Sede, cidades por curso e salas por prédio, só pelo teclado ou pelo mouse e pelo toque." },
+    "tools": { "title": "Ferramentas de ensino", "body": "Quiz corrigido no servidor, flashcards com repetição espaçada, leitor de PDF e exercícios de código." },
+    "community": { "title": "Comunidade", "body": "Colegas da turma na mesma cidade, chat da turma e mural de avisos da instituição." },
+    "certificate": { "title": "Certificado verificável", "body": "Medalhas e certificado com código público de verificação, no padrão Open Badges." }
+  },
+  "audiences": {
+    "title": "Para quem",
+    "university": { "title": "Faculdades e escolas", "body": "Cada curso vira uma cidade, e cada semestre, uma fase com prédios para as disciplinas." },
+    "prep": { "title": "Cursinhos e concursos", "body": "Uma cidade por edital, metas por fase e o progresso que não se perde." },
+    "corporate": { "title": "Empresas", "body": "Um prédio por setor e os processos como missões, para integrar quem chega." }
+  },
+  "screens": {
+    "title": "Como é por dentro",
+    "city": "A cidade do curso, com os prédios das fases",
+    "room": "Uma sala com o quadro, o vídeo e o quiz",
+    "editor": "O editor do mundo, vista de cima"
+  },
+  "plans": {
+    "title": "Planos",
+    "lead": "Para instituições que querem o próprio campus. A plataforma cobra pouco no começo e cresce junto com as vendas da instituição.",
+    "reference": "Valores de referência, ainda sem cobrança: a venda de cursos é planejada. Os valores finais saem no contrato.",
+    "perMonth": "/mês",
+    "from": "de {min} a {max}",
+    "revshare": "Revshare sobre as vendas: {value}",
+    "noRevshare": "Sem revshare",
+    "mau": "Até {count} alunos ativos por mês",
+    "unlimited": "Alunos ativos sob contrato",
+    "custom": "Sob consulta",
+    "customNote": "Contrato sob medida: mensalidade, revshare e cota negociados.",
+    "planned": "planejado",
+    "included": "incluído",
+    "notIncluded": "não incluído",
+    "caption": "Recursos de cada plano. O que ainda não está no ar aparece como planejado.",
+    "feature": "Recurso",
+    "free": { "name": "Free", "tagline": "Para começar sem custo fixo" },
+    "growth": { "name": "Growth", "tagline": "Para quem já vende cursos" },
+    "pro": { "name": "Pro", "tagline": "Para escalar com a própria marca" },
+    "corporate": { "name": "Corporativo", "tagline": "Para empresas e redes de ensino" }
+  },
+  "features": {
+    "campus": "Campus 3D com sede, cidades e salas",
+    "editor": "Editor do mundo e dos cursos, sem programar",
+    "tools": "Quiz, flashcards, leitor de PDF e exercícios de código",
+    "community": "Turmas, chat e mural de avisos",
+    "certificate": "Certificado verificável (Open Badges)",
+    "ai-tutor": "Tutor de IA com o material do curso",
+    "sales": "Venda de cursos por Pix, boleto e cartão",
+    "labels": "Os nomes da instituição para os níveis",
+    "engagement": "Painel de engajamento por turma",
+    "brand": "A marca da instituição no campus e no painel",
+    "custom-domain": "Domínio próprio",
+    "custom-contract": "Contrato sob medida"
+  },
+  "simulator": {
+    "title": "Qual plano sai mais barato?",
+    "lead": "Informe as vendas de cursos esperadas num mês e quantos alunos estudam no mês. A conta usa os valores de referência.",
+    "sales": "Vendas no mês (R$, sem centavos)",
+    "mau": "Alunos ativos no mês",
+    "submit": "Calcular",
+    "resultTitle": "Custo no mês, por plano",
+    "range": "{min} a {max}",
+    "single": "{value}",
+    "overQuota": "não cabe: passa da cota de alunos",
+    "recommended": "Mais barato que cabe: {plan}, até {max} por mês.",
+    "none": "Nenhum plano com preço cabe nessa quantidade de alunos: o caminho é o Corporativo, sob medida.",
+    "badge": "recomendado",
+    "errors": {
+      "REQUIRED": "Preencha este campo.",
+      "NOT_INTEGER": "Use só números inteiros, sem vírgula nem ponto.",
+      "NEGATIVE": "O valor não pode ser negativo.",
+      "TOO_LARGE": "O valor passa do limite do simulador."
+    }
+  },
+  "cta": {
+    "title": "Quer o campus da sua instituição?",
+    "body": "Converse com a gente: mostramos a plataforma ao vivo e montamos a proposta.",
+    "contact": "Fale com a gente"
+  },
+  "footer": "PoC do PMLife Labs: dados fictícios e valores de referência. No produto, as telas são capturas reais."
+}

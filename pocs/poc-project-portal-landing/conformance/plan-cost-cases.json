@@ -1,0 +1,70 @@
+{
+  "about": "Casos de conformidade do simulador de custo sobre o catálogo src/Content/plans.json. Os mesmos casos rodam no TypeScript desta PoC e, depois, no PHP da cobrança (US103). Dinheiro em centavos inteiros; o revshare em pontos-base, arredondado meio-par.",
+  "applyBps": [
+    { "cents": 1000000, "bps": 1500, "expected": 150000, "why": "15% de R$ 10.000,00" },
+    { "cents": 1, "bps": 5000, "expected": 0, "why": "meio centavo vai para o par: 0" },
+    { "cents": 3, "bps": 5000, "expected": 2, "why": "1,5 centavo vai para o par: 2" },
+    { "cents": 5, "bps": 1500, "expected": 1, "why": "0,75 centavo arredonda para 1" },
+    { "cents": 1, "bps": 1500, "expected": 0, "why": "0,15 centavo arredonda para 0" },
+    { "cents": 1000000000, "bps": 10000, "expected": 1000000000, "why": "o teto: R$ 10 milhões a 100%" }
+  ],
+  "simulate": [
+    {
+      "why": "sem vendas e poucos alunos: o Free sai de graça",
+      "input": { "salesCents": 0, "mau": 10 },
+      "costs": { "free": [0, 0], "growth": [29900, 29900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": true, "growth": true, "pro": true, "corporate": true },
+      "recommended": "free"
+    },
+    {
+      "why": "a cota no limite exato ainda cabe",
+      "input": { "salesCents": 0, "mau": 50 },
+      "costs": { "free": [0, 0], "growth": [29900, 29900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": true, "growth": true, "pro": true, "corporate": true },
+      "recommended": "free"
+    },
+    {
+      "why": "R$ 10 mil de vendas: o revshare menor do Growth compensa a mensalidade",
+      "input": { "salesCents": 1000000, "mau": 40 },
+      "costs": { "free": [120000, 150000], "growth": [79900, 109900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": true, "growth": true, "pro": true, "corporate": true },
+      "recommended": "growth"
+    },
+    {
+      "why": "R$ 100 mil de vendas: o Pro, sem revshare, sai mais barato no pior caso",
+      "input": { "salesCents": 10000000, "mau": 400 },
+      "costs": { "free": [1200000, 1500000], "growth": [529900, 829900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": false, "growth": true, "pro": true, "corporate": true },
+      "recommended": "pro"
+    },
+    {
+      "why": "51 alunos já não cabem no Free, mesmo sem vendas",
+      "input": { "salesCents": 0, "mau": 51 },
+      "costs": { "free": [0, 0], "growth": [29900, 29900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": false, "growth": true, "pro": true, "corporate": true },
+      "recommended": "growth"
+    },
+    {
+      "why": "600 alunos: só o Pro e o Corporativo cabem",
+      "input": { "salesCents": 1000000, "mau": 600 },
+      "costs": { "free": [120000, 150000], "growth": [79900, 109900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": false, "growth": false, "pro": true, "corporate": true },
+      "recommended": "pro"
+    },
+    {
+      "why": "acima de todas as cotas: nenhum plano com preço cabe, vale o contrato sob medida",
+      "input": { "salesCents": 1000000, "mau": 6000 },
+      "costs": { "free": [120000, 150000], "growth": [79900, 109900], "pro": [89900, 249900], "corporate": "custom" },
+      "fits": { "free": false, "growth": false, "pro": false, "corporate": true },
+      "recommended": null
+    }
+  ],
+  "parse": [
+    { "sales": "10000", "mau": "40", "expected": { "salesCents": 1000000, "mau": 40 } },
+    { "sales": " 0 ", "mau": "0", "expected": { "salesCents": 0, "mau": 0 } },
+    { "sales": "", "mau": "40", "problems": [["sales", "REQUIRED"]] },
+    { "sales": "10,5", "mau": "4.5", "problems": [["sales", "NOT_INTEGER"], ["mau", "NOT_INTEGER"]] },
+    { "sales": "-1", "mau": "40", "problems": [["sales", "NEGATIVE"]] },
+    { "sales": "10000001", "mau": "1000001", "problems": [["sales", "TOO_LARGE"], ["mau", "TOO_LARGE"]] }
+  ]
+}

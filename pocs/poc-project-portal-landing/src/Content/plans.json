@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "currency": "BRL",
+  "features": [
+    { "id": "campus", "status": "available" },
+    { "id": "editor", "status": "available" },
+    { "id": "tools", "status": "available" },
+    { "id": "community", "status": "available" },
+    { "id": "certificate", "status": "available" },
+    { "id": "ai-tutor", "status": "available" },
+    { "id": "sales", "status": "planned" },
+    { "id": "labels", "status": "planned" },
+    { "id": "engagement", "status": "planned" },
+    { "id": "brand", "status": "planned" },
+    { "id": "custom-domain", "status": "planned" },
+    { "id": "custom-contract", "status": "available" }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "pricing": { "kind": "priced", "monthlyFeeCents": { "min": 0, "max": 0 }, "revshareBps": { "min": 1200, "max": 1500 } },
+      "mauQuota": 50,
+      "features": ["campus", "editor", "tools", "community", "certificate", "sales"]
+    },
+    {
+      "id": "growth",
+      "pricing": { "kind": "priced", "monthlyFeeCents": { "min": 29900, "max": 29900 }, "revshareBps": { "min": 500, "max": 800 } },
+      "mauQuota": 500,
+      "features": ["campus", "editor", "tools", "community", "certificate", "sales", "ai-tutor", "labels", "engagement"]
+    },
+    {
+      "id": "pro",
+      "pricing": { "kind": "priced", "monthlyFeeCents": { "min": 89900, "max": 249900 }, "revshareBps": { "min": 0, "max": 0 } },
+      "mauQuota": 5000,
+      "features": ["campus", "editor", "tools", "community", "certificate", "sales", "ai-tutor", "labels", "engagement", "brand", "custom-domain"]
+    },
+    {
+      "id": "corporate",
+      "pricing": { "kind": "custom" },
+      "mauQuota": null,
+      "features": ["campus", "editor", "tools", "community", "certificate", "sales", "ai-tutor", "labels", "engagement", "brand", "custom-domain", "custom-contract"]
+    }
+  ]
+}

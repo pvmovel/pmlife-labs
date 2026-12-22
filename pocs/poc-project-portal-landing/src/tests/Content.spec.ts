@@ -31,4 +31,10 @@ describe('Conteúdo: os textos dos dois idiomas e os nomes de cada plano e recur
     }
     expect(JSON.stringify(MESSAGES)).not.toMatch(/https?:\/\/|@/);
   });
+
+  it('a demo e a arquitetura, abertas de dentro da demo no ar, chegam à raiz do labs (e não a uma pasta sem índice, que dá 403)', () => {
+    const page = 'https://labs.example.com/labs/pocs/poc-project-portal-landing/dist/';
+    expect(new URL(links.demo, page).pathname).toBe('/labs/');
+    expect(new URL(links.architecture, page).pathname).toBe('/labs/');
+  });
 });

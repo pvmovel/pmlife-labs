@@ -88,6 +88,8 @@ yarn og       # regera a imagem da prévia
 - **O teto do dinheiro precisa estar na tela também.** A propriedade aleatória gerou vendas acima de R$ 10 milhões, e o domínio recusou a conta, como devia. O simulador lê o que se digita pelo mesmo teto e responde `TOO_LARGE` antes de calcular: o limite do domínio nunca vira erro na tela.
 - **A prévia do LinkedIn precisa de endereço absoluto.** O Vite põe o hash no nome da imagem, mas escreve um caminho relativo ao site; o LinkedIn só aceita a URL completa. No produto, o site de arquitetura (Astro) escreve a URL absoluta pelo próprio `site`, e o deploy confere a meta tag.
 
+- **O link relativo conta as pastas do deploy.** A demo fica em `<labs>/pocs/<poc>/dist/`, e o "Entrar na demo" com `../../` parava em `<labs>/pocs/`, uma pasta sem índice: a hospedagem respondia 403. Agora são `../../../`, e um teste resolve cada link a partir do endereço da demo no ar e confere que ele chega à raiz do labs.
+
 ## Limites
 
 - **Valores de referência:** os preços, os percentuais e as cotas são os da página de planos que vai ao ar, ainda sem cobrança. A venda, o revshare pelo split do gateway e a contagem de alunos ativos são demandas planejadas.

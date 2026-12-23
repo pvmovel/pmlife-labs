@@ -5,3 +5,4 @@ dist/
 *.env.php
 _site/
 .e2e-shots/
+.labs-cache/

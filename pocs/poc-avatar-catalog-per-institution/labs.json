@@ -28,5 +28,8 @@
       "note": "Abre com o catálogo inteiro liberado e o padrão da plataforma, e desenha as 44 miniaturas uma por vez. Tab passa pelas caixas, Espaço marca e desmarca (a caixa do pacote marca todos dele), as setas trocam o personagem padrão e Enter salva. Tire o pacote da Vuena e salve: a confirmação conta a Carla, e na turma simulada ela aparece com o padrão e o aviso. Os botões \"O que o servidor recusa\" mandam a lista vazia e o padrão fora da lista. A lista fica salva neste aparelho. Os personagens são CC0 da Kenney, da Kay Lousberg (KayKit), da Vuena e da Gobkit."
     }
   ],
-  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (miniaturas, teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (miniaturas, teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173",
+  "dependsOn": [
+    "pocs/poc-r3f-lowpoly-avatar-selection"
+  ]
 }

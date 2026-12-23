@@ -127,6 +127,9 @@ function readItems() {
       }
 
       const execPath = path.join(OUT, 'catalogo', entry.name, 'execucao.txt');
+      // US121: no teste seletivo, o item que não mudou traz a execução do cache, com o commit e a data em que rodou.
+      const originPath = path.join(OUT, 'catalogo', entry.name, 'execucao.origem.txt');
+      const [originCommit, originDate] = existsSync(originPath) ? readFileSync(originPath, 'utf8').trim().split('\n') : [];
       items.push({
         ...meta,
         name: entry.name,
@@ -135,6 +138,7 @@ function readItems() {
         demos,
         readme: readFileSync(readme, 'utf8'),
         execution: existsSync(execPath) ? readFileSync(execPath, 'utf8').trim() : null,
+        executionOrigin: originCommit ? { commit: originCommit.slice(0, 7), date: (originDate ?? '').slice(0, 10) } : null,
       });
     }
   }
@@ -344,7 +348,9 @@ function renderDetail(item) {
   const execution = item.execution
     ? `      <section class="panel" id="execucao">
         <h2>${icon.check} Execução verificada no CI</h2>
-        <p class="panel__hint">Saída real de <code>yarn verify</code>, gravada no build que publicou esta página (commit <a href="${REPO_URL}/commit/${commit}"><code>${commit}</code></a>). Se algum check falhar, o deploy não acontece. <a href="${REPO_URL}/actions/workflows/ci.yml">Histórico do CI</a> · <a href="execucao.txt">saída bruta</a></p>
+        <p class="panel__hint">${item.executionOrigin
+          ? `Saída real de <code>yarn verify</code>, gravada no commit <a href="${REPO_URL}/commit/${item.executionOrigin.commit}"><code>${item.executionOrigin.commit}</code></a> (${esc(item.executionOrigin.date)}). O item não mudou desde então, então o build que publicou esta página reaproveitou a execução (teste seletivo); o teste geral, uma vez por dia, roda tudo do zero.`
+          : `Saída real de <code>yarn verify</code>, gravada no build que publicou esta página (commit <a href="${REPO_URL}/commit/${commit}"><code>${commit}</code></a>).`} Se algum check falhar, o deploy não acontece. <a href="${REPO_URL}/actions/workflows/ci.yml">Histórico do CI</a> · <a href="execucao.txt">saída bruta</a></p>
         <pre class="terminal"><code>${esc(item.execution)}</code></pre>
       </section>`
     : '';

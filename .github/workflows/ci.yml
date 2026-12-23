@@ -1,13 +1,34 @@
 name: CI
 
+# Uma execução por PR (US121): sem o gatilho de push na branch, que repetia o mesmo trabalho do pull_request. A main roda
+# estes gates pelo deploy-labs.yml.
 on:
   pull_request:
-  push:
-    branches-ignore: [main] # a main roda estes mesmos gates via deploy-labs.yml
   workflow_call:
+    inputs:
+      modo:
+        description: 'auto (a regra da US121), geral ou seletivo'
+        type: string
+        default: auto
+      simular:
+        description: 'Itens (pocs/x spikes/y) que rodam mesmo com o cache, para provar o seletivo'
+        type: string
+        default: ''
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'auto (a regra da US121), geral ou seletivo'
+        type: choice
+        options: [geral, seletivo, auto]
+        default: geral
+      simular:
+        description: 'Itens (pocs/x spikes/y) que rodam mesmo com o cache, para provar o seletivo'
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read # a API de artefatos diz quando foi o último teste geral verde (US121)
 
 jobs:
   gates:
@@ -125,8 +146,68 @@ jobs:
         with:
           node-version: 24
 
+      - name: Testes dos scripts do CI (node --test)
+        run: node --test "scripts/ci/*.test.mjs"
+
+      # US121: geral (todos os itens do zero) ou seletivo (só o que mudou; o resto vem do cache). O geral roda com a
+      # etiqueta teste-geral no PR, com [teste-geral] na mensagem do merge (a última demanda do dia), quando muda um
+      # arquivo global ou quando não houve teste geral verde nas últimas 24 h (a primeira demanda do dia seguinte).
+      - name: Decidir os testes (geral ou seletivo)
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED: ${{ inputs.modo || 'auto' }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          printf '%s' "$MESSAGE" > "$RUNNER_TEMP/message.txt"
+          nodiff=false
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git diff --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"   # o merge do PR: o 1º pai é a base
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BEFORE" HEAD > "$RUNNER_TEMP/changed.txt"
+          else
+            nodiff=true
+            : > "$RUNNER_TEMP/changed.txt"
+          fi
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=teste-geral-labs&per_page=5" \
+            --jq '[.artifacts[] | select(.expired == false)][0].created_at // ""' 2>/dev/null || true)
+          node scripts/ci/test-scope.mjs --requested "$REQUESTED" --labels "$LABELS" --message-file "$RUNNER_TEMP/message.txt" \
+            --changed-file "$RUNNER_TEMP/changed.txt" --no-diff "$nodiff" --last-full "$last"
+
+      - name: Restaurar o cache dos itens (seletivo)
+        if: steps.scope.outputs.mode == 'seletivo'
+        uses: actions/cache/restore@v4
+        with:
+          path: .labs-cache
+          key: labs-items-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: labs-items-
+
       - name: Montar o site (yarn verify de cada item + página de portfólio)
+        env:
+          LABS_MODE: ${{ steps.scope.outputs.mode }}
+          LABS_FORCE: ${{ inputs.simular }}
         run: bash scripts/build-site.sh
+
+      - name: Guardar o cache dos itens
+        uses: actions/cache/save@v4
+        with:
+          path: .labs-cache
+          key: labs-items-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # O sinal do teste geral verde: a regra das 24 h lê a data deste artefato.
+      - name: Registrar o teste geral verde
+        if: steps.scope.outputs.mode == 'geral'
+        run: date -u +%Y-%m-%dT%H:%M:%SZ > "$RUNNER_TEMP/teste-geral.txt"
+
+      - name: Publicar o registro do teste geral
+        if: steps.scope.outputs.mode == 'geral'
+        uses: actions/upload-artifact@v4
+        with:
+          name: teste-geral-labs
+          path: ${{ runner.temp }}/teste-geral.txt
+          retention-days: 3
 
       - name: Publicar _site/ como artefato
         uses: actions/upload-artifact@v4

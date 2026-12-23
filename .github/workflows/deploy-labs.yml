@@ -4,9 +4,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Testes: geral (todos os itens do zero), seletivo (só o que mudou) ou auto (a regra da US121)'
+        type: choice
+        options: [geral, seletivo, auto]
+        default: geral
 
 permissions:
   contents: read
+  actions: read # a regra do teste geral diário lê a data do último (US121)
 
 concurrency:
   group: deploy-labs
@@ -16,6 +23,8 @@ jobs:
   ci:
     uses: ./.github/workflows/ci.yml
     secrets: inherit
+    with:
+      modo: ${{ inputs.modo || 'auto' }}
 
   deploy:
     name: deploy
@@ -81,7 +90,7 @@ jobs:
             printf '%s' "$out"
             return "$rc"
           }
-          check() { # check <caminho> <status esperado> [texto obrigatório no corpo]
+          _check() { # check <caminho> <status esperado> [texto obrigatório no corpo]
             local code body
             body=$(curl -sS -A "pmlife-labs-smoke" -o - -w '\n%{http_code}' "${LABS_URL}$1") || true
             code=${body##*$'\n'}; body=${body%$'\n'*}
@@ -93,7 +102,7 @@ jobs:
             fi
             echo "ok  $1 -> $code"
           }
-          header() { # header <caminho> <trecho obrigatório no Cache-Control>
+          _header() { # header <caminho> <trecho obrigatório no Cache-Control>
             local value
             value=$(curl -sSI -A "pmlife-labs-smoke" "${LABS_URL}$1" | tr -d '\r' | grep -i '^cache-control:' | cut -d' ' -f2-) || true
             case "$value" in
@@ -101,6 +110,21 @@ jobs:
               *) echo "::error::$1 -> Cache-Control '$value' (esperado conter '$2')"; fail=1 ;;
             esac
           }
+          # US121: as conferências rodam em paralelo (SMOKE_PARALLEL de cada vez), cada uma com a própria saída; no fim, as
+          # saídas aparecem na ordem do script, e qualquer falha reprova o passo. O que é calculado na hora (o nome do
+          # bundle com hash, por exemplo) continua em sequência, antes da conferência que depende dele.
+          SMOKE_PARALLEL=8
+          SMOKE_DIR=$(mktemp -d)
+          smoke_n=0
+          run_bg() {
+            smoke_n=$((smoke_n + 1))
+            local f
+            f="$SMOKE_DIR/$(printf '%05d' "$smoke_n")"
+            while [ "$(jobs -rp | wc -l)" -ge "$SMOKE_PARALLEL" ]; do wait -n || true; done
+            ( fail=0; "$@"; [ "$fail" = 0 ] || touch "$f.fail" ) > "$f.log" 2>&1 &
+          }
+          check() { run_bg _check "$@"; }
+          header() { run_bg _header "$@"; }
           check "/" 200
           # Cache: HTML/CSS sem hash sempre revalidados; assets com hash das demos em cache longo
           header "/" "no-cache"
@@ -765,4 +789,8 @@ jobs:
           for path in src/Infrastructure/js/workerSource.ts src/Domain/OutputCheck.ts scripts/e2e.mjs package.json; do
             check "/spikes/spike-in-browser-code-runners/${path}" 403
           done
+          wait
+          cat "$SMOKE_DIR"/*.log
+          if ls "$SMOKE_DIR"/*.fail > /dev/null 2>&1; then fail=1; fi
+          echo "smoke: $smoke_n conferências em paralelo, $(ls "$SMOKE_DIR"/*.fail 2>/dev/null | wc -l) com falha"
           exit $fail

@@ -1,0 +1,37 @@
+{
+  "title": "Decoração das salas: móveis e quadros CC0, automática e sem fechar o caminho",
+  "summary": "As salas dos prédios ganham 25 móveis e quadros CC0 do KayKit Furniture Bits: sofá, mesa de centro, tapetes, armários, luminária, cactos, quadros e prateleiras. Toda sala que já existe recebe a decoração automática pelo tamanho dela, sem migration, e o autor pode trocar pela feita à mão ou por nenhuma. As regras ficam no domínio: nada em cima das estações, a porta e o elevador livres, e o caminho até cada estação garantido. Cada sala fica entre 43 e 47 draw calls, com uma malha instanciada por modelo.",
+  "problem": "As salas eram caixas com as estações, os quadros e os totens. O pedido era mobiliar todas, as que já existem e as novas, sem mexer nas versões publicadas e sem que um móvel tampe a porta, fique em cima de uma estação ou feche o caminho até uma missão. Também era preciso caber no orçamento de 100 draw calls do celular, só com modelos de licença livre, num repositório público.",
+  "result": "Os campos `props` e `decor` são opcionais. Sem eles, a sala ganha a decoração automática: determinística, montada pelo tamanho da sala e pelo que ela já tem, e conferida pelas mesmas regras da feita à mão. As regras, em TypeScript puro, apontam o código e o campo (por exemplo, `PROP_ON_STATION em /props/17/at`). O caminho livre é uma busca em largura numa grade de 0,25 m com a caixa do avatar, e o teste prova que a automática de 300 salas aleatórias nunca dá problema nem tira o acesso a nada. Um script clona o pacote fixado num commit, confere a licença e prepara 25 modelos com uma malha, um atlas próprio do interior e a compressão Meshopt: 416 KB viraram 155 KB, e o atlas pesa 13 KB. O atlas da cidade não muda. O e2e lê do grafo do three.js as malhas instanciadas e mede os draw calls das três salas: 43, 47 e 45.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Modelos 3D",
+    "InstancedMesh",
+    "glTF",
+    "Meshopt",
+    "CC0",
+    "Geração procedural",
+    "Busca em largura",
+    "Desempenho",
+    "Draw calls",
+    "Colisão",
+    "Cache",
+    "Clean Architecture",
+    "Validação",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US110",
+  "date": "2026-12-23",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre na sala do Git com a decoração automática. As teclas 1 a 3 trocam a sala (Git; Docker com elevador e totens no chão; Produto com seis estações). F alterna entre a automática, a feita à mão e nenhuma. O escolhe o móvel, T põe à frente do avatar (em cima de uma estação é recusado, com o código e o campo), R gira e X tira o mais perto. B escolhe o quadro e P pendura na parede mais perto. I liga e desliga a instância e Q troca o atlas (1024 ou 512 px). O painel mostra o peso, os triângulos, os draw calls e o FPS do aparelho. No celular, os botões e o joystick fazem o mesmo, em 512 px. As salas são inventadas; os móveis são CC0 da KayKit."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + testes + e2e no Chrome headless (teclado, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

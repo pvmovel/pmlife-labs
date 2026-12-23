@@ -1,0 +1,180 @@
+{
+  "$comment": "O peso de cada móvel: o original, com Meshopt e com Draco (gerado por scripts/prepare-furniture.mjs).",
+  "models": [
+    {
+      "id": "kaykit-furniture-mesa",
+      "original": 12301,
+      "meshopt": 4804,
+      "draco": 2532,
+      "triangles": 168
+    },
+    {
+      "id": "kaykit-furniture-mesa-longa",
+      "original": 12315,
+      "meshopt": 4796,
+      "draco": 2552,
+      "triangles": 168
+    },
+    {
+      "id": "kaykit-furniture-mesa-pequena",
+      "original": 12307,
+      "meshopt": 4844,
+      "draco": 2552,
+      "triangles": 168
+    },
+    {
+      "id": "kaykit-furniture-mesa-de-centro",
+      "original": 15398,
+      "meshopt": 5656,
+      "draco": 3164,
+      "triangles": 276
+    },
+    {
+      "id": "kaykit-furniture-cadeira",
+      "original": 19526,
+      "meshopt": 6956,
+      "draco": 3652,
+      "triangles": 308
+    },
+    {
+      "id": "kaykit-furniture-cadeira-madeira",
+      "original": 19536,
+      "meshopt": 6968,
+      "draco": 3668,
+      "triangles": 308
+    },
+    {
+      "id": "kaykit-furniture-cadeira-estofada",
+      "original": 15644,
+      "meshopt": 6000,
+      "draco": 3292,
+      "triangles": 288
+    },
+    {
+      "id": "kaykit-furniture-banqueta",
+      "original": 13884,
+      "meshopt": 5496,
+      "draco": 2956,
+      "triangles": 216
+    },
+    {
+      "id": "kaykit-furniture-sofa",
+      "original": 30662,
+      "meshopt": 10348,
+      "draco": 5844,
+      "triangles": 808
+    },
+    {
+      "id": "kaykit-furniture-poltrona",
+      "original": 23456,
+      "meshopt": 8332,
+      "draco": 4708,
+      "triangles": 614
+    },
+    {
+      "id": "kaykit-furniture-armario",
+      "original": 52080,
+      "meshopt": 16824,
+      "draco": 8364,
+      "triangles": 1018
+    },
+    {
+      "id": "kaykit-furniture-armario-pequeno",
+      "original": 30620,
+      "meshopt": 10272,
+      "draco": 4808,
+      "triangles": 464
+    },
+    {
+      "id": "kaykit-furniture-luminaria",
+      "original": 14682,
+      "meshopt": 5640,
+      "draco": 3132,
+      "triangles": 320
+    },
+    {
+      "id": "kaykit-furniture-cacto",
+      "original": 20608,
+      "meshopt": 7808,
+      "draco": 4312,
+      "triangles": 448
+    },
+    {
+      "id": "kaykit-furniture-cacto-b",
+      "original": 20608,
+      "meshopt": 7792,
+      "draco": 4280,
+      "triangles": 448
+    },
+    {
+      "id": "kaykit-furniture-cacto-pequeno",
+      "original": 12391,
+      "meshopt": 5076,
+      "draco": 2928,
+      "triangles": 252
+    },
+    {
+      "id": "kaykit-furniture-tapete",
+      "original": 4771,
+      "meshopt": 2724,
+      "draco": 1524,
+      "triangles": 44
+    },
+    {
+      "id": "kaykit-furniture-tapete-oval",
+      "original": 9530,
+      "meshopt": 4104,
+      "draco": 2284,
+      "triangles": 176
+    },
+    {
+      "id": "kaykit-furniture-tapete-listrado",
+      "original": 5700,
+      "meshopt": 2984,
+      "draco": 1680,
+      "triangles": 68
+    },
+    {
+      "id": "kaykit-furniture-quadro-largo",
+      "original": 6230,
+      "meshopt": 3128,
+      "draco": 1700,
+      "triangles": 60
+    },
+    {
+      "id": "kaykit-furniture-quadro",
+      "original": 6247,
+      "meshopt": 3148,
+      "draco": 1692,
+      "triangles": 60
+    },
+    {
+      "id": "kaykit-furniture-quadro-medio",
+      "original": 6245,
+      "meshopt": 3148,
+      "draco": 1712,
+      "triangles": 60
+    },
+    {
+      "id": "kaykit-furniture-quadro-pequeno",
+      "original": 6249,
+      "meshopt": 3172,
+      "draco": 1720,
+      "triangles": 60
+    },
+    {
+      "id": "kaykit-furniture-prateleira-livros",
+      "original": 28841,
+      "meshopt": 9632,
+      "draco": 4824,
+      "triangles": 482
+    },
+    {
+      "id": "kaykit-furniture-prateleira-pequena",
+      "original": 26487,
+      "meshopt": 9192,
+      "draco": 4792,
+      "triangles": 532
+    }
+  ]
+}

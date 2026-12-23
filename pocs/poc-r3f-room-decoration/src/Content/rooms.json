@@ -1,0 +1,51 @@
+{
+  "$comment": "Três salas de exemplo no formato do PMLife, sem o campo props: todas ganham a decoração automática.",
+  "rooms": [
+    {
+      "id": "sala-git",
+      "halfSize": 9,
+      "doorX": 0,
+      "stations": [
+        { "id": "commit", "position": [-4, -2], "size": [2.4, 1, 1.2], "color": "#4f8cff" },
+        { "id": "branch", "position": [0, -2], "size": [2.4, 1, 1.2], "color": "#38b26b" },
+        { "id": "merge", "position": [4, -2], "size": [2.4, 1, 1.2], "color": "#e0a030" }
+      ],
+      "wallItems": [
+        { "id": "quadro-git", "kind": "board", "wall": "north", "offset": 0, "width": 4.8 },
+        { "id": "totem-video", "kind": "totem", "wall": "east", "offset": -2, "width": 2.4 }
+      ],
+      "floorItems": []
+    },
+    {
+      "id": "sala-docker",
+      "halfSize": 7,
+      "doorX": -3,
+      "elevator": { "wall": "west", "offset": -3 },
+      "stations": [
+        { "id": "imagem", "position": [2, -2], "size": [2.4, 1, 1.2], "color": "#2496ed" },
+        { "id": "container", "position": [2, 2], "size": [2.4, 1, 1.2], "color": "#7a5cff" }
+      ],
+      "wallItems": [{ "id": "quiz-docker", "kind": "quiz", "wall": "north", "offset": 3, "width": 2.4 }],
+      "floorItems": [
+        { "id": "totem-compose", "kind": "totem", "x": -2, "z": -1, "facing": "south", "width": 2.4 },
+        { "id": "flashcards-cli", "kind": "flashcards", "x": -2, "z": 2.5, "facing": "east", "width": 2.4 }
+      ],
+      "wallHeight": 4
+    },
+    {
+      "id": "sala-produto",
+      "halfSize": 6,
+      "doorX": 0,
+      "stations": [
+        { "id": "visao", "position": [-3, -3], "size": [2, 1, 1.2], "color": "#ff6b6b" },
+        { "id": "persona", "position": [0, -3], "size": [2, 1, 1.2], "color": "#ffa94d" },
+        { "id": "roadmap", "position": [3, -3], "size": [2, 1, 1.2], "color": "#ffd43b" },
+        { "id": "metricas", "position": [-3, 0.5], "size": [2, 1, 1.2], "color": "#69db7c" },
+        { "id": "backlog", "position": [3, 0.5], "size": [2, 1, 1.2], "color": "#4dabf7" },
+        { "id": "okr", "position": [0, 0.5], "size": [2, 1, 1.2], "color": "#b197fc" }
+      ],
+      "wallItems": [{ "id": "quadro-produto", "kind": "board", "wall": "north", "offset": 0, "width": 4.8 }],
+      "floorItems": []
+    }
+  ]
+}

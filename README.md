@@ -93,7 +93,23 @@ Regra prática: se a pergunta é **"dá para o produto fazer isso?"**, é PoC. S
 
 ## 🚀 CI/CD e demos ao vivo
 
-Todo push na `main` passa pelos gates do [`ci.yml`](.github/workflows/ci.yml) (gitleaks, checagem de termos proibidos, `php -l`, `yarn verify` de cada item, montagem da página de portfólio) e é publicado automaticamente pelo [`deploy-labs.yml`](.github/workflows/deploy-labs.yml) via FTPS, com smoke test ao final. PRs e outras branches rodam só os gates.
+Todo push na `main` passa pelos gates do [`ci.yml`](.github/workflows/ci.yml) (gitleaks, checagem de termos proibidos, `php -l`, `yarn verify` de cada item, montagem da página de portfólio) e é publicado automaticamente pelo [`deploy-labs.yml`](.github/workflows/deploy-labs.yml) via FTPS, com smoke test ao final (as conferências rodam em paralelo, 8 de cada vez). Cada PR roda os gates uma vez; o push numa branch sem PR não roda nada.
+
+### Testes seletivos e o teste geral diário
+
+O [`scripts/ci/test-scope.mjs`](scripts/ci/test-scope.mjs) decide, no começo de cada execução, entre dois modos, e o resumo da execução mostra qual foi escolhido e por quê:
+
+- **Seletivo:** só o item que mudou roda o `yarn verify` e o build. Os outros vêm do cache pela **impressão digital** de cada um, que junta os arquivos versionados do item e das pastas do `dependsOn`, o `build-site.sh`, o Node e o PHP. A página do item diz de que commit veio a execução reaproveitada.
+- **Geral:** todos os itens rodam do zero. Isso acontece quando:
+  - o PR tem a etiqueta `teste-geral`;
+  - a mensagem do merge traz `[teste-geral]`, que marca a última demanda do dia;
+  - mudou um arquivo global (`scripts/build-site.sh`, `scripts/ci/`, `.github/` ou as dependências do `site/`);
+  - não se sabe o que mudou;
+  - **não houve teste geral verde nas últimas 24 h**. Por isso, a primeira demanda do dia seguinte roda o geral sozinha quando o dia anterior terminou sem ele. O sinal é o artefato `teste-geral-labs`.
+
+O `workflow_dispatch` do `deploy-labs.yml` é geral por padrão. O do `ci.yml` aceita `modo` e `simular`, que é uma lista de itens que rodam mesmo com o cache.
+
+Um item que lê a pasta de outro (`../poc-outro/...`) declara isso no `dependsOn` do `labs.json`. O teste `scripts/ci/test-scope.test.mjs` falha se faltar a declaração.
 
 Convenção para cada `pocs/<nome>/`, `spikes/<nome>/` ou `benchmarks/<nome>/`. **Todo item precisa de `README.md` e `labs.json`; sem eles o build falha**, para que nada criado no labs fique fora da página de portfólio:
 
@@ -118,11 +134,12 @@ Convenção para cada `pocs/<nome>/`, `spikes/<nome>/` ou `benchmarks/<nome>/`. 
   "roadmap": "US15",
   "date": "AAAA-MM-DD",
   "demo": { "path": "public/index.html", "label": "Abrir a demo", "note": "O que esperar da demo (opcional)" },
-  "run": "comandos para rodar localmente,\num por linha"
+  "run": "comandos para rodar localmente,\num por linha",
+  "dependsOn": ["pocs/poc-outro-item"]
 }
 ```
 
-`roadmap`, `demo` e `run` são opcionais. Sem `demo`, o build usa o `index` de `public/` ou `dist/`, se existir.
+`roadmap`, `demo`, `run` e `dependsOn` são opcionais. O `dependsOn` lista os itens cujas pastas este item lê; uma mudança neles faz este item rodar de novo no teste seletivo. Sem `demo`, o build usa o `index` de `public/` ou `dist/`, se existir.
 
 ## 🗄️ Banco do labs
 

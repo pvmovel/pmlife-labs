@@ -1,0 +1,19 @@
+{
+  "title": "A visita pública ao campus de outra instituição",
+  "summary": "Um endpoint público e só de leitura deixa o visitante, sem conta, visitar a sede e os cursos publicados de uma instituição que aceitou aparecer na plataforma. Um único resolver chega ao banco dessa instituição, e só depois de conferir a marcação. A que não existe, a não pública, a desativada e a sem banco recebem o mesmo 404, byte a byte, e nada de pessoas, progresso ou rascunhos sai na resposta.",
+  "problem": "Até aqui, a instituição vinha só da sessão, e nenhum endpoint lia os documentos de outra. A visita abre a primeira exceção numa hospedagem compartilhada com 25 conexões MySQL e sem Redis. O endpoint não pode revelar quem existe, não pode deixar sair dado pessoal e precisa aguentar robôs sem gravar o IP de ninguém. Tudo em PHP 8.2 e MySQL 5.7, com um banco por instituição.",
+  "result": "26 verificações no MySQL 8.4, todas verdes. Nove casos de 404 deram o mesmo corpo. Nos seis de instituição (a que não existe, a não pública, a desativada, a sem banco, o slug forjado e o vazio), nenhum SQL citou o banco dela. Os quatro 404 de quem tem cadastro mandaram os mesmos 3 SQL. A busca nas respostas não achou nenhum dos 24 e-mails e nomes. A marcação vale no pedido seguinte e vai para a auditoria. O 304 economizou os 67,7 KB do curso grande. Cada rota levou de 7 a 13 ms na média. Achado: o limite por IP, que grava uma linha por pedido, é quase todo esse custo (9,8 ms).",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "Multi-tenant",
+    "Endpoint público",
+    "Anti-enumeração",
+    "ETag e 304",
+    "Limite por IP"
+  ],
+  "roadmap": "US119",
+  "date": "2026-12-23",
+  "run": "yarn verify   # sem as variáveis do MySQL, só as regras que não precisam de banco\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name spike-mysql -e MYSQL_ROOT_PASSWORD=rootpw -e MYSQL_DATABASE=spike \\\n  -e MYSQL_USER=spike -e MYSQL_PASSWORD=spikepw -p 127.0.0.1:13306:3306 mysql:5.7\nexport SPIKE_MYSQL_HOST=127.0.0.1 SPIKE_MYSQL_PORT=13306 SPIKE_MYSQL_USER=spike \\\n  SPIKE_MYSQL_PASS=spikepw SPIKE_MYSQL_ROOT_PASS=rootpw\nphp scripts/verify.php\ndocker stop spike-mysql"
+}

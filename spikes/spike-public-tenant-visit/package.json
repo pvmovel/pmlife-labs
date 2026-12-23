@@ -1,0 +1,9 @@
+{
+  "name": "spike-public-tenant-visit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Spike: a visita pública à sede de outra instituição (US119): a marcação \"pública na plataforma\" com a auditoria, a lista só com as públicas e a leitura só do que está publicado, com o 404 igual para a que não existe e a que não é pública, nenhum dado pessoal, o ETag com o 304 e o limite por IP, no MySQL 5.7 e no 8.4",
+  "scripts": {
+    "verify": "php scripts/verify.php"
+  }
+}

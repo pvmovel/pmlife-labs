@@ -374,6 +374,12 @@ jobs:
           for path in src/Tenant/TenantDatabaseResolver.php src/Migrations/TenantMigrator.php scripts/migrate-tenants.php scripts/verify.php migrations/mysql-tenant/001_create_people.sql; do
             check "/spikes/spike-php-database-per-institution/${path}" 403
           done
+          # US119: a visita pública ao campus de outra instituição. Sem demo (o spike cria e apaga bancos): a prova é a
+          # execução do verify no catálogo; o resolver, a API, o script e as migrations ficam bloqueados (403).
+          check "/catalogo/spike-public-tenant-visit/" 200
+          for path in src/Visit/VisitResolver.php src/Http/VisitApi.php scripts/verify.php migrations/mysql-platform/002_add_public_listed.sql migrations/mysql-tenant/001_create_documents.sql; do
+            check "/spikes/spike-public-tenant-visit/${path}" 403
+          done
           # US41: presença por polling. A demo (public/) fica no ar com o HTML sem cache; o código, os scripts e a
           # migration ficam bloqueados (403). A entrada e uma batida de verdade provam o env, o banco e a tabela
           # spike_presence (criada à mão no phpMyAdmin; a linha some em 1 hora).

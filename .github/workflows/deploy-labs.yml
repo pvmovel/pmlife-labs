@@ -572,6 +572,23 @@ jobs:
           [ -n "$AI_JS" ] && header "/pocs/poc-avatar-catalog-per-institution/dist/${AI_JS}" "immutable" || { echo "::error::não achei o bundle com hash dos personagens por instituição"; fail=1; }
           AI_R=$(curl -sS -A "pmlife-labs-smoke" "${AI_BASE}/${AI_JS}" | grep -o 'ThumbnailRenderer-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$AI_R" ] && header "/pocs/poc-avatar-catalog-per-institution/dist/assets/${AI_R}" "immutable" || { echo "::error::o bundle não referencia o renderizador de miniaturas (ThumbnailRenderer-<hash>.js)"; fail=1; }
+          # US110: decoração das salas (só front). O HTML sem cache; o bundle, o pedaço da cena, o atlas do interior e os
+          # móveis com hash e imutáveis; o código-fonte e o manifesto de licenças bloqueados.
+          check "/catalogo/poc-r3f-room-decoration/" 200
+          check "/pocs/poc-r3f-room-decoration/dist/" 200
+          header "/pocs/poc-r3f-room-decoration/dist/" "no-cache"
+          check "/pocs/poc-r3f-room-decoration/src/Domain/RoomDecor.ts" 403
+          check "/pocs/poc-r3f-room-decoration/src/Content/rooms.json" 403
+          RD_BASE="${LABS_URL}/pocs/poc-r3f-room-decoration/dist"
+          RD_JS=$(curl -sS -A "pmlife-labs-smoke" "${RD_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$RD_JS" ] && header "/pocs/poc-r3f-room-decoration/dist/${RD_JS}" "immutable" || { echo "::error::não achei o bundle com hash da decoração das salas"; fail=1; }
+          RD_3D=$(curl -sS -A "pmlife-labs-smoke" "${RD_BASE}/${RD_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$RD_3D" ] && header "/pocs/poc-r3f-room-decoration/dist/assets/${RD_3D}" "immutable" || { echo "::error::o bundle não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
+          RD_CHUNK=$(curl -sS -A "pmlife-labs-smoke" "${RD_BASE}/assets/${RD_3D}")
+          RD_ATLAS=$(printf '%s' "$RD_CHUNK" | grep -o 'interior-1024-[A-Za-z0-9_-]*\.png' | head -1)
+          [ -n "$RD_ATLAS" ] && header "/pocs/poc-r3f-room-decoration/dist/assets/${RD_ATLAS}" "immutable" || { echo "::error::a sala não referencia o atlas do interior com hash (interior-1024-<hash>.png)"; fail=1; }
+          RD_GLB=$(printf '%s' "$RD_CHUNK" | grep -o 'kaykit-furniture-sofa-[A-Za-z0-9_-]*\.glb' | head -1)
+          [ -n "$RD_GLB" ] && header "/pocs/poc-r3f-room-decoration/dist/assets/${RD_GLB}" "immutable" || { echo "::error::a sala não referencia o sofá com hash (kaykit-furniture-sofa-<hash>.glb)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

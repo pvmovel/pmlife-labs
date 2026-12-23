@@ -1,0 +1,344 @@
+{
+  "$comment": "Gerado por scripts/prepare-furniture.mjs. Não editar à mão.",
+  "atlas": {
+    "file1024": "interior-1024.png",
+    "file512": "interior-512.png",
+    "sha256": "5dd97aeb03fdb015"
+  },
+  "packs": [
+    {
+      "id": "kaykit-furniture",
+      "author": "Kay Lousberg (KayKit)",
+      "title": "Furniture Bits 1.0",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "license": "CC0-1.0"
+    }
+  ],
+  "models": [
+    {
+      "id": "kaykit-furniture:mesa",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-mesa.glb",
+      "size": [
+        1.6,
+        0.8,
+        1.6
+      ],
+      "triangles": 168,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:mesa-longa",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-mesa-longa.glb",
+      "size": [
+        2.4,
+        0.8,
+        1.6
+      ],
+      "triangles": 168,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:mesa-pequena",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-mesa-pequena.glb",
+      "size": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "triangles": 168,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:mesa-de-centro",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-mesa-de-centro.glb",
+      "size": [
+        1.92,
+        0.4,
+        1.2
+      ],
+      "triangles": 276,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cadeira",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cadeira.glb",
+      "size": [
+        0.6,
+        1.007,
+        0.676
+      ],
+      "triangles": 308,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cadeira-madeira",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cadeira-madeira.glb",
+      "size": [
+        0.6,
+        1.007,
+        0.676
+      ],
+      "triangles": 308,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cadeira-estofada",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cadeira-estofada.glb",
+      "size": [
+        0.6,
+        0.962,
+        0.748
+      ],
+      "triangles": 288,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:banqueta",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-banqueta.glb",
+      "size": [
+        0.6,
+        0.4,
+        0.6
+      ],
+      "triangles": 216,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:sofa",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-sofa.glb",
+      "size": [
+        2.4,
+        0.979,
+        1.28
+      ],
+      "triangles": 808,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:poltrona",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-poltrona.glb",
+      "size": [
+        1.44,
+        0.979,
+        1.28
+      ],
+      "triangles": 614,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:armario",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-armario.glb",
+      "size": [
+        1.633,
+        1.462,
+        0.801
+      ],
+      "triangles": 1018,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:armario-pequeno",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-armario-pequeno.glb",
+      "size": [
+        0.838,
+        1.294,
+        0.883
+      ],
+      "triangles": 464,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:luminaria",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-luminaria.glb",
+      "size": [
+        0.8,
+        2.016,
+        0.8
+      ],
+      "triangles": 320,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cacto",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cacto.glb",
+      "size": [
+        0.704,
+        0.662,
+        0.669
+      ],
+      "triangles": 448,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cacto-b",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cacto-b.glb",
+      "size": [
+        0.704,
+        0.662,
+        0.669
+      ],
+      "triangles": 448,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:cacto-pequeno",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-cacto-pequeno.glb",
+      "size": [
+        0.4,
+        0.441,
+        0.4
+      ],
+      "triangles": 252,
+      "solid": true
+    },
+    {
+      "id": "kaykit-furniture:tapete",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-tapete.glb",
+      "size": [
+        2.4,
+        0.08,
+        1.6
+      ],
+      "triangles": 44,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:tapete-oval",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-tapete-oval.glb",
+      "size": [
+        2.4,
+        0.08,
+        1.6
+      ],
+      "triangles": 176,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:tapete-listrado",
+      "pack": "kaykit-furniture",
+      "kind": "furniture",
+      "file": "kaykit-furniture-tapete-listrado.glb",
+      "size": [
+        2.4,
+        0.08,
+        1.6
+      ],
+      "triangles": 68,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:quadro-largo",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-quadro-largo.glb",
+      "size": [
+        1.6,
+        0.96,
+        0.16
+      ],
+      "triangles": 60,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:quadro",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-quadro.glb",
+      "size": [
+        0.808,
+        0.96,
+        0.16
+      ],
+      "triangles": 60,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:quadro-medio",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-quadro-medio.glb",
+      "size": [
+        0.56,
+        0.72,
+        0.16
+      ],
+      "triangles": 60,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:quadro-pequeno",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-quadro-pequeno.glb",
+      "size": [
+        0.4,
+        0.48,
+        0.16
+      ],
+      "triangles": 60,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:prateleira-livros",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-prateleira-livros.glb",
+      "size": [
+        1.6,
+        0.654,
+        0.4
+      ],
+      "triangles": 482,
+      "solid": false
+    },
+    {
+      "id": "kaykit-furniture:prateleira-pequena",
+      "pack": "kaykit-furniture",
+      "kind": "wall-decor",
+      "file": "kaykit-furniture-prateleira-pequena.glb",
+      "size": [
+        0.8,
+        0.809,
+        0.457
+      ],
+      "triangles": 532,
+      "solid": false
+    }
+  ]
+}

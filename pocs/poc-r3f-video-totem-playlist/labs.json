@@ -1,0 +1,33 @@
+{
+  "title": "Totem com vários vídeos: a lista no editor e o menu numerado na sala",
+  "summary": "O totem de vídeo da sala 3D passa a aceitar uma lista de 2 a 10 vídeos, cada um com o título em português e em inglês e o vídeo do YouTube, do Vimeo, do Panda Video ou do Bunny Stream. Na sala, o E (ou o toque, ou o clique) abre antes um menu numerado com o título e o endereço de cada vídeo. Os números escolhem na hora, e as setas com o Enter também. Do player, o Esc volta ao menu. O totem de um vídeo só continua igual e abre o player direto. O painel 3D diz quantos vídeos o totem tem.",
+  "problem": "A instituição que grava as aulas de um assunto em vários vídeos precisava de um totem por vídeo, o que enche a parede da sala. O pedido era reunir a lista num totem só, sem mudar o totem de um vídeo que já existe nos cursos publicados. O aluno tinha que escolher só pelo teclado, pelo mouse ou pelo toque, e saber o que vai abrir antes do play. O documento continua guardando só a plataforma e os IDs, nunca o link colado nem HTML.",
+  "result": "O totem ganha o campo opcional `videos`, exclusivo com `video` e `videoId`, então nada precisa ser convertido. As regras, em TypeScript puro, usam os códigos dos validadores do produto com o caminho do campo: a lista vazia ou com 1 item (`VIDEOS_TOO_FEW`), o 11º (`TOO_MANY`), o título que falta num idioma (`TEXT_KEY_MISSING em /totems/0/videos/1/titleKey`) e o vídeo inválido. O editor grava a lista com 2 ou mais vídeos e volta ao `video` com um só. O link que não é de uma plataforma aceita recusa tudo e aponta o item. Uma máquina de estados pura separa o menu e o player, que lembra de onde veio, e o player é o mesmo para as quatro plataformas, com a estratégia de cada uma. Testes de domínio e de tela e um e2e no Chrome, com players falsos do YouTube e do Vimeo na mesma origem de cada um, provam os cenários pelo teclado, pelo clique, pelo toque e no celular.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "YouTube",
+    "Vimeo",
+    "Panda Video",
+    "Bunny Stream",
+    "postMessage",
+    "Máquina de estados",
+    "Validação de domínio",
+    "Acessibilidade",
+    "Teclado",
+    "Touch",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US120",
+  "date": "2026-12-24",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Ande até o totem da parede do fundo (W ou o joystick) e aperte E, toque em Escolher o vídeo ou clique nele. No menu, aperte 1, 2 ou 3, ou use as setas e o Enter; do vídeo, o Esc volta ao menu, e outro Esc fecha. O 3º vídeo não existe, para mostrar o aviso. O totem da direita tem um vídeo só e abre o player direto. Embaixo, monte a lista do totem: acrescente, suba, desça e tire vídeos, cole um link de outra plataforma para ver a recusa, e publique. Os dados da escola são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, clique, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

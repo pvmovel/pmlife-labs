@@ -1,0 +1,94 @@
+{
+  "nav": {
+    "back": "← PMLife Labs",
+    "docs": "Documentação"
+  },
+  "page": {
+    "eyebrow": "PoC · totem com vários vídeos",
+    "title": "Escolha a aula no totem da sala",
+    "lead": "Uma sala de uma escola de inglês fictícia com dois totens de vídeo. O da parede do fundo reúne três vídeos: chegue perto e aperte E (ou toque em Escolher o vídeo, ou clique nele), e escolha no menu pelo número. O da direita tem um vídeo só e abre o player direto, como antes. Embaixo, monte a lista de um totem como o autor faz no editor do mundo.",
+    "language": "Idioma",
+    "loading": "Carregando a sala 3D…",
+    "sceneLabel": "Sala 3D com {count} totens de vídeo: {titles}.",
+    "sceneTotemMany": "{title}, com {count} vídeos ({videos})",
+    "nearby": "Totem em foco",
+    "nobody": "nenhum",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
+    "keysInteract": "Perto de um totem: E abre o vídeo, ou o menu se ele tiver vários",
+    "keysMenu": "No menu: 1 a 9 e 0 escolhem na hora; ↑/↓ e Enter também · Esc fecha · no vídeo, Esc volta ao menu",
+    "keysClick": "Clique ou toque num totem para abrir",
+    "keysTouch": "No toque: o joystick no canto anda e gira; o botão do aviso abre o totem",
+    "frames": "Quadros desenhados"
+  },
+  "hud": {
+    "watch": "Assistir",
+    "choose": "Escolher o vídeo",
+    "count": "{count} vídeos",
+    "nearTotem": "Totem de vídeo",
+    "close": "Fechar"
+  },
+  "menu": {
+    "title": "Vídeos: {title}",
+    "intro": "{count} vídeos neste totem. Aperte o número do vídeo ou use as setas e o Enter.",
+    "keys": "1 a 9 e 0: escolhe · ↑/↓: anda pela lista · Enter: abre · Esc: fecha"
+  },
+  "player": {
+    "label": "Vídeo: {title}",
+    "frameTitle": "Player do {platform}: {title}",
+    "brand": "PMLife",
+    "loading": "Carregando o vídeo…",
+    "privacy": "Cada player abre com o mínimo de rastreamento que a plataforma permite.",
+    "openOn": "Abrir no {platform}",
+    "backToMenu": "Voltar aos vídeos",
+    "failed": {
+      "unavailable": "Este vídeo não está disponível: ele foi removido, é privado ou o endereço mudou. Avise a sua instituição.",
+      "embedBlocked": "Este vídeo não pode ser exibido aqui: o dono não permite que ele toque fora do {platform}, ou ele foi removido ou ficou privado. Avise a sua instituição.",
+      "noResponse": "O vídeo não carregou. A rede pode estar bloqueando o {platform}, ou a internet caiu."
+    }
+  },
+  "editor": {
+    "title": "Os vídeos do totem (o que o autor faz no editor do mundo)",
+    "totem": "Totem",
+    "oneHint": "Com um vídeo, o totem abre o player direto e vale o título do totem. Acrescente outro para montar o menu.",
+    "manyHint": "Com mais de um vídeo, o aluno escolhe num menu numerado. Até {max} vídeos, cada um com o título em português e em inglês.",
+    "video": "Vídeo {n}",
+    "titleIn": {
+      "pt-BR": "Título do vídeo {n} (português)",
+      "en-US": "Título do vídeo {n} (inglês)"
+    },
+    "link": "Link do vídeo {n}",
+    "linkHint": "YouTube, Vimeo, Panda Video ou Bunny Stream. Só a plataforma e os IDs são guardados.",
+    "recognized": "Reconhecido: {platform}.",
+    "linkInvalid": "Não é um link de vídeo de uma plataforma aceita (nada será gravado).",
+    "upLabel": "Subir o vídeo {n}",
+    "downLabel": "Descer o vídeo {n}",
+    "removeLabel": "Tirar o vídeo {n}",
+    "remove": "Tirar",
+    "add": "Acrescentar um vídeo",
+    "publish": "Publicar o totem",
+    "published": "Publicado: o totem tem {count} vídeo(s).",
+    "refused": "Não publicado: {problems}",
+    "problems": {
+      "VIDEO_LINK_INVALID": "o link não é de uma plataforma aceita (nada foi gravado)",
+      "TEXT_KEY_MISSING": "falta o título em um dos idiomas",
+      "TOO_MANY": "o totem passa de 10 vídeos",
+      "VIDEOS_TOO_FEW": "a lista precisa de pelo menos 2 vídeos",
+      "FIELD_REQUIRED": "falta um campo",
+      "FIELD_TYPE": "um campo tem o tipo errado",
+      "VIDEO_INVALID": "o vídeo tem um ID fora do formato",
+      "VIDEO_PROVIDER_UNKNOWN": "a plataforma não é aceita",
+      "VIDEO_BOTH": "o totem tem mais de um campo de vídeo",
+      "TOTEM_ON_DOOR": "o totem está sobre a porta",
+      "TOTEM_OUTSIDE": "o totem sai da parede",
+      "TOTEMS_OVERLAP": "o totem está sobre outro totem",
+      "ID_DUPLICATE": "o id do totem se repete",
+      "TEXT_KEY_INVALID": "a chave do título é inválida",
+      "FIELD_NOT_ALLOWED": "um campo não é aceito",
+      "VIDEO_ID_INVALID": "o ID do YouTube está fora do formato"
+    }
+  },
+  "joystick": {
+    "label": "Joystick: arraste para andar e girar"
+  }
+}

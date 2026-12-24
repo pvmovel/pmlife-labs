@@ -6,3 +6,5 @@
 7ec1c0f4ad2278a17daf46ba4cbd80090d0ec054:.gitleaksignore:generic-api-key:2
 # US65: o nome de uma paleta no catálogo gerado dos avatares (pacote mais o hash do conteúdo) parecia uma chave de API.
 46815849f6c8ef8c7672cc816b22071e73c29a1f:pocs/poc-r3f-lowpoly-avatar-selection/src/Content/avatars.generated.json:generic-api-key:1199
+# US120: a chave de texto do título de um vídeo no teste do domínio (o id do totem mais o número do vídeo) parecia uma chave de API.
+c435a7cf527409f14172977182cfef7b3403c8e2:pocs/poc-r3f-video-totem-playlist/src/tests/Domain.spec.ts:generic-api-key:102

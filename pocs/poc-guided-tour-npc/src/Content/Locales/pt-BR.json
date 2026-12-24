@@ -1,0 +1,48 @@
+{
+  "nav": { "back": "← PMLife Labs" },
+  "page": {
+    "eyebrow": "PoC · tour guiado da vitrine",
+    "title": "Um guia que mostra a plataforma",
+    "lead": "Um mundo fictício com duas cidades: a sede e a 1ª fase de um curso de inglês. Aperte R (ou Fazer o tour) e a guia leva você de parada em parada: a tela escurece, você chega diante do prédio ou dentro da sala, e o painel explica o recurso. N vai à próxima parada, B volta uma, e R fecha. Enquanto isso, ande e olhe em volta à vontade.",
+    "language": "Idioma",
+    "loading": "Carregando o mundo 3D…",
+    "sceneLabel": "{place}. Prédios: {names}.",
+    "roomLabel": "{place}. Na parede: {names}.",
+    "inRoom": "{city} › {room}",
+    "keysTitle": "Teclas",
+    "keysMove": "W/S ou ↑/↓: anda · A/D ou ←/→: gira",
+    "keysTour": "R: abre e fecha o tour (reabre onde parou) · N: próxima parada · B: parada anterior",
+    "keysRoom": "Perto de um prédio com sala: E entra · na sala, Esc sai (e o tour continua)",
+    "keysTouch": "No toque: o joystick no canto anda e gira; os botões do painel levam pelas paradas",
+    "notes": "Bloco de notas",
+    "notesHint": "Enquanto você digita aqui, R, N, B e E não fazem nada.",
+    "openTour": "Fazer o tour"
+  },
+  "welcome": {
+    "title": "Boas-vindas à vitrine",
+    "text": "Quer que a guia mostre o que a plataforma faz? São {count} paradas, e você pode sair quando quiser.",
+    "start": "Fazer o tour",
+    "resume": "Continuar o tour (parada {n})",
+    "explore": "Explorar sozinho",
+    "close": "Fechar"
+  },
+  "tour": {
+    "region": "Tour guiado",
+    "progress": "Parada {n} de {total}",
+    "traveling": "Indo para a parada {n}: {title}…",
+    "prev": "Anterior",
+    "next": "Próxima",
+    "finish": "Encerrar",
+    "exit": "Sair",
+    "restart": "Recomeçar",
+    "endTitle": "Fim do tour",
+    "endText": "Você viu as {total} paradas. Recomece quando quiser, ou saia e continue andando por conta própria."
+  },
+  "hud": {
+    "building": "Prédio",
+    "item": "Na parede",
+    "enter": "Entrar",
+    "leave": "Sair da sala"
+  },
+  "joystick": { "label": "Joystick: arraste para andar e girar" }
+}

@@ -1,0 +1,44 @@
+{
+  "$comment": "O roteiro do tour guiado (fictício): cada parada aponta para a cidade, o prédio opcional e a sala opcional do world.json, e o feature diz o recurso que ela mostra. Os textos ficam nos dois idiomas.",
+  "guide": { "nameKey": "guide.name" },
+  "stops": [
+    { "id": "boas-vindas", "city": "sede", "feature": "city", "titleKey": "stop.boasVindas.title", "textKey": "stop.boasVindas.text" },
+    { "id": "portal", "city": "sede", "building": "portal", "feature": "building", "titleKey": "stop.portal.title", "textKey": "stop.portal.text" },
+    { "id": "auditorio", "city": "sede", "building": "auditorio", "room": true, "feature": "board", "titleKey": "stop.auditorio.title", "textKey": "stop.auditorio.text" },
+    { "id": "curso", "city": "idiomas", "feature": "city", "titleKey": "stop.curso.title", "textKey": "stop.curso.text" },
+    { "id": "conversacao", "city": "idiomas", "building": "conversacao", "room": true, "feature": "totem", "titleKey": "stop.conversacao.title", "textKey": "stop.conversacao.text" },
+    { "id": "medalhas", "city": "idiomas", "building": "medalhas", "feature": "medal", "titleKey": "stop.medalhas.title", "textKey": "stop.medalhas.text" }
+  ],
+  "texts": {
+    "pt-BR": {
+      "guide.name": "Lia, a guia",
+      "stop.boasVindas.title": "Bem-vindo à sede",
+      "stop.boasVindas.text": "Esta é a sede da plataforma: a cidade de onde saem os cursos. Você pode andar e olhar em volta a qualquer momento (WASD, setas ou o joystick). Quando quiser, aperte N para a próxima parada.",
+      "stop.portal.title": "O Portal dos cursos",
+      "stop.portal.text": "Cada prédio é uma porta. No Portal, o aluno escolhe o curso e vai direto para a cidade dele, como você vai ver daqui a pouco.",
+      "stop.auditorio.title": "O auditório por dentro",
+      "stop.auditorio.text": "Os prédios têm salas. Nas paredes ficam os quadros e os totens que a instituição monta no editor do mundo, sem programar. Chegue perto de um para ver o nome dele; o Esc sai da sala.",
+      "stop.curso.title": "A cidade de um curso",
+      "stop.curso.text": "Cada fase de um curso é uma cidade com os prédios dela. Esta é a 1ª fase de um curso de inglês inventado para a demo.",
+      "stop.conversacao.title": "A sala de conversação",
+      "stop.conversacao.text": "Aqui o aluno assiste às aulas no totem de vídeo e revisa o vocabulário no quadro. O teclado, o mouse e o toque fazem tudo.",
+      "stop.medalhas.title": "O mural de medalhas",
+      "stop.medalhas.text": "Cada fase concluída vira medalha. Fim do tour: aperte N para encerrar, ou continue andando por conta própria."
+    },
+    "en-US": {
+      "guide.name": "Lia, your guide",
+      "stop.boasVindas.title": "Welcome to the headquarters",
+      "stop.boasVindas.text": "This is the platform headquarters: the city every course starts from. You can walk and look around at any time (WASD, the arrow keys or the joystick). Whenever you like, press N for the next stop.",
+      "stop.portal.title": "The course portal",
+      "stop.portal.text": "Every building is a door. At the portal, the student picks a course and goes straight to its city, as you will see in a moment.",
+      "stop.auditorio.title": "Inside the auditorium",
+      "stop.auditorio.text": "Buildings have rooms. Their walls hold the boards and totems the institution sets up in the world editor, without coding. Walk up to one to see its name; Esc leaves the room.",
+      "stop.curso.title": "A course city",
+      "stop.curso.text": "Every phase of a course is a city with its own buildings. This is phase 1 of an English course made up for the demo.",
+      "stop.conversacao.title": "The conversation room",
+      "stop.conversacao.text": "Here the student watches the lessons on the video totem and reviews the vocabulary on the board. The keyboard, the mouse and touch do everything.",
+      "stop.medalhas.title": "The medal wall",
+      "stop.medalhas.text": "Every finished phase becomes a medal. End of the tour: press N to finish, or keep walking on your own."
+    }
+  }
+}

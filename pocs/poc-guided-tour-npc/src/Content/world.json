@@ -1,0 +1,85 @@
+{
+  "$comment": "O mundo da demo (fictício): a sede da plataforma e a 1ª fase de um curso de inglês, cada uma com prédios em caixas. Os que têm room podem ser visitados por dentro. O avatar olha para -z com heading 3.1416.",
+  "cities": [
+    {
+      "id": "sede",
+      "nameKey": "city.sede",
+      "halfSize": 20,
+      "start": { "x": 0, "z": 14, "heading": 3.1416 },
+      "buildings": [
+        { "id": "portal", "labelKey": "building.portal", "position": [-9, -4], "size": [6, 5, 5], "color": "#4263eb" },
+        {
+          "id": "auditorio",
+          "labelKey": "building.auditorio",
+          "position": [0, -12],
+          "size": [8, 6, 6],
+          "color": "#ae3ec9",
+          "room": {
+            "halfSize": 6,
+            "doorX": 0,
+            "items": [
+              { "id": "quadro-boas-vindas", "kind": "board", "wall": "north", "offset": 0, "width": 3, "labelKey": "item.quadroBoasVindas" },
+              { "id": "totem-apresentacao", "kind": "totem", "wall": "east", "offset": -1, "width": 1.6, "labelKey": "item.totemApresentacao" }
+            ]
+          }
+        },
+        { "id": "biblioteca", "labelKey": "building.biblioteca", "position": [9, -4], "size": [6, 4, 5], "color": "#2f9e44" }
+      ]
+    },
+    {
+      "id": "idiomas",
+      "nameKey": "city.idiomas",
+      "halfSize": 18,
+      "start": { "x": 0, "z": 12, "heading": 3.1416 },
+      "buildings": [
+        {
+          "id": "conversacao",
+          "labelKey": "building.conversacao",
+          "position": [-7, -5],
+          "size": [6, 4, 6],
+          "color": "#e8590c",
+          "room": {
+            "halfSize": 5,
+            "doorX": 0,
+            "items": [
+              { "id": "totem-listening", "kind": "totem", "wall": "north", "offset": 0, "width": 2, "labelKey": "item.totemListening" },
+              { "id": "quadro-vocabulario", "kind": "board", "wall": "west", "offset": 0, "width": 3, "labelKey": "item.quadroVocabulario" }
+            ]
+          }
+        },
+        { "id": "quiz", "labelKey": "building.quiz", "position": [7, -5], "size": [5, 5, 5], "color": "#1c7ed6" },
+        { "id": "medalhas", "labelKey": "building.medalhas", "position": [0, -13], "size": [6, 3, 4], "color": "#f59f00" }
+      ]
+    }
+  ],
+  "texts": {
+    "pt-BR": {
+      "city.sede": "Sede da plataforma",
+      "city.idiomas": "Curso de inglês · Fase 1",
+      "building.portal": "Portal dos cursos",
+      "building.auditorio": "Auditório",
+      "building.biblioteca": "Biblioteca",
+      "building.conversacao": "Sala de conversação",
+      "building.quiz": "Prédio do quiz",
+      "building.medalhas": "Mural de medalhas",
+      "item.quadroBoasVindas": "Quadro de boas-vindas",
+      "item.totemApresentacao": "Totem: vídeo de apresentação",
+      "item.totemListening": "Totem: aulas de listening",
+      "item.quadroVocabulario": "Quadro de vocabulário"
+    },
+    "en-US": {
+      "city.sede": "Platform headquarters",
+      "city.idiomas": "English course · Phase 1",
+      "building.portal": "Course portal",
+      "building.auditorio": "Auditorium",
+      "building.biblioteca": "Library",
+      "building.conversacao": "Conversation room",
+      "building.quiz": "Quiz building",
+      "building.medalhas": "Medal wall",
+      "item.quadroBoasVindas": "Welcome board",
+      "item.totemApresentacao": "Totem: introduction video",
+      "item.totemListening": "Totem: listening lessons",
+      "item.quadroVocabulario": "Vocabulary board"
+    }
+  }
+}

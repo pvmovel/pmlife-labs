@@ -1,0 +1,48 @@
+{
+  "nav": { "back": "← PMLife Labs" },
+  "page": {
+    "eyebrow": "PoC · showcase guided tour",
+    "title": "A guide that shows the platform",
+    "lead": "A made-up world with two cities: the headquarters and phase 1 of an English course. Press R (or Take the tour) and the guide takes you from stop to stop: the screen fades, you arrive in front of the building or inside the room, and the panel explains the feature. N goes to the next stop, B goes back one, and R closes. Meanwhile, walk and look around as you like.",
+    "language": "Language",
+    "loading": "Loading the 3D world…",
+    "sceneLabel": "{place}. Buildings: {names}.",
+    "roomLabel": "{place}. On the wall: {names}.",
+    "inRoom": "{city} › {room}",
+    "keysTitle": "Keys",
+    "keysMove": "W/S or ↑/↓: walk · A/D or ←/→: turn",
+    "keysTour": "R: opens and closes the tour (reopens where you left off) · N: next stop · B: previous stop",
+    "keysRoom": "Near a building with a room: E enters · in the room, Esc leaves (and the tour goes on)",
+    "keysTouch": "On touch: the joystick in the corner walks and turns; the panel buttons take you through the stops",
+    "notes": "Notepad",
+    "notesHint": "While you type here, R, N, B and E do nothing.",
+    "openTour": "Take the tour"
+  },
+  "welcome": {
+    "title": "Welcome to the showcase",
+    "text": "Would you like the guide to show you what the platform does? There are {count} stops, and you can leave whenever you want.",
+    "start": "Take the tour",
+    "resume": "Continue the tour (stop {n})",
+    "explore": "Explore on my own",
+    "close": "Close"
+  },
+  "tour": {
+    "region": "Guided tour",
+    "progress": "Stop {n} of {total}",
+    "traveling": "Going to stop {n}: {title}…",
+    "prev": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "exit": "Leave",
+    "restart": "Start over",
+    "endTitle": "End of the tour",
+    "endText": "You have seen all {total} stops. Start over whenever you like, or leave and keep walking on your own."
+  },
+  "hud": {
+    "building": "Building",
+    "item": "On the wall",
+    "enter": "Enter",
+    "leave": "Leave the room"
+  },
+  "joystick": { "label": "Joystick: drag to walk and turn" }
+}

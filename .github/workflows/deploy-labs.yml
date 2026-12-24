@@ -631,6 +631,18 @@ jobs:
           [ -n "$VT_JS" ] && header "/pocs/poc-r3f-video-totem-playlist/dist/${VT_JS}" "immutable" || { echo "::error::não achei o bundle com hash do totem com vários vídeos"; fail=1; }
           VT_3D=$(curl -sS -A "pmlife-labs-smoke" "${VT_BASE}/${VT_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$VT_3D" ] && header "/pocs/poc-r3f-video-totem-playlist/dist/assets/${VT_3D}" "immutable" || { echo "::error::o bundle do totem com vários vídeos não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
+          # US111: tour guiado da vitrine (só front). O HTML sem cache; o bundle e o pedaço do mundo 3D com hash e imutáveis;
+          # o código-fonte, o mundo e o roteiro de exemplo bloqueados.
+          check "/catalogo/poc-guided-tour-npc/" 200
+          check "/pocs/poc-guided-tour-npc/dist/" 200
+          header "/pocs/poc-guided-tour-npc/dist/" "no-cache"
+          check "/pocs/poc-guided-tour-npc/src/Domain/Tour.ts" 403
+          check "/pocs/poc-guided-tour-npc/src/Content/tour.json" 403
+          GT_BASE="${LABS_URL}/pocs/poc-guided-tour-npc/dist"
+          GT_JS=$(curl -sS -A "pmlife-labs-smoke" "${GT_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$GT_JS" ] && header "/pocs/poc-guided-tour-npc/dist/${GT_JS}" "immutable" || { echo "::error::não achei o bundle com hash do tour guiado"; fail=1; }
+          GT_3D=$(curl -sS -A "pmlife-labs-smoke" "${GT_BASE}/${GT_JS}" | grep -o 'WorldCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$GT_3D" ] && header "/pocs/poc-guided-tour-npc/dist/assets/${GT_3D}" "immutable" || { echo "::error::o bundle do tour guiado não referencia o pedaço do mundo 3D (WorldCanvas-<hash>.js)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

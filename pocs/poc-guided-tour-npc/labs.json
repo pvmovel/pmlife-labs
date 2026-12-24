@@ -1,0 +1,31 @@
+{
+  "title": "Tour guiado: uma guia que leva o visitante de parada em parada",
+  "summary": "Uma guia leva o visitante da vitrine por um mundo 3D fictício, de parada em parada: a tela escurece, e ele chega na cidade, diante do prédio ou dentro da sala, enquanto o painel da guia explica o recurso. O R abre e fecha o tour, o N vai à próxima parada, e o B volta uma; o clique e o toque nos botões também valem. O painel fica no canto e não é modal, então o visitante anda e olha em volta à vontade. O texto de cada parada fica numa região que o leitor de tela lê. O tour retoma onde parou, e o endereço com ?tour=1 começa sozinho.",
+  "problem": "O investidor ou a instituição que chega à vitrine sem conta, e sem ninguém para apresentar, precisa entender em poucos minutos o que a plataforma faz. Andar sozinho por cidades e salas esconde os recursos de quem não sabe onde procurar. O tour tinha que funcionar só pelo teclado, pelo mouse ou pelo toque e com leitor de tela. Também não podia prender o visitante numa janela, e tinha que vir de um roteiro que a instituição muda sem programar.",
+  "result": "O roteiro é um JSON: cada parada aponta para a cidade, o prédio opcional e a sala opcional, com o título e o texto nos dois idiomas. Um validador em TypeScript puro confere o roteiro contra o mundo, com os códigos e os caminhos dos validadores do produto (por exemplo ROOM_MISSING em /stops/2/room). Uma máquina de estados pura (fechado, viajando, na parada e fim) nunca pula uma parada durante a viagem. A chegada diante do prédio é a mesma conta do Portal, e o validador do mundo recusa a chegada bloqueada. O teleporte troca o lugar no mesmo Canvas, sem recriar a cena. Testes de domínio e de tela e um e2e no Chrome provam o tour inteiro pelo teclado, pelo clique, pelo toque e num celular de 390 px.",
+  "tags": [
+    "React Three Fiber",
+    "Three.js",
+    "Onboarding",
+    "Máquina de estados",
+    "Validação de domínio",
+    "Acessibilidade",
+    "aria-live",
+    "Teclado",
+    "Touch",
+    "localStorage",
+    "i18n",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US111",
+  "date": "2026-12-24",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Na boas-vindas, aperte Enter em Fazer o tour (ou o R, depois de fechá-la). N vai à próxima parada, B volta uma, e R fecha; os botões do painel fazem o mesmo pelo clique e pelo toque. A 3ª e a 5ª paradas entram direto na sala; lá, o Esc sai da sala e o tour continua. Feche o tour, recarregue a página e aperte R: ele volta onde parou. O endereço terminado em ?tour=1 começa o tour sozinho. O mundo, a escola e a guia são inventados."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, clique, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

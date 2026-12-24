@@ -619,6 +619,18 @@ jobs:
           [ -n "$RD_ATLAS" ] && header "/pocs/poc-r3f-room-decoration/dist/assets/${RD_ATLAS}" "immutable" || { echo "::error::a sala não referencia o atlas do interior com hash (interior-1024-<hash>.png)"; fail=1; }
           RD_GLB=$(printf '%s' "$RD_CHUNK" | grep -o 'kaykit-furniture-sofa-[A-Za-z0-9_-]*\.glb' | head -1)
           [ -n "$RD_GLB" ] && header "/pocs/poc-r3f-room-decoration/dist/assets/${RD_GLB}" "immutable" || { echo "::error::a sala não referencia o sofá com hash (kaykit-furniture-sofa-<hash>.glb)"; fail=1; }
+          # US120: totem com vários vídeos (só front). O HTML sem cache; o bundle e o pedaço da sala 3D com hash e imutáveis;
+          # o código-fonte e a sala de exemplo bloqueados.
+          check "/catalogo/poc-r3f-video-totem-playlist/" 200
+          check "/pocs/poc-r3f-video-totem-playlist/dist/" 200
+          header "/pocs/poc-r3f-video-totem-playlist/dist/" "no-cache"
+          check "/pocs/poc-r3f-video-totem-playlist/src/Domain/Playlist.ts" 403
+          check "/pocs/poc-r3f-video-totem-playlist/src/Content/room.json" 403
+          VT_BASE="${LABS_URL}/pocs/poc-r3f-video-totem-playlist/dist"
+          VT_JS=$(curl -sS -A "pmlife-labs-smoke" "${VT_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$VT_JS" ] && header "/pocs/poc-r3f-video-totem-playlist/dist/${VT_JS}" "immutable" || { echo "::error::não achei o bundle com hash do totem com vários vídeos"; fail=1; }
+          VT_3D=$(curl -sS -A "pmlife-labs-smoke" "${VT_BASE}/${VT_JS}" | grep -o 'RoomCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$VT_3D" ] && header "/pocs/poc-r3f-video-totem-playlist/dist/assets/${VT_3D}" "immutable" || { echo "::error::o bundle do totem com vários vídeos não referencia o pedaço da sala 3D (RoomCanvas-<hash>.js)"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

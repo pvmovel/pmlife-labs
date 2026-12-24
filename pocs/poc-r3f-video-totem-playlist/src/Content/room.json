@@ -1,0 +1,44 @@
+{
+  "halfSize": 6,
+  "doorX": 0,
+  "totems": [
+    {
+      "id": "totem-aulas",
+      "kind": "totem",
+      "wall": "north",
+      "offset": 0,
+      "width": 2.4,
+      "titleKey": "totems.lessons",
+      "videos": [
+        { "titleKey": "videos.listening", "video": { "provider": "youtube", "id": "aziM2ePu1O8" } },
+        { "titleKey": "videos.player", "video": { "provider": "vimeo", "id": "76979871" } },
+        { "titleKey": "videos.removed", "video": { "provider": "youtube", "id": "zzzzzzzzzz0" } }
+      ]
+    },
+    {
+      "id": "totem-unico",
+      "kind": "totem",
+      "wall": "east",
+      "offset": -1,
+      "width": 2,
+      "titleKey": "totems.single",
+      "video": { "provider": "youtube", "id": "aziM2ePu1O8" }
+    }
+  ],
+  "texts": {
+    "pt-BR": {
+      "totems.lessons": "Aulas da semana",
+      "totems.single": "Boas-vindas",
+      "videos.listening": "Listening: um vídeo da aula",
+      "videos.player": "O player do Vimeo",
+      "videos.removed": "Vídeo removido (demonstra o aviso)"
+    },
+    "en-US": {
+      "totems.lessons": "This week's lessons",
+      "totems.single": "Welcome",
+      "videos.listening": "Listening: a lesson video",
+      "videos.player": "The Vimeo player",
+      "videos.removed": "Removed video (shows the notice)"
+    }
+  }
+}

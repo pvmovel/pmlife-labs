@@ -147,7 +147,8 @@ try {
     check($c === 404 && $r['error']['code'] === 'CERTIFICATE_NOT_FOUND' && $http('GET', "admin.php?audit={$code}", null, $other)[0] === 404, 'o master de outra instituição nem acha o certificado (404, como se não existisse)');
 
     [$c, $r] = $http('POST', 'admin.php', ['action' => 'unrevoke', 'code' => $carla['code']], $me);
-    check($c === 200 && ($r['data']['certificate']['revokedAt'] ?? 'x') === null, 'o master desfaz a revogação');
+    // array_key_exists, e não o ??: o null do revokedAt é a resposta certa, e o ?? o trataria como ausente.
+    check($c === 200 && array_key_exists('revokedAt', $r['data']['certificate'] ?? []) && $r['data']['certificate']['revokedAt'] === null && $r['data']['certificate']['revokedReason'] === null && $r['data']['certificate']['student'] === ['status' => 'valid', 'share' => true], 'o master desfaz a revogação: as duas colunas limpas e o link de compartilhar de volta');
     [, , , $html] = $http('GET', "verify.php?code={$code}", null, $none);
     [, $ob] = $http('GET', "ob.php?type=assertion&code={$code}", null, $none);
     check(str_contains($html, '✓ Certificado verificado') && !isset($ob['revoked']), 'desfeita, a página pública e o Open Badges voltam a "verificado" na hora');

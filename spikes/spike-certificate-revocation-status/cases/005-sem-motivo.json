@@ -1,0 +1,18 @@
+{
+  "description": "Sem o motivo, recusado.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {},
+  "expect": {
+    "problem": "REASON_INVALID"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "O autor do curso não revoga.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "author",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback"
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

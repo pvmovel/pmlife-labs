@@ -1,0 +1,20 @@
+{
+  "description": "O master da instituição revoga por estorno do pagamento.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback"
+  },
+  "expect": {
+    "problem": null
+  }
+}

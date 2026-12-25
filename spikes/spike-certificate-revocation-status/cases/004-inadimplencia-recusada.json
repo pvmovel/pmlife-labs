@@ -1,0 +1,20 @@
+{
+  "description": "A inadimplência não é motivo (Lei 9.870/1999, art. 6º): recusada.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "nonpayment"
+  },
+  "expect": {
+    "problem": "REASON_INVALID"
+  }
+}

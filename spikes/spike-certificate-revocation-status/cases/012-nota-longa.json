@@ -1,0 +1,21 @@
+{
+  "description": "A nota com 281 caracteres passa do limite.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback",
+    "note": "ççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççççç"
+  },
+  "expect": {
+    "problem": "NOTE_TOO_LONG"
+  }
+}

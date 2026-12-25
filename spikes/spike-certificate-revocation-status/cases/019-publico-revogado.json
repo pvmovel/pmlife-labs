@@ -1,0 +1,15 @@
+{
+  "description": "A página pública do revogado: a data, nunca o motivo.",
+  "action": "public",
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": "2026-12-20 14:30:00",
+    "revokedReason": "chargeback"
+  },
+  "expect": {
+    "view": {
+      "status": "revoked",
+      "revokedOn": "2026-12-20"
+    }
+  }
+}

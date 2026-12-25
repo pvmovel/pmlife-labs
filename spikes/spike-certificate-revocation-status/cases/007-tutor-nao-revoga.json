@@ -1,0 +1,20 @@
+{
+  "description": "O tutor não revoga.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tutor",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback"
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

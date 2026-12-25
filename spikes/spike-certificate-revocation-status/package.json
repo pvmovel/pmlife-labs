@@ -1,0 +1,13 @@
+{
+  "name": "spike-certificate-revocation-status",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: revogação do certificado pela instituição (estorno, fraude acadêmica ou erro de emissão; nunca por inadimplência), com as mesmas regras em TypeScript e PHP, a auditoria com o motivo e a nota, e a verificação pública e o Open Badges 2.0 dizendo \"revogado\" na hora, sem nunca mostrar o motivo",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node --no-warnings --test src/revocation.test.ts && php scripts/verify.php"
+  }
+}

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Revogação do certificado · PMLife Labs</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --text:#1b1c1f; --muted:#5d6068; --line:#e3e3de; --accent:#1c7ed6; --ok:#2b8a3e; --no:#c2255c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1014; --card:#17191e; --text:#ecedf0; --muted:#9da1ab; --line:#2a2d35; --accent:#4dabf7; --ok:#69db7c; --no:#f783ac; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; }
+    form, .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; flex: 1 1 160px; }
+    input, select, button, textarea { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    button { cursor: pointer; } button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.danger { border-color: var(--no); color: var(--no); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td.actions { white-space: nowrap; } td.actions button { margin: 0 4px 4px 0; }
+    .valid { color: var(--ok); font-weight: 600; } .revoked { color: var(--no); font-weight: 600; }
+    .status { min-height: 1.5em; font-size: .9rem; } .status.err { color: var(--no); }
+    code { letter-spacing: .04em; }
+    dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); max-width: 520px; width: calc(100% - 32px); }
+    dialog::backdrop { background: rgb(0 0 0 / .45); }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; } legend { font-size: .85rem; color: var(--muted); }
+    fieldset label { flex-direction: row; align-items: center; color: var(--text); font-size: 1rem; }
+    .hint { font-size: .85rem; } ol.audit { margin: 0; padding-left: 20px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Revogação do certificado</h1>
+  <p>A instituição revoga um certificado já emitido por estorno do pagamento, fraude acadêmica ou erro de emissão, e a verificação pública passa a dizer "Revogado em &lt;data&gt;" na hora, sem o motivo. O motivo e a nota ficam só na auditoria. A inadimplência não é motivo (Lei 9.870/1999, art. 6º). Tudo aqui é fictício e some em 1 dia.</p>
+
+  <section class="card" id="entrada">
+    <h2>Começar</h2>
+    <p>Você ganha uma instituição fictícia só sua, com três certificados emitidos, e entra como o master dela.</p>
+    <button class="primary" type="button" id="start">Começar a demo</button>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <h2>Quem você é</h2>
+      <div class="row">
+        <label>Papel na instituição
+          <select id="role">
+            <option value="tenant_admin">Master da instituição (revoga e desfaz)</option>
+            <option value="author">Autor do curso (só vê)</option>
+            <option value="tutor">Tutor (só vê)</option>
+          </select>
+        </label>
+        <form id="issue" class="row" style="flex:2 1 320px">
+          <label>Emitir mais um (nome fictício) <input name="name" maxlength="40" required value="Davi Rocha"></label>
+          <label>Curso <select name="course"><option value="curso-a">Curso de exemplo A</option><option value="curso-b">Curso de exemplo B</option></select></label>
+          <button type="submit">Emitir</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <h2 id="listTitle">Certificados</h2>
+      <form id="filter" class="row" role="search">
+        <label>Buscar pelo código ou pelo nome <input name="q" maxlength="40" autocomplete="off"></label>
+        <label>Curso <select name="course"><option value="">Todos</option><option value="curso-a">Curso de exemplo A</option><option value="curso-b">Curso de exemplo B</option></select></label>
+        <button type="submit">Buscar</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <table>
+        <thead><tr><th scope="col">Código</th><th scope="col">Aluno</th><th scope="col">Curso</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="hint" style="margin-top:12px"><button type="button" id="nonpayment" class="danger">Tentar revogar o primeiro por inadimplência</button> A API recusa: a inadimplência nem aparece entre os motivos.</p>
+    </section>
+
+    <section class="card" aria-labelledby="sideTitle">
+      <h2 id="sideTitle">Detalhes</h2>
+      <div id="side"><p>Escolha "Ver como o aluno" ou "Auditoria" num certificado.</p></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="revokeDialog" aria-labelledby="revokeTitle">
+  <form method="dialog" id="revokeForm">
+    <h2 id="revokeTitle">Revogar o certificado</h2>
+    <p id="revokeWho"></p>
+    <fieldset>
+      <legend>Motivo (fica só na auditoria)</legend>
+      <label><input type="radio" name="reason" value="chargeback" required> Estorno do pagamento</label>
+      <label><input type="radio" name="reason" value="academic_fraud"> Fraude acadêmica</label>
+      <label><input type="radio" name="reason" value="issuance_error"> Erro de emissão</label>
+    </fieldset>
+    <label>Nota (opcional, até 280 letras; só na auditoria) <textarea name="note" rows="3" maxlength="280"></textarea></label>
+    <p class="hint">A página pública passa a dizer "Revogado em" com a data de hoje, sem o motivo. Dá para desfazer depois.</p>
+    <p class="status err" id="revokeError" role="alert"></p>
+    <div class="row"><button type="button" id="revokeCancel">Cancelar</button><button type="submit" class="danger" id="revokeConfirm">Revogar</button></div>
+  </form>
+</dialog>
+
+<dialog id="undoDialog" aria-labelledby="undoTitle">
+  <form method="dialog" id="undoForm">
+    <h2 id="undoTitle">Desfazer a revogação?</h2>
+    <p id="undoWho"></p>
+    <p class="hint">O certificado volta a valer na página pública. A revogação continua na auditoria.</p>
+    <div class="row"><button type="button" id="undoCancel">Cancelar</button><button type="submit" class="primary">Desfazer</button></div>
+  </form>
+</dialog>
+
+<script>
+const REASON_TEXT = { chargeback: 'Estorno do pagamento', academic_fraud: 'Fraude acadêmica', issuance_error: 'Erro de emissão' };
+const ERROR_TEXT = {
+  FORBIDDEN: 'Só o master da instituição revoga ou desfaz.',
+  REASON_INVALID: 'Motivo recusado: só estorno, fraude acadêmica ou erro de emissão (a inadimplência não é motivo).',
+  NOTE_TOO_LONG: 'A nota passa de 280 letras.',
+  ALREADY_REVOKED: 'Este certificado já foi revogado.',
+  NOT_REVOKED: 'Este certificado não está revogado.',
+  CERTIFICATE_NOT_FOUND: 'Certificado não encontrado.',
+};
+const $ = (id) => document.getElementById(id);
+const status = (text, err = false) => { $('status').textContent = text; $('status').className = 'status' + (err ? ' err' : ''); };
+const dateBr = (iso) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+let list = [];
+let current = null;
+
+async function api(method, body, query = '') {
+  const r = await fetch('admin.php' + query, { method, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', ...(body ? { body: JSON.stringify(body) } : {}) });
+  const json = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, json };
+}
+const errorOf = (res) => ERROR_TEXT[res.json?.error?.code] ?? `Erro ${res.status}.`;
+
+function cell(text, cls) { const td = document.createElement('td'); td.textContent = text; if (cls) td.className = cls; return td; }
+function button(text, onClick, cls) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; if (cls) b.className = cls; b.addEventListener('click', onClick); return b; }
+
+async function load() {
+  const f = new FormData($('filter'));
+  const q = new URLSearchParams({ q: f.get('q') ?? '', course: f.get('course') ?? '' });
+  const res = await api('GET', null, '?' + q);
+  if (!res.ok) return status(errorOf(res), true);
+  list = res.json.data.certificates;
+  const manage = res.json.data.canManage;
+  const rows = $('rows');
+  rows.replaceChildren();
+  for (const c of list) {
+    const tr = document.createElement('tr');
+    const codeTd = document.createElement('td');
+    const a = document.createElement('a');
+    a.href = 'verify.php?code=' + encodeURIComponent(c.code.replaceAll('-', ''));
+    a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<code></code>'; a.firstChild.textContent = c.code;
+    a.setAttribute('aria-label', `Página pública de ${c.code}`);
+    codeTd.append(a);
+    tr.append(codeTd, cell(c.studentName), cell(c.courseTitle));
+    tr.append(c.revokedAt ? cell(`Revogado em ${dateBr(c.revokedAt)} · ${REASON_TEXT[c.revokedReason] ?? c.revokedReason}`, 'revoked') : cell('Válido', 'valid'));
+    const act = document.createElement('td'); act.className = 'actions';
+    if (c.revokedAt) act.append(button('Desfazer', () => openUndo(c)));
+    else act.append(button('Revogar', () => openRevoke(c), 'danger'));
+    act.append(button('Ver como o aluno', () => showStudent(c)), button('Auditoria', () => showAudit(c)));
+    for (const b of act.querySelectorAll('button')) {
+      b.setAttribute('aria-label', `${b.textContent}: ${c.studentName}, ${c.code}`);
+      if (!manage && (b.textContent === 'Revogar' || b.textContent === 'Desfazer')) b.title = 'Só o master da instituição; o servidor recusa.';
+    }
+    tr.append(act);
+    rows.append(tr);
+  }
+  if (list.length === 0) { const tr = document.createElement('tr'); const td = cell('Nenhum certificado com essa busca.'); td.colSpan = 5; tr.append(td); rows.append(tr); }
+}
+
+function openRevoke(c) {
+  current = c;
+  $('revokeForm').reset();
+  $('revokeError').textContent = '';
+  $('revokeWho').textContent = `${c.studentName} · ${c.courseTitle} · ${c.code}`;
+  $('revokeDialog').showModal();
+  $('revokeCancel').focus();
+}
+function openUndo(c) {
+  current = c;
+  $('undoWho').textContent = `${c.studentName} · ${c.courseTitle} · ${c.code}`;
+  $('undoDialog').showModal();
+  $('undoCancel').focus();
+}
+$('revokeCancel').addEventListener('click', () => $('revokeDialog').close());
+$('undoCancel').addEventListener('click', () => $('undoDialog').close());
+$('revokeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData($('revokeForm'));
+  const res = await api('POST', { action: 'revoke', code: current.code, reason: f.get('reason'), note: f.get('note') || null });
+  if (!res.ok) { $('revokeError').textContent = errorOf(res); return; }
+  $('revokeDialog').close();
+  status(`Revogado: ${current.studentName} (${current.code}). A página pública já diz "Revogado em".`);
+  await load();
+});
+$('undoForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await api('POST', { action: 'unrevoke', code: current.code });
+  $('undoDialog').close();
+  if (!res.ok) return status(errorOf(res), true);
+  status(`Revogação desfeita: ${current.studentName} (${current.code}) volta a valer.`);
+  await load();
+});
+
+function showStudent(c) {
+  const s = c.student;
+  const side = $('side');
+  side.replaceChildren();
+  const h = document.createElement('h3'); h.textContent = `A Secretaria de ${c.studentName}`;
+  const p = document.createElement('p');
+  p.textContent = s.status === 'revoked' ? `${c.courseTitle}: revogado em ${dateBr(s.revokedOn + 'T00:00:00Z')}. O motivo não aparece para o aluno, e o link de compartilhar sai.` : `${c.courseTitle}: válido, com o link de compartilhar.`;
+  side.append(h, p);
+  if (s.share) { const a = document.createElement('a'); a.href = 'verify.php?code=' + c.code.replaceAll('-', ''); a.textContent = 'Compartilhar o certificado'; a.target = '_blank'; a.rel = 'noopener'; side.append(a); }
+  h.tabIndex = -1; h.focus();
+}
+async function showAudit(c) {
+  const res = await api('GET', null, '?audit=' + encodeURIComponent(c.code));
+  const side = $('side');
+  side.replaceChildren();
+  const h = document.createElement('h3'); h.textContent = `Auditoria de ${c.code}`;
+  side.append(h);
+  if (!res.ok) { const p = document.createElement('p'); p.textContent = errorOf(res); side.append(p); }
+  else if (res.json.data.audit.length === 0) { const p = document.createElement('p'); p.textContent = 'Nada ainda: o certificado nunca foi revogado.'; side.append(p); }
+  else {
+    const ol = document.createElement('ol'); ol.className = 'audit';
+    for (const a of res.json.data.audit) {
+      const li = document.createElement('li');
+      li.textContent = `${a.at} UTC · ${a.action === 'revoked' ? 'revogado' : 'desfeito'}${a.reason ? ' · ' + (REASON_TEXT[a.reason] ?? a.reason) : ''}${a.note ? ' · nota: ' + a.note : ''} · ${a.actor}`;
+      ol.append(li);
+    }
+    side.append(ol);
+  }
+  h.tabIndex = -1; h.focus();
+}
+
+$('start').addEventListener('click', async () => {
+  const res = await api('POST', { action: 'start' });
+  if (!res.ok) return alert(errorOf(res));
+  $('entrada').hidden = true; $('app').hidden = false;
+  $('role').value = 'tenant_admin';
+  await load();
+  status('Demo pronta: três certificados emitidos. Você é o master da instituição.');
+  $('role').focus();
+});
+$('role').addEventListener('change', async () => {
+  const res = await api('POST', { action: 'role', role: $('role').value });
+  if (!res.ok) return status(errorOf(res), true);
+  status(`Papel: ${$('role').selectedOptions[0].textContent}.`);
+  await load();
+});
+$('issue').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData($('issue'));
+  const res = await api('POST', { action: 'issue', name: f.get('name'), course: f.get('course') });
+  if (!res.ok) return status(errorOf(res), true);
+  status(`Emitido: ${res.json.data.certificate.studentName} (${res.json.data.certificate.code}).`);
+  await load();
+});
+$('filter').addEventListener('submit', (e) => { e.preventDefault(); load(); });
+$('nonpayment').addEventListener('click', async () => {
+  const first = list.find((c) => !c.revokedAt);
+  if (!first) return status('Nenhum certificado válido para testar.', true);
+  const res = await api('POST', { action: 'revoke', code: first.code, reason: 'nonpayment' });
+  status(res.ok ? 'O servidor aceitou: isso seria um erro.' : `Recusado (${res.json?.error?.code}): ${errorOf(res)}`, !res.ok);
+});
+api('GET').then((res) => { if (res.ok) { $('entrada').hidden = true; $('app').hidden = false; $('role').value = res.json.data.role; load(); } });
+</script>
+</body>
+</html>

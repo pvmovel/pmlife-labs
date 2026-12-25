@@ -1,0 +1,20 @@
+{
+  "description": "O master de outra instituição não revoga.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 2,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback"
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

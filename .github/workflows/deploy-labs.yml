@@ -488,6 +488,27 @@ jobs:
           esac
           missing=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$B/verify.php?code=ZZZZZZZZZZZZZZZZZZZZ") || true
           curl -sS -A "pmlife-labs-smoke" "$B/verify.php?code=ZZZZZZZZZZZZZZZZZZZZ" | grep -q 'Certificado não encontrado' && [ "$missing" = "404" ] && echo "ok  verificação: código inexistente -> 404 (env, banco e tabela no ar)" || { echo "::error::verificação de um código inexistente -> $missing (a tabela spike_certificates foi criada no banco do labs?)"; fail=1; }
+          # US98: revogação do certificado. A demo fica no ar com o HTML sem cache; o código PHP, os casos, o TypeScript, os
+          # scripts e a migration ficam bloqueados (403). O emissor do Open Badges responde sem banco; a verificação de um
+          # código que não existe prova o env, o banco e as tabelas spike_revocable_certificates e spike_revocation_audit
+          # (criadas à mão no phpMyAdmin): 404 com a página "não encontrado". O admin sem sessão responde 401.
+          check "/catalogo/spike-certificate-revocation-status/" 200
+          check "/spikes/spike-certificate-revocation-status/public/" 200
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-certificate-revocation-status/public/" | grep -q 'Revogação do certificado' && echo "ok  a demo da revogação tem o título" || { echo "::error::a demo da revogação sem o título"; fail=1; }
+          header "/spikes/spike-certificate-revocation-status/public/" "no-cache"
+          for path in php/bootstrap.php php/Revocation/CertificateStore.php src/revocation.ts cases/001-master-revoga-por-estorno.json scripts/verify.php migrations/mysql/001_create_spike_revocable_certificates.sql; do
+            check "/spikes/spike-certificate-revocation-status/${path}" 403
+          done
+          R="${LABS_URL}/spikes/spike-certificate-revocation-status/public"
+          rissuer=$(curl -sS -A "pmlife-labs-smoke" "$R/ob.php?type=issuer&tenant=1000") || true
+          case "$rissuer" in
+            '{"@context":"https://w3id.org/openbadges/v2","type":"Profile"'*) echo "ok  revogação: o Profile do emissor" ;;
+            *) echo "::error::revogação: o Profile do emissor veio ${rissuer:0:200}"; fail=1 ;;
+          esac
+          rmissing=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$R/verify.php?code=ZZZZZZZZZZZZZZZZZZZZ") || true
+          curl -sS -A "pmlife-labs-smoke" "$R/verify.php?code=ZZZZZZZZZZZZZZZZZZZZ" | grep -q 'Certificado não encontrado' && [ "$rmissing" = "404" ] && echo "ok  revogação: código inexistente -> 404 (env, banco e tabelas no ar)" || { echo "::error::revogação: código inexistente -> $rmissing (as tabelas spike_revocable_certificates e spike_revocation_audit foram criadas no banco do labs?)"; fail=1; }
+          radmin=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$R/admin.php") || true
+          [ "$radmin" = "401" ] && echo "ok  revogação: o admin sem sessão -> 401" || { echo "::error::revogação: o admin sem sessão -> $radmin"; fail=1; }
           # US52: portais pelo teclado (só front). O HTML sem cache, o bundle com hash e imutável, o código-fonte bloqueado.
           check "/catalogo/poc-hud-keyboard-list-navigation/" 200
           check "/pocs/poc-hud-keyboard-list-navigation/dist/" 200

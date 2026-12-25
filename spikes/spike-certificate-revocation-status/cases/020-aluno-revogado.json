@@ -1,0 +1,16 @@
+{
+  "description": "A Secretaria do aluno: revogado em <data>, sem o motivo e sem o link de compartilhar.",
+  "action": "student",
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": "2026-12-20 14:30:00",
+    "revokedReason": "chargeback"
+  },
+  "expect": {
+    "view": {
+      "status": "revoked",
+      "revokedOn": "2026-12-20",
+      "share": false
+    }
+  }
+}

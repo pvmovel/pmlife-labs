@@ -1,0 +1,20 @@
+{
+  "description": "O master da plataforma, com a instituição em foco, revoga.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "student",
+    "platform": true
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "issuance_error"
+  },
+  "expect": {
+    "problem": null
+  }
+}

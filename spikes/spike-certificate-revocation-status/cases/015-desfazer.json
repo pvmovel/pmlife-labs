@@ -1,0 +1,17 @@
+{
+  "description": "O master desfaz a revogação.",
+  "action": "unrevoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": "2026-12-20 14:30:00",
+    "revokedReason": "chargeback"
+  },
+  "expect": {
+    "problem": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "O tutor não desfaz.",
+  "action": "unrevoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tutor",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": "2026-12-20 14:30:00",
+    "revokedReason": "chargeback"
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

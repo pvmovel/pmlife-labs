@@ -1,0 +1,15 @@
+{
+  "description": "A Secretaria do aluno com o certificado válido: o link de compartilhar.",
+  "action": "student",
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "expect": {
+    "view": {
+      "status": "valid",
+      "share": true
+    }
+  }
+}

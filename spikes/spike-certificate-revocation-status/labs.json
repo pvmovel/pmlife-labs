@@ -1,0 +1,26 @@
+{
+  "title": "Revogação do certificado, com a verificação pública dizendo a verdade",
+  "summary": "A instituição revoga um certificado emitido por um de três motivos fixos (estorno do pagamento, fraude acadêmica ou erro de emissão), com uma nota opcional que fica só na auditoria, e pode desfazer. Na mesma hora, a página pública de verificação diz \"revogado em <data>\" e o Open Badges 2.0 responde \"revoked\": true, sem nunca mostrar o motivo.",
+  "problem": "Um certificado verificável que vale para sempre mente quando o pagamento é estornado ou a fraude é descoberta. Mas o motivo é dado pessoal sensível (LGPD), a revogação por inadimplência é proibida (Lei 9.870/1999, art. 6º), só quem responde pela instituição pode revogar, e dois admins ao mesmo tempo não podem gravar duas vezes.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 21 casos; a revogação, o desfazer e a corrida de dois admins no MySQL (o UPDATE condicional), com a auditoria; e os endpoints de verdade: a página pública e o Open Badges mudam na hora, o motivo nunca sai do admin, a inadimplência é recusada, o autor e o tutor recebem 403 e o master de outra instituição nem acha o certificado.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "TypeScript",
+    "Open Badges 2.0",
+    "LGPD",
+    "Auditoria",
+    "Custo zero"
+  ],
+  "roadmap": "US98",
+  "date": "2026-12-25",
+  "demos": [
+    {
+      "path": "public/",
+      "label": "Abrir a demo",
+      "note": "Comece a demo: uma escola fictícia emite três certificados. Busque pelo nome ou pelo código, revogue um com o motivo e abra a página pública e o JSON do Open Badges: dizem \"revogado\", sem o motivo. Troque o papel para tutor e veja a recusa; tente a inadimplência e veja a trava legal; desfaça e veja \"verificado\" de novo. Tudo funciona só pelo teclado. Os dados são fictícios e somem em 1 dia."
+    }
+  ],
+  "run": "node --no-warnings --test src/revocation.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                                # as mesmas regras em PHP, sem banco\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name spike-mysql -e MYSQL_ROOT_PASSWORD=rootpw -e MYSQL_DATABASE=spike \\\n  -e MYSQL_USER=spike -e MYSQL_PASSWORD=spikepw -p 127.0.0.1:13306:3306 mysql:5.7\nexport SPIKE_MYSQL_HOST=127.0.0.1 SPIKE_MYSQL_PORT=13306 SPIKE_MYSQL_DB=spike \\\n  SPIKE_MYSQL_USER=spike SPIKE_MYSQL_PASS=spikepw\nyarn verify\ndocker stop spike-mysql"
+}

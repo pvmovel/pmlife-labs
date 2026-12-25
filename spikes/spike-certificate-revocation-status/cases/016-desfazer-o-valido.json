@@ -1,0 +1,17 @@
+{
+  "description": "Desfazer o que não está revogado.",
+  "action": "unrevoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "expect": {
+    "problem": "NOT_REVOKED"
+  }
+}

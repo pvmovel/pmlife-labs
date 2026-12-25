@@ -1,0 +1,21 @@
+{
+  "description": "A fraude acadêmica, com a nota que fica só na auditoria.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "academic_fraud",
+    "note": "Plágio confirmado pela coordenação."
+  },
+  "expect": {
+    "problem": null
+  }
+}

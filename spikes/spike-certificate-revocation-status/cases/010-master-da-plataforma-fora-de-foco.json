@@ -1,0 +1,20 @@
+{
+  "description": "O master da plataforma com outra instituição em foco não revoga.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 2,
+    "tenantRole": "student",
+    "platform": true
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "issuance_error"
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

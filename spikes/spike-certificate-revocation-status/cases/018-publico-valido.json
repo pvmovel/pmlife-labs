@@ -1,0 +1,14 @@
+{
+  "description": "A página pública do certificado válido.",
+  "action": "public",
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "expect": {
+    "view": {
+      "status": "valid"
+    }
+  }
+}

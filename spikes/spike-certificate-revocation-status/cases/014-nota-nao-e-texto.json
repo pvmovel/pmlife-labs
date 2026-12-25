@@ -1,0 +1,21 @@
+{
+  "description": "A nota que não é texto.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": null,
+    "revokedReason": null
+  },
+  "input": {
+    "reason": "chargeback",
+    "note": 42
+  },
+  "expect": {
+    "problem": "NOTE_INVALID"
+  }
+}

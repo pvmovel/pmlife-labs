@@ -1,0 +1,20 @@
+{
+  "description": "Revogar o que já está revogado.",
+  "action": "revoke",
+  "actor": {
+    "tenant": 1,
+    "tenantRole": "tenant_admin",
+    "platform": false
+  },
+  "certificate": {
+    "tenant": 1,
+    "revokedAt": "2026-12-20 14:30:00",
+    "revokedReason": "chargeback"
+  },
+  "input": {
+    "reason": "academic_fraud"
+  },
+  "expect": {
+    "problem": "ALREADY_REVOKED"
+  }
+}

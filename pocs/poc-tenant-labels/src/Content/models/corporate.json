@@ -1,0 +1,32 @@
+{
+  "kind": "headquarters",
+  "titleKey": "hq.title",
+  "labels": {
+    "course": {
+      "oneKey": "labels.course.one",
+      "otherKey": "labels.course.other",
+      "gender": "m"
+    },
+    "phase": {
+      "oneKey": "labels.phase.one",
+      "otherKey": "labels.phase.other",
+      "gender": "m"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "hq.title": "Empresa de exemplo",
+      "labels.course.one": "treinamento",
+      "labels.course.other": "treinamentos",
+      "labels.phase.one": "módulo",
+      "labels.phase.other": "módulos"
+    },
+    "en-US": {
+      "hq.title": "Sample Company",
+      "labels.course.one": "training",
+      "labels.course.other": "trainings",
+      "labels.phase.one": "module",
+      "labels.phase.other": "modules"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "back": "← Voltar ao portfólio",
+    "eyebrow": "PoC · US97",
+    "title": "Os nomes da instituição",
+    "intro": "Cada instituição chama o curso e a fase com o jargão dela. Escolha um modelo, mude os nomes no editor e veja os textos do aluno concordarem em gênero e número.",
+    "models": {
+      "label": "Modelo",
+      "default": "Padrão",
+      "university": "Universidade",
+      "prep": "Preparatório",
+      "corporate": "Corporativo",
+      "current": "Modelo: {name}. {course} e {phase}.",
+      "custom": "Rascunho do editor: {course} e {phase}."
+    },
+    "language": "English",
+    "languageLabel": "Trocar o idioma para o inglês (tecla L)",
+    "keys": "Números 1 a 4: começar de um modelo · L: idioma. As teclas não valem enquanto se digita.",
+    "preview": {
+      "title": "O que o aluno vê",
+      "groups": {
+        "goals": "Metas",
+        "keys": "Ajuda (H)",
+        "portal": "Portais",
+        "enrollment": "Matrículas",
+        "room": "Salas",
+        "cohort": "Turma",
+        "certificate": "Secretaria"
+      },
+      "stale": "O rascunho tem problemas: a amostra continua com os últimos nomes válidos."
+    },
+    "editor": {
+      "title": "Editor dos nomes",
+      "start": "Começar de um modelo",
+      "apply": "Começar",
+      "roles": {
+        "course": "Curso",
+        "phase": "Fase"
+      },
+      "ptOne": "Singular (pt)",
+      "ptOther": "Plural (pt)",
+      "enOne": "Singular (en)",
+      "enOther": "Plural (en)",
+      "gender": "Gênero em português",
+      "m": "masculino (o)",
+      "f": "feminino (a)",
+      "hint": "Deixe os quatro nomes de um nível em branco para usar o padrão (curso e fase).",
+      "ok": "Sem problemas: pronto para publicar.",
+      "problems": "Problemas ({count})",
+      "json": "O campo labels do documento da sede"
+    },
+    "problems": {
+      "FIELD_TYPE": "o campo não está no formato certo",
+      "LABEL_ROLE_UNKNOWN": "este nível não pode ser renomeado",
+      "FIELD_REQUIRED": "falta este campo",
+      "FIELD_NOT_ALLOWED": "campo a mais",
+      "LABEL_GENDER_INVALID": "o gênero é m ou f",
+      "TEXT_KEY_MISSING": "falta o nome neste idioma",
+      "LABEL_TOO_LONG": "o nome passa de 24 caracteres"
+    }
+  },
+  "labels": {
+    "course": {
+      "one": "curso",
+      "other": "cursos",
+      "gender": "m"
+    },
+    "phase": {
+      "one": "fase",
+      "other": "fases",
+      "gender": "f"
+    }
+  },
+  "sample": {
+    "goals": {
+      "title": "Metas {@phase:do|da} {@phase}",
+      "phaseDone": "{@Phase} {@phase:concluído|concluída}: todas as missões feitas.",
+      "noGoals": "{@phase:Este|Esta} {@phase} não tem metas do autor. O HUD sugere a próxima missão aberta, e o prédio dela ganha o marcador."
+    },
+    "keys": {
+      "goals": "metas {@phase:do|da} {@phase} (n{@phases:os|as} {@phases})",
+      "back": "voltar uma cidade: d{@phase:o|a} {@phase} para a cidade d{@course:o|a} {@course}, e dela para a sede",
+      "chat": "abrir o chat da turma (na cidade d{@course:o|a} {@course} e n{@phases:os|as} {@phases})"
+    },
+    "portal": {
+      "courses": "Portal d{@courses:os|as} {@courses}",
+      "phases": "Portal d{@phases:os|as} {@phases}",
+      "coursesIntro": "Escolha {@course:um|uma} {@course} para ir à cidade {@course:dele|dela}.",
+      "phasesIntro": "Escolha {@phase:um|uma} {@phase} para ir à cidade {@phase:dele|dela}.",
+      "loading": "Carregando {@courses:os|as} {@courses}…",
+      "error": "Não foi possível carregar {@courses:os|as} {@courses}.",
+      "empty": "{@course:Nenhum|Nenhuma} {@course} disponível.",
+      "phaseCount": "{@Phases}: {count}",
+      "toCourse": "Voltar à cidade d{@course:o|a} {@course}"
+    },
+    "enrollment": {
+      "intro": "Matricule-se {@course:num|numa} {@course} da sua instituição. {@courses:Os|As} {@courses} em que você está matriculado aparecem no Portal d{@courses:os|as} {@courses}.",
+      "visitor": "Como visitante, você já estuda {@courses:os|as} {@courses} abaixo neste navegador. Entre na sua conta para se matricular n{@courses:os|as} {@courses} da sua instituição.",
+      "done": "Matrícula feita: {@course:o|a} {@course} já está no Portal d{@courses:os|as} {@courses}.",
+      "noCourses": "Sua instituição ainda não tem {@courses}; a administração cria {@courses:os|as} {@courses} e {@phases:os|as} {@phases}.",
+      "syncNotEnrolled": "Matricule-se n{@course:este|esta} {@course} no prédio de Matrículas da sede para salvar {count} da fila na sua conta."
+    },
+    "room": {
+      "quizNotFound": "Este quiz não está disponível n{@course:este|esta} {@course}.",
+      "quizNotEnrolled": "Matricule-se n{@course:o|a} {@course} para fazer o quiz que vale a missão.",
+      "codeInvalid": "Este exercício não está no formato certo. Avise quem cuida d{@course:o|a} {@course}.",
+      "aiNotice": "Resposta gerada por IA a partir do material d{@course:o|a} {@course}. Pode conter erros: confira nas fontes abaixo."
+    },
+    "cohort": {
+      "avatar": "A turma vê o seu avatar na cidade d{@course:o|a} {@course} e n{@phases:os|as} {@phases}.",
+      "chatOff": "O chat d{@course:este|esta} {@course} está desligado pela instituição.",
+      "privateOff": "O privado está desligado n{@course:este|esta} {@course}.",
+      "notInCity": "O chat funciona dentro da cidade d{@course:o|a} {@course} e d{@phases:os|as} {@phases}."
+    },
+    "certificate": {
+      "intro": "Suas conquistas n{@course:o|a} {@course} {course}.",
+      "noBadges": "{@course:Este|Esta} {@course} ainda não tem medalhas.",
+      "visitor": "Entre na sua conta para receber o certificado ao concluir {@course:o|a} {@course}.",
+      "notCompleted": "O certificado sai quando {@phases:todos|todas} {@phases:os|as} {@phases} d{@course:o|a} {@course} estiverem {@phases:concluídos|concluídas}.",
+      "notOffered": "{@course:Este|Esta} {@course} não emite certificado na sua instituição."
+    }
+  }
+}

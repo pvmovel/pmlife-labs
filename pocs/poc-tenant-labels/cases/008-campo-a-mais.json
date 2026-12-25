@@ -1,0 +1,35 @@
+{
+  "name": "Um campo a mais no nível, e a chave que não é texto",
+  "labels": {
+    "course": {
+      "oneKey": "c1",
+      "otherKey": 2,
+      "gender": "f",
+      "icon": "x"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "c1": "disciplina",
+      "c2": "disciplinas",
+      "p1": "aula",
+      "p2": "aulas"
+    },
+    "en-US": {
+      "c1": "subject",
+      "c2": "subjects",
+      "p1": "lesson",
+      "p2": "lessons"
+    }
+  },
+  "problems": [
+    {
+      "code": "FIELD_NOT_ALLOWED",
+      "path": "/labels/course/icon"
+    },
+    {
+      "code": "FIELD_TYPE",
+      "path": "/labels/course/otherKey"
+    }
+  ]
+}

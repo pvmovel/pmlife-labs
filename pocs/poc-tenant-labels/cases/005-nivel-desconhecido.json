@@ -1,0 +1,30 @@
+{
+  "name": "Um nível que não pode ser renomeado (a área entra com o Programa)",
+  "labels": {
+    "area": {
+      "oneKey": "c1",
+      "otherKey": "c2",
+      "gender": "f"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "c1": "disciplina",
+      "c2": "disciplinas",
+      "p1": "aula",
+      "p2": "aulas"
+    },
+    "en-US": {
+      "c1": "subject",
+      "c2": "subjects",
+      "p1": "lesson",
+      "p2": "lessons"
+    }
+  },
+  "problems": [
+    {
+      "code": "LABEL_ROLE_UNKNOWN",
+      "path": "/labels/area"
+    }
+  ]
+}

@@ -643,6 +643,17 @@ jobs:
           [ -n "$GT_JS" ] && header "/pocs/poc-guided-tour-npc/dist/${GT_JS}" "immutable" || { echo "::error::não achei o bundle com hash do tour guiado"; fail=1; }
           GT_3D=$(curl -sS -A "pmlife-labs-smoke" "${GT_BASE}/${GT_JS}" | grep -o 'WorldCanvas-[A-Za-z0-9_-]*\.js' | head -1)
           [ -n "$GT_3D" ] && header "/pocs/poc-guided-tour-npc/dist/assets/${GT_3D}" "immutable" || { echo "::error::o bundle do tour guiado não referencia o pedaço do mundo 3D (WorldCanvas-<hash>.js)"; fail=1; }
+          # US97: os nomes da instituição para o curso e a fase (só front, sem pedaço sob demanda). O HTML sem cache; o
+          # bundle com hash e imutável; o código-fonte, os modelos e os casos bloqueados.
+          check "/catalogo/poc-tenant-labels/" 200
+          check "/pocs/poc-tenant-labels/dist/" 200
+          header "/pocs/poc-tenant-labels/dist/" "no-cache"
+          check "/pocs/poc-tenant-labels/src/Domain/Labels.ts" 403
+          check "/pocs/poc-tenant-labels/src/Content/models/university.json" 403
+          check "/pocs/poc-tenant-labels/cases/001-sem-o-campo.json" 403
+          TL_BASE="${LABS_URL}/pocs/poc-tenant-labels/dist"
+          TL_JS=$(curl -sS -A "pmlife-labs-smoke" "${TL_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$TL_JS" ] && header "/pocs/poc-tenant-labels/dist/${TL_JS}" "immutable" || { echo "::error::não achei o bundle com hash dos nomes da instituição"; fail=1; }
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

@@ -1,0 +1,18 @@
+{
+  "name": "Sem o campo labels, valem os nomes padrão, sem problema",
+  "texts": {
+    "pt-BR": {
+      "c1": "disciplina",
+      "c2": "disciplinas",
+      "p1": "aula",
+      "p2": "aulas"
+    },
+    "en-US": {
+      "c1": "subject",
+      "c2": "subjects",
+      "p1": "lesson",
+      "p2": "lessons"
+    }
+  },
+  "problems": []
+}

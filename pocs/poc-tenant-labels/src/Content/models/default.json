@@ -1,0 +1,12 @@
+{
+  "kind": "headquarters",
+  "titleKey": "hq.title",
+  "texts": {
+    "pt-BR": {
+      "hq.title": "Sede padrão"
+    },
+    "en-US": {
+      "hq.title": "Default headquarters"
+    }
+  }
+}

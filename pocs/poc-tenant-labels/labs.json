@@ -1,0 +1,29 @@
+{
+  "title": "Os nomes da instituição: o curso e a fase no jargão de cada escola, com a concordância do português",
+  "summary": "Cada instituição chama o curso e a fase do seu jeito: a universidade diz disciplina e aula, o preparatório diz matéria e bloco, e a empresa diz treinamento e módulo. Os nomes ficam no documento da sede, em português e inglês, e os textos do aluno trazem marcadores que concordam em gênero e número: \"Portal dos cursos\" vira \"Portal das disciplinas\", e \"Fase concluída\" vira \"Bloco concluído\". Os números 1 a 4 trocam o modelo, o L troca o idioma, e o editor muda os nomes ao vivo, com os problemas apontados no campo.",
+  "problem": "Uma plataforma que atende a universidade, o preparatório de concursos e a empresa não pode falar \"curso\" e \"fase\" para todos. O português concorda o artigo e o adjetivo com o nome: trocar só a palavra quebra a frase (\"Portal dos disciplinas\", \"Aula concluído\"). Havia mais de 30 textos do aluno com curso ou fase, nos dois idiomas, e a troca não podia exigir que cada tela soubesse da instituição, nem mudar uma vírgula do texto de quem não renomeia nada.",
+  "result": "Os nomes são um campo opcional do documento da sede: o singular, o plural (pelas chaves dos textos, nos dois idiomas) e o gênero em português. Um validador em TypeScript puro aponta cada problema com o código e o caminho (por exemplo TEXT_KEY_MISSING em /texts/en-US/labels.phase.other), em 11 casos que valem para o TypeScript e o PHP. Os textos da interface trazem marcadores ({@course}, {@Phases}, {@course:do|da}), e uma função pura os troca, com a forma certa para o masculino ou o feminino. Os componentes continuam pedindo a chave do texto: um provider troca os marcadores pelos nomes que a porta devolve. Os testes conferem os 33 textos nos 4 modelos e nos 2 idiomas (nenhum marcador sobra, nenhum \"curso\" escapa) e provam que o modelo padrão repete o texto de hoje do produto, palavra por palavra. Um e2e no Chrome prova tudo pelo teclado, pelo clique, pelo toque e num celular de 390 px.",
+  "tags": [
+    "i18n",
+    "Multi-tenant",
+    "Concordância",
+    "Validação de domínio",
+    "Clean Architecture",
+    "React",
+    "Acessibilidade",
+    "Teclado",
+    "Touch",
+    "Vitest",
+    "Puppeteer"
+  ],
+  "roadmap": "US97",
+  "date": "2026-12-25",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Os números 1 a 4 trocam o modelo (padrão, universidade, preparatório e corporativo), e o L troca o idioma; os botões fazem o mesmo pelo clique e pelo toque. No editor, mude um nome ou o gênero e veja a amostra concordar; apague um nome para ver o problema com o caminho. As instituições são inventadas."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # fronteiras + tsc + testes + e2e no Chrome headless (teclado, clique, toque, celular)\nyarn dev      # demo em http://localhost:5173"
+}

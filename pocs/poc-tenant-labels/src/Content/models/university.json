@@ -1,0 +1,32 @@
+{
+  "kind": "headquarters",
+  "titleKey": "hq.title",
+  "labels": {
+    "course": {
+      "oneKey": "labels.course.one",
+      "otherKey": "labels.course.other",
+      "gender": "f"
+    },
+    "phase": {
+      "oneKey": "labels.phase.one",
+      "otherKey": "labels.phase.other",
+      "gender": "f"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "hq.title": "Universidade de exemplo",
+      "labels.course.one": "disciplina",
+      "labels.course.other": "disciplinas",
+      "labels.phase.one": "aula",
+      "labels.phase.other": "aulas"
+    },
+    "en-US": {
+      "hq.title": "Sample University",
+      "labels.course.one": "subject",
+      "labels.course.other": "subjects",
+      "labels.phase.one": "lesson",
+      "labels.phase.other": "lessons"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "ui": {
+    "back": "← Back to the portfolio",
+    "eyebrow": "PoC · US97",
+    "title": "The institution's names",
+    "intro": "Each institution calls the course and the phase with its own jargon. Pick a model, change the names in the editor and watch the student texts agree in gender and number.",
+    "models": {
+      "label": "Model",
+      "default": "Default",
+      "university": "University",
+      "prep": "Exam prep",
+      "corporate": "Corporate",
+      "current": "Model: {name}. {course} and {phase}.",
+      "custom": "Editor draft: {course} and {phase}."
+    },
+    "language": "Português",
+    "languageLabel": "Switch the language to Portuguese (L key)",
+    "keys": "Numbers 1 to 4: start from a model · L: language. Keys do nothing while typing.",
+    "preview": {
+      "title": "What the student sees",
+      "groups": {
+        "goals": "Goals",
+        "keys": "Help (H)",
+        "portal": "Portals",
+        "enrollment": "Enrollment",
+        "room": "Rooms",
+        "cohort": "Cohort",
+        "certificate": "Registrar"
+      },
+      "stale": "The draft has problems: the sample keeps the last valid names."
+    },
+    "editor": {
+      "title": "Names editor",
+      "start": "Start from a model",
+      "apply": "Start",
+      "roles": {
+        "course": "Course",
+        "phase": "Phase"
+      },
+      "ptOne": "Singular (pt)",
+      "ptOther": "Plural (pt)",
+      "enOne": "Singular (en)",
+      "enOther": "Plural (en)",
+      "gender": "Gender in Portuguese",
+      "m": "masculine (o)",
+      "f": "feminine (a)",
+      "hint": "Leave all four names of a level blank to use the default (course and phase).",
+      "ok": "No problems: ready to publish.",
+      "problems": "Problems ({count})",
+      "json": "The labels field of the headquarters document"
+    },
+    "problems": {
+      "FIELD_TYPE": "the field is not in the right format",
+      "LABEL_ROLE_UNKNOWN": "this level cannot be renamed",
+      "FIELD_REQUIRED": "this field is missing",
+      "FIELD_NOT_ALLOWED": "extra field",
+      "LABEL_GENDER_INVALID": "the gender is m or f",
+      "TEXT_KEY_MISSING": "the name is missing in this language",
+      "LABEL_TOO_LONG": "the name is longer than 24 characters"
+    }
+  },
+  "labels": {
+    "course": {
+      "one": "course",
+      "other": "courses",
+      "gender": "m"
+    },
+    "phase": {
+      "one": "phase",
+      "other": "phases",
+      "gender": "f"
+    }
+  },
+  "sample": {
+    "goals": {
+      "title": "{@Phase} goals",
+      "phaseDone": "{@Phase} complete: every quest is done.",
+      "noGoals": "This {@phase} has no author goals. The HUD suggests the next open quest, and its building gets the marker."
+    },
+    "keys": {
+      "goals": "{@phase} goals (in {@phases})",
+      "back": "go back one city: from the {@phase} to the {@course} city, and from there to headquarters",
+      "chat": "open the cohort chat (in the {@course} city and {@phases})"
+    },
+    "portal": {
+      "courses": "{@Courses} portal",
+      "phases": "{@Phases} portal",
+      "coursesIntro": "Choose one of the {@courses} to go to its city.",
+      "phasesIntro": "Choose one of the {@phases} to go to its city.",
+      "loading": "Loading the {@courses}…",
+      "error": "Could not load the {@courses}.",
+      "empty": "No {@courses} available.",
+      "phaseCount": "{@Phases}: {count}",
+      "toCourse": "Back to the {@course} city"
+    },
+    "enrollment": {
+      "intro": "Enroll in one of your institution's {@courses}. The {@courses} you are enrolled in show up in the {@Courses} portal.",
+      "visitor": "As a visitor, you already study the {@courses} below in this browser. Sign in to your account to enroll in your institution's {@courses}.",
+      "done": "Enrolled: the {@course} is now in the {@Courses} portal.",
+      "noCourses": "Your institution has no {@courses} yet; the administration creates the {@courses} and {@phases}.",
+      "syncNotEnrolled": "Enroll in this {@course} at the Enrollment building in the headquarters to save {count} queued to your account."
+    },
+    "room": {
+      "quizNotFound": "This quiz is not available in this {@course}.",
+      "quizNotEnrolled": "Enroll in the {@course} to take the quiz that counts for the mission.",
+      "codeInvalid": "This exercise is not in the right format. Let the {@course} team know.",
+      "aiNotice": "AI-generated answer based on the {@course} material. It may contain mistakes: check the sources below."
+    },
+    "cohort": {
+      "avatar": "Your class sees your avatar in the {@course} city and in the {@phases}.",
+      "chatOff": "This {@course}'s chat is turned off by the institution.",
+      "privateOff": "Private messages are off in this {@course}.",
+      "notInCity": "The chat works inside the {@course} city and the {@phases}."
+    },
+    "certificate": {
+      "intro": "Your achievements in the {@course} {course}.",
+      "noBadges": "This {@course} has no badges yet.",
+      "visitor": "Sign in to receive the certificate when you complete the {@course}.",
+      "notCompleted": "The certificate is issued when all {@phases} of the {@course} are completed.",
+      "notOffered": "This {@course} does not issue a certificate at your institution."
+    }
+  }
+}

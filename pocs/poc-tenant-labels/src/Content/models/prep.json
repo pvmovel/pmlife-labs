@@ -1,0 +1,32 @@
+{
+  "kind": "headquarters",
+  "titleKey": "hq.title",
+  "labels": {
+    "course": {
+      "oneKey": "labels.course.one",
+      "otherKey": "labels.course.other",
+      "gender": "f"
+    },
+    "phase": {
+      "oneKey": "labels.phase.one",
+      "otherKey": "labels.phase.other",
+      "gender": "m"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "hq.title": "Preparatório de exemplo",
+      "labels.course.one": "matéria",
+      "labels.course.other": "matérias",
+      "labels.phase.one": "bloco",
+      "labels.phase.other": "blocos"
+    },
+    "en-US": {
+      "hq.title": "Sample Exam Prep",
+      "labels.course.one": "subject",
+      "labels.course.other": "subjects",
+      "labels.phase.one": "block",
+      "labels.phase.other": "blocks"
+    }
+  }
+}

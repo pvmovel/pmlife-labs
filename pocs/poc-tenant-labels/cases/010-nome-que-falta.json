@@ -1,0 +1,38 @@
+{
+  "name": "O nome que falta no inglês e o que está em branco no português",
+  "labels": {
+    "course": {
+      "oneKey": "c1",
+      "otherKey": "c2",
+      "gender": "f"
+    },
+    "phase": {
+      "oneKey": "p1",
+      "otherKey": "p2",
+      "gender": "f"
+    }
+  },
+  "texts": {
+    "pt-BR": {
+      "c1": "disciplina",
+      "c2": "disciplinas",
+      "p1": "aula",
+      "p2": "  "
+    },
+    "en-US": {
+      "c2": "subjects",
+      "p1": "lesson",
+      "p2": "lessons"
+    }
+  },
+  "problems": [
+    {
+      "code": "TEXT_KEY_MISSING",
+      "path": "/texts/en-US/c1"
+    },
+    {
+      "code": "TEXT_KEY_MISSING",
+      "path": "/texts/pt-BR/p2"
+    }
+  ]
+}

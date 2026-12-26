@@ -699,6 +699,22 @@ jobs:
             *) echo "::error::engajamento: a resposta do master veio ${EG_MASTER:0:200}"; fail=1 ;;
           esac
           check "/pocs/poc-admin-engagement-dashboard/public/api/engagement.php?role=student" 403
+          # US99: o simulado avançado. A demo, o gabarito e as regras bloqueados (403), e a lista da API sem o gabarito.
+          check "/catalogo/poc-exam-runner-proctoring-signals/" 200
+          check "/pocs/poc-exam-runner-proctoring-signals/dist/" 200
+          header "/pocs/poc-exam-runner-proctoring-signals/dist/" "no-cache"
+          for path in src/Domain/Exam.ts php/Exam.php php/exams.json php/ExamService.php cases/001-o-tempo-total-envia-sozinho.json migrations/mysql/001_create_poc_exam.sql scripts/verify.php; do
+            check "/pocs/poc-exam-runner-proctoring-signals/${path}" 403
+          done
+          EX_BASE="${LABS_URL}/pocs/poc-exam-runner-proctoring-signals"
+          EX_JS=$(curl -sS -A "pmlife-labs-smoke" "${EX_BASE}/dist/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$EX_JS" ] && header "/pocs/poc-exam-runner-proctoring-signals/dist/${EX_JS}" "immutable" || { echo "::error::não achei o bundle com hash do simulado"; fail=1; }
+          EX_LIST=$(curl -sS -A "pmlife-labs-smoke" "${EX_BASE}/public/api/exam.php") || true
+          case "$EX_LIST" in
+            *'"key"'*|*'"rationale"'*) echo "::error::simulado: a lista da API leva o gabarito"; fail=1 ;;
+            '{"exams":[{"id":"prova-dev"'*) echo "ok  simulado: a lista dos simulados, sem o gabarito" ;;
+            *) echo "::error::simulado: a lista veio ${EX_LIST:0:200}"; fail=1 ;;
+          esac
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

@@ -1,0 +1,51 @@
+{
+  "kind": "grade",
+  "description": "A nota: a múltipla compara os conjuntos (a ordem e a repetição não importam); 3 de 4 passa nos 70%.",
+  "passPercent": 70,
+  "keys": [
+    {
+      "id": "q1",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q2",
+      "kind": "multiple",
+      "key": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "q3",
+      "kind": "single",
+      "key": "b"
+    },
+    {
+      "id": "q4",
+      "kind": "multiple",
+      "key": [
+        "b"
+      ]
+    }
+  ],
+  "answers": [
+    "a",
+    [
+      "c",
+      "a"
+    ],
+    "c",
+    [
+      "b",
+      "b"
+    ]
+  ],
+  "expect": {
+    "correct": 3,
+    "total": 4,
+    "score": 75,
+    "passed": true,
+    "rooms": []
+  }
+}

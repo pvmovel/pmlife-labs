@@ -1,0 +1,59 @@
+{
+  "kind": "run",
+  "description": "Podendo voltar, o tempo da questão é a soma das visitas a ela.",
+  "config": {
+    "perQuestionSeconds": 60
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 20,
+      "op": "goTo",
+      "index": 1
+    },
+    {
+      "at": 50,
+      "op": "goTo",
+      "index": 0
+    },
+    {
+      "at": 70,
+      "op": "view",
+      "expect": {
+        "view": {
+          "current": 0,
+          "remainingQuestion": 20
+        }
+      }
+    },
+    {
+      "at": 111,
+      "op": "view",
+      "expect": {
+        "view": {
+          "current": 1,
+          "remainingQuestion": 9,
+          "slots": [
+            "closed",
+            "open"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "spent": [
+      60,
+      30
+    ],
+    "closed": [
+      "time",
+      null
+    ]
+  }
+}

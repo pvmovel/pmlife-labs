@@ -1,0 +1,44 @@
+{
+  "kind": "run",
+  "description": "A questão fechada pelo tempo não reabre, mesmo podendo voltar, e a resposta a ela é atrasada.",
+  "config": {
+    "perQuestionSeconds": 60
+  },
+  "questions": 3,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 61,
+      "op": "view"
+    },
+    {
+      "at": 70,
+      "op": "goTo",
+      "index": 0,
+      "expect": {
+        "error": "QUESTION_CLOSED"
+      }
+    },
+    {
+      "at": 70,
+      "op": "answer",
+      "index": 0,
+      "value": "a",
+      "expect": {
+        "error": "QUESTION_TIME_UP"
+      }
+    }
+  ],
+  "final": {
+    "lateAnswers": 1,
+    "answers": [
+      null,
+      null,
+      null
+    ]
+  }
+}

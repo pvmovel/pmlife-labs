@@ -1,0 +1,24 @@
+{
+  "kind": "config",
+  "description": "Os minutos viram segundos; zero, negativo ou fração valem como sem limite, e o modo desconhecido é a prova.",
+  "raw": {
+    "mode": "livre",
+    "totalMinutes": 30,
+    "perQuestionSeconds": 0,
+    "maxPauses": -1,
+    "maxPauseMinutes": 2.5,
+    "allowPause": true
+  },
+  "expect": {
+    "allowBack": true,
+    "allowEdit": true,
+    "allowPause": true,
+    "maxPauses": 2,
+    "maxPauseSeconds": 600,
+    "totalSeconds": 1800,
+    "perQuestionSeconds": null,
+    "mode": "exam",
+    "blockCopy": false,
+    "passPercent": 70
+  }
+}

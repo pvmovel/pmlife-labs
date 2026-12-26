@@ -1,0 +1,51 @@
+{
+  "kind": "run",
+  "description": "Gherkin \"Tempo total\": quando o tempo total acaba, a prova é enviada sozinha no instante do prazo, com as respostas guardadas.",
+  "config": {
+    "totalMinutes": 10
+  },
+  "questions": 3,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 100,
+      "op": "answer",
+      "index": 0,
+      "value": "a"
+    },
+    {
+      "at": 120,
+      "op": "goTo",
+      "index": 1
+    },
+    {
+      "at": 200,
+      "op": "answer",
+      "index": 1,
+      "value": "b"
+    },
+    {
+      "at": 600,
+      "op": "view",
+      "expect": {
+        "view": {
+          "status": "submitted",
+          "remainingTotal": 0
+        }
+      }
+    }
+  ],
+  "final": {
+    "submittedAt": 600,
+    "autoSubmitted": true,
+    "answers": [
+      "a",
+      "b",
+      null
+    ]
+  }
+}

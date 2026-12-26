@@ -1,0 +1,32 @@
+{
+  "kind": "run",
+  "description": "Quando a última questão aberta esgota o tempo, a prova é enviada sozinha.",
+  "config": {
+    "perQuestionSeconds": 30
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 100,
+      "op": "view",
+      "expect": {
+        "view": {
+          "status": "submitted"
+        }
+      }
+    }
+  ],
+  "final": {
+    "submittedAt": 60,
+    "autoSubmitted": true,
+    "closed": [
+      "time",
+      "time"
+    ]
+  }
+}

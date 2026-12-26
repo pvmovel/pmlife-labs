@@ -1,0 +1,705 @@
+{
+  "$comment": "O banco de questões da demo: fica só no servidor (a pasta php/ é 403 na web). O navegador recebe as questões embaralhadas pela semente, sem o gabarito (key) nem a justificativa; no modo estudo, a resposta certa de cada questão só depois de respondida.",
+  "exams": [
+    {
+      "id": "prova-dev",
+      "title": {
+        "pt-BR": "Simulado: Git, SQL e Docker",
+        "en-US": "Mock exam: Git, SQL and Docker"
+      },
+      "passPercent": 70,
+      "exam": {
+        "mode": "exam",
+        "totalMinutes": 8,
+        "perQuestionSeconds": 90,
+        "allowBack": true,
+        "allowEdit": true,
+        "allowPause": true,
+        "maxPauses": 2,
+        "maxPauseMinutes": 2
+      },
+      "questions": [
+        {
+          "id": "git-commit",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual comando grava no histórico local as mudanças que estão no stage?",
+            "en-US": "Which command records the staged changes in the local history?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "git commit",
+                "en-US": "git commit"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "git push",
+                "en-US": "git push"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "git fetch",
+                "en-US": "git fetch"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "git clone",
+                "en-US": "git clone"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O commit grava o que está no stage no histórico local; o push só envia ao remoto.",
+            "en-US": "Commit records what is staged in the local history; push only sends it to the remote."
+          },
+          "roomRef": {
+            "phaseId": "fase-git",
+            "building": "git"
+          }
+        },
+        {
+          "id": "git-branch",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Para começar uma demanda a partir da main atualizada do remoto, o que se faz primeiro?",
+            "en-US": "To start a task from the up-to-date remote main, what do you do first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "git fetch origin",
+                "en-US": "git fetch origin"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "git reset --hard",
+                "en-US": "git reset --hard"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "git stash pop",
+                "en-US": "git stash pop"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "git tag",
+                "en-US": "git tag"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O fetch traz o que há de novo no remoto; a branch nova sai de origin/main.",
+            "en-US": "Fetch brings what is new on the remote; the new branch starts from origin/main."
+          },
+          "roomRef": {
+            "phaseId": "fase-git",
+            "building": "git"
+          }
+        },
+        {
+          "id": "sql-where",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual cláusula filtra as linhas antes do agrupamento?",
+            "en-US": "Which clause filters rows before grouping?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "WHERE",
+                "en-US": "WHERE"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "HAVING",
+                "en-US": "HAVING"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "ORDER BY",
+                "en-US": "ORDER BY"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "LIMIT",
+                "en-US": "LIMIT"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O WHERE filtra as linhas; o HAVING filtra os grupos, depois do GROUP BY.",
+            "en-US": "WHERE filters rows; HAVING filters groups, after GROUP BY."
+          },
+          "roomRef": {
+            "phaseId": "fase-sql",
+            "building": "sql"
+          }
+        },
+        {
+          "id": "sql-join",
+          "kind": "multiple",
+          "prompt": {
+            "pt-BR": "Quais juntam linhas de duas tabelas? (marque todas)",
+            "en-US": "Which ones join rows from two tables? (select all)"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "INNER JOIN",
+                "en-US": "INNER JOIN"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "LEFT JOIN",
+                "en-US": "LEFT JOIN"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "GROUP BY",
+                "en-US": "GROUP BY"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "DISTINCT",
+                "en-US": "DISTINCT"
+              }
+            }
+          ],
+          "key": [
+            "a",
+            "b"
+          ],
+          "rationale": {
+            "pt-BR": "Os dois JOINs juntam tabelas; o GROUP BY agrupa e o DISTINCT tira as repetições.",
+            "en-US": "Both JOINs combine tables; GROUP BY groups and DISTINCT removes duplicates."
+          },
+          "roomRef": {
+            "phaseId": "fase-sql",
+            "building": "sql"
+          }
+        },
+        {
+          "id": "docker-image",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "O que é uma imagem do Docker?",
+            "en-US": "What is a Docker image?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "O modelo somente leitura de onde nascem os contêineres",
+                "en-US": "The read-only template containers are created from"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Um contêiner parado",
+                "en-US": "A stopped container"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Um volume de dados",
+                "en-US": "A data volume"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "Uma rede virtual",
+                "en-US": "A virtual network"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O contêiner é a imagem em execução, com uma camada de escrita por cima.",
+            "en-US": "A container is the image running, with a writable layer on top."
+          },
+          "roomRef": {
+            "phaseId": "fase-docker",
+            "building": "docker"
+          }
+        },
+        {
+          "id": "docker-port",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "No docker run, o que faz o -p 8080:80?",
+            "en-US": "In docker run, what does -p 8080:80 do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Liga a porta 8080 da máquina à 80 do contêiner",
+                "en-US": "Maps port 8080 on the host to 80 in the container"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Limita a memória a 80 MB",
+                "en-US": "Limits memory to 80 MB"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Abre 80 contêineres",
+                "en-US": "Starts 80 containers"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "pt-BR": "Muda o usuário do contêiner",
+                "en-US": "Changes the container user"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "A primeira porta é a da máquina; a segunda, a do contêiner.",
+            "en-US": "The first port is the host's; the second, the container's."
+          },
+          "roomRef": {
+            "phaseId": "fase-docker",
+            "building": "docker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "estudo-produto",
+      "title": {
+        "pt-BR": "Estudo: produto e liderança",
+        "en-US": "Study: product and leadership"
+      },
+      "passPercent": 70,
+      "exam": {
+        "mode": "study",
+        "allowBack": true
+      },
+      "questions": [
+        {
+          "id": "rice-r",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "No RICE, o que significa o R?",
+            "en-US": "In RICE, what does R stand for?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Reach (alcance)",
+                "en-US": "Reach"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Revenue (receita)",
+                "en-US": "Revenue"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Risk (risco)",
+                "en-US": "Risk"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "R é o alcance: quantas pessoas a iniciativa atinge num período.",
+            "en-US": "R is reach: how many people the initiative affects in a period."
+          },
+          "roomRef": {
+            "phaseId": "fase-produto",
+            "building": "rice"
+          }
+        },
+        {
+          "id": "rice-formula",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual é a fórmula do RICE?",
+            "en-US": "What is the RICE formula?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Reach × Impact × Confidence ÷ Effort",
+                "en-US": "Reach × Impact × Confidence ÷ Effort"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Reach + Impact + Confidence + Effort",
+                "en-US": "Reach + Impact + Confidence + Effort"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Impact ÷ Effort",
+                "en-US": "Impact ÷ Effort"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O esforço divide: quanto maior, menor a prioridade.",
+            "en-US": "Effort divides: the higher it is, the lower the priority."
+          },
+          "roomRef": {
+            "phaseId": "fase-produto",
+            "building": "rice"
+          }
+        },
+        {
+          "id": "rice-confidence",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Uma confiança de 50% no RICE indica o quê?",
+            "en-US": "What does 50% confidence in RICE indicate?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Pouca evidência para as estimativas",
+                "en-US": "Little evidence behind the estimates"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Metade do time concorda",
+                "en-US": "Half the team agrees"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "A entrega sai pela metade",
+                "en-US": "Half the delivery ships"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "A confiança mede quanto as estimativas têm de dado por trás.",
+            "en-US": "Confidence measures how much data backs the estimates."
+          },
+          "roomRef": {
+            "phaseId": "fase-produto",
+            "building": "rice"
+          }
+        },
+        {
+          "id": "lead-feedback",
+          "kind": "multiple",
+          "prompt": {
+            "pt-BR": "O que torna um feedback útil? (marque todas)",
+            "en-US": "What makes feedback useful? (select all)"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Falar do comportamento, não da pessoa",
+                "en-US": "Talk about the behavior, not the person"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Ser específico e com exemplo",
+                "en-US": "Be specific, with an example"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Esperar a avaliação anual",
+                "en-US": "Wait for the yearly review"
+              }
+            }
+          ],
+          "key": [
+            "a",
+            "b"
+          ],
+          "rationale": {
+            "pt-BR": "O feedback útil é específico, sobre o comportamento e perto do fato.",
+            "en-US": "Useful feedback is specific, about behavior and close to the event."
+          },
+          "roomRef": {
+            "phaseId": "fase-lideranca",
+            "building": "lideranca"
+          }
+        },
+        {
+          "id": "lead-1on1",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Para que serve a reunião 1:1 com o liderado?",
+            "en-US": "What is the 1:1 meeting with a report for?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "Ouvir, alinhar e destravar a pessoa",
+                "en-US": "Listening, aligning and unblocking the person"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "Cobrar o status das tarefas",
+                "en-US": "Chasing task status"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "Substituir a daily",
+                "en-US": "Replacing the daily"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "A 1:1 é da pessoa: o status das tarefas cabe em outro ritual.",
+            "en-US": "The 1:1 belongs to the person: task status fits another ritual."
+          },
+          "roomRef": {
+            "phaseId": "fase-lideranca",
+            "building": "lideranca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "relampago",
+      "title": {
+        "pt-BR": "Prova relâmpago: sem voltar",
+        "en-US": "Lightning test: no going back"
+      },
+      "passPercent": 75,
+      "exam": {
+        "mode": "exam",
+        "totalMinutes": 2,
+        "perQuestionSeconds": 20,
+        "allowBack": false,
+        "allowEdit": false,
+        "blockCopy": true
+      },
+      "questions": [
+        {
+          "id": "r-git",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual comando mostra o que mudou e ainda não foi para o stage?",
+            "en-US": "Which command shows what changed and is not staged yet?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "git diff",
+                "en-US": "git diff"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "git log",
+                "en-US": "git log"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "git push",
+                "en-US": "git push"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "Sem argumentos, o diff compara o diretório com o stage.",
+            "en-US": "With no arguments, diff compares the working tree with the stage."
+          },
+          "roomRef": {
+            "phaseId": "fase-git",
+            "building": "git"
+          }
+        },
+        {
+          "id": "r-sql",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual função conta as linhas?",
+            "en-US": "Which function counts rows?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "COUNT(*)",
+                "en-US": "COUNT(*)"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "SUM(*)",
+                "en-US": "SUM(*)"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "MAX(*)",
+                "en-US": "MAX(*)"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O COUNT(*) conta as linhas, mesmo com nulos.",
+            "en-US": "COUNT(*) counts rows, even with nulls."
+          },
+          "roomRef": {
+            "phaseId": "fase-sql",
+            "building": "sql"
+          }
+        },
+        {
+          "id": "r-docker",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "Qual comando lista os contêineres em execução?",
+            "en-US": "Which command lists the running containers?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "docker ps",
+                "en-US": "docker ps"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "docker images",
+                "en-US": "docker images"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "docker build",
+                "en-US": "docker build"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "O ps lista os contêineres; o images, as imagens.",
+            "en-US": "ps lists containers; images lists images."
+          },
+          "roomRef": {
+            "phaseId": "fase-docker",
+            "building": "docker"
+          }
+        },
+        {
+          "id": "r-rice",
+          "kind": "single",
+          "prompt": {
+            "pt-BR": "No RICE, o que vai no denominador?",
+            "en-US": "In RICE, what goes in the denominator?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "pt-BR": "O esforço",
+                "en-US": "Effort"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "pt-BR": "O alcance",
+                "en-US": "Reach"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "pt-BR": "O impacto",
+                "en-US": "Impact"
+              }
+            }
+          ],
+          "key": "a",
+          "rationale": {
+            "pt-BR": "Só o esforço divide; os outros três multiplicam.",
+            "en-US": "Only effort divides; the other three multiply."
+          },
+          "roomRef": {
+            "phaseId": "fase-produto",
+            "building": "rice"
+          }
+        }
+      ]
+    }
+  ]
+}

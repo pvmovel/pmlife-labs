@@ -1,0 +1,52 @@
+{
+  "kind": "run",
+  "description": "A pausa congela o tempo total e o da questão.",
+  "config": {
+    "allowPause": true,
+    "totalMinutes": 10,
+    "perQuestionSeconds": 60
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 20,
+      "op": "pause"
+    },
+    {
+      "at": 200,
+      "op": "view",
+      "expect": {
+        "view": {
+          "status": "paused",
+          "remainingTotal": 580,
+          "remainingQuestion": 40,
+          "remainingPause": 420
+        }
+      }
+    },
+    {
+      "at": 300,
+      "op": "resume"
+    },
+    {
+      "at": 320,
+      "op": "view",
+      "expect": {
+        "view": {
+          "status": "running",
+          "remainingTotal": 560,
+          "remainingQuestion": 20
+        }
+      }
+    }
+  ],
+  "final": {
+    "pausedSeconds": 280,
+    "pauses": 1
+  }
+}

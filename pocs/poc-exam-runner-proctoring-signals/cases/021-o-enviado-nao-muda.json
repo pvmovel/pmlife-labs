@@ -1,0 +1,50 @@
+{
+  "kind": "run",
+  "description": "Depois do envio do aluno, nada muda: nem a resposta, nem um segundo envio, nem a troca de aparelho.",
+  "config": {},
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "submit"
+    },
+    {
+      "at": 11,
+      "op": "answer",
+      "index": 0,
+      "value": "a",
+      "expect": {
+        "error": "ATTEMPT_CLOSED"
+      }
+    },
+    {
+      "at": 12,
+      "op": "submit",
+      "expect": {
+        "error": "ATTEMPT_CLOSED"
+      }
+    },
+    {
+      "at": 13,
+      "op": "takeover",
+      "device": "B",
+      "expect": {
+        "error": "ATTEMPT_CLOSED"
+      }
+    }
+  ],
+  "final": {
+    "submittedAt": 10,
+    "autoSubmitted": false,
+    "takeovers": 0,
+    "answers": [
+      null,
+      null
+    ]
+  }
+}

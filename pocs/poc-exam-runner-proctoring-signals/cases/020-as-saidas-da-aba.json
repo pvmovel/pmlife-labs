@@ -1,0 +1,40 @@
+{
+  "kind": "run",
+  "description": "As saídas da aba somam, no máximo 20 por pedido; o aparelho que perdeu a prova não soma.",
+  "config": {},
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "view",
+      "exits": 3
+    },
+    {
+      "at": 20,
+      "op": "view",
+      "exits": 50
+    },
+    {
+      "at": 30,
+      "op": "view",
+      "device": "B",
+      "exits": 5,
+      "expect": {
+        "error": "EXAM_MOVED"
+      }
+    },
+    {
+      "at": 40,
+      "op": "view",
+      "exits": -2
+    }
+  ],
+  "final": {
+    "tabExits": 23
+  }
+}

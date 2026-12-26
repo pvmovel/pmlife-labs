@@ -1,0 +1,30 @@
+{
+  "kind": "run",
+  "description": "A pausa só existe se o simulado permite.",
+  "config": {},
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "pause",
+      "expect": {
+        "error": "PAUSE_NOT_ALLOWED"
+      }
+    },
+    {
+      "at": 11,
+      "op": "resume",
+      "expect": {
+        "error": "NOT_PAUSED"
+      }
+    }
+  ],
+  "final": {
+    "pauses": 0
+  }
+}

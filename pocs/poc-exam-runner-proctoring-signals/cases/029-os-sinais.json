@@ -1,0 +1,27 @@
+{
+  "kind": "signals",
+  "description": "Os sinais para o professor: só os que aconteceram, sem veredito.",
+  "state": {
+    "tabExits": 3,
+    "takeovers": 1,
+    "lateAnswers": 0,
+    "ips": [
+      "h1",
+      "h2"
+    ]
+  },
+  "expect": [
+    {
+      "code": "tab-exits",
+      "count": 3
+    },
+    {
+      "code": "device-switches",
+      "count": 1
+    },
+    {
+      "code": "ip-changes",
+      "count": 1
+    }
+  ]
+}

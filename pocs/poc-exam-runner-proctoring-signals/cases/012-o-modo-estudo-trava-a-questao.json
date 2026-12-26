@@ -1,0 +1,36 @@
+{
+  "kind": "run",
+  "description": "No modo estudo, a resposta certa aparece logo depois, então a questão respondida trava.",
+  "config": {
+    "mode": "study"
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 5,
+      "op": "answer",
+      "index": 0,
+      "value": "a"
+    },
+    {
+      "at": 6,
+      "op": "answer",
+      "index": 0,
+      "value": "b",
+      "expect": {
+        "error": "ANSWER_LOCKED"
+      }
+    }
+  ],
+  "final": {
+    "answers": [
+      "a",
+      null
+    ]
+  }
+}

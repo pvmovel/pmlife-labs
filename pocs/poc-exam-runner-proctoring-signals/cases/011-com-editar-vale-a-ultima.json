@@ -1,0 +1,47 @@
+{
+  "kind": "run",
+  "description": "Podendo editar, vale a última resposta, também depois de voltar.",
+  "config": {},
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 5,
+      "op": "answer",
+      "index": 0,
+      "value": "a"
+    },
+    {
+      "at": 6,
+      "op": "answer",
+      "index": 0,
+      "value": "b"
+    },
+    {
+      "at": 7,
+      "op": "goTo",
+      "index": 1
+    },
+    {
+      "at": 8,
+      "op": "goTo",
+      "index": 0
+    },
+    {
+      "at": 9,
+      "op": "answer",
+      "index": 0,
+      "value": "c"
+    }
+  ],
+  "final": {
+    "answers": [
+      "c",
+      null
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "kind": "run",
+  "description": "Depois do tempo da questão, a resposta nova é recusada, e vale a que estava guardada.",
+  "config": {
+    "perQuestionSeconds": 60
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "answer",
+      "index": 0,
+      "value": "a"
+    },
+    {
+      "at": 65,
+      "op": "answer",
+      "index": 0,
+      "value": "b",
+      "expect": {
+        "error": "QUESTION_TIME_UP"
+      }
+    }
+  ],
+  "final": {
+    "current": 1,
+    "lateAnswers": 1,
+    "answers": [
+      "a",
+      null
+    ],
+    "closed": [
+      "time",
+      null
+    ]
+  }
+}

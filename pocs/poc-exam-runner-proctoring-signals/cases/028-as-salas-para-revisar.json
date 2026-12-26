@@ -1,0 +1,71 @@
+{
+  "kind": "grade",
+  "description": "As salas para revisar: as das questões erradas ou sem resposta, sem repetir, na ordem da prova; a certa e a questão sem sala ficam de fora.",
+  "passPercent": 70,
+  "keys": [
+    {
+      "id": "q1",
+      "kind": "single",
+      "key": "a",
+      "roomRef": {
+        "phaseId": "fase-git",
+        "building": "git"
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "single",
+      "key": "a",
+      "roomRef": {
+        "phaseId": "fase-sql",
+        "building": "sql"
+      }
+    },
+    {
+      "id": "q3",
+      "kind": "single",
+      "key": "a",
+      "roomRef": {
+        "phaseId": "fase-git",
+        "building": "git"
+      }
+    },
+    {
+      "id": "q4",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q5",
+      "kind": "single",
+      "key": "a",
+      "roomRef": {
+        "phaseId": "fase-docker",
+        "building": "docker"
+      }
+    }
+  ],
+  "answers": [
+    "b",
+    "a",
+    "b",
+    "b",
+    null
+  ],
+  "expect": {
+    "correct": 1,
+    "total": 5,
+    "score": 20,
+    "passed": false,
+    "rooms": [
+      {
+        "phaseId": "fase-git",
+        "building": "git"
+      },
+      {
+        "phaseId": "fase-docker",
+        "building": "docker"
+      }
+    ]
+  }
+}

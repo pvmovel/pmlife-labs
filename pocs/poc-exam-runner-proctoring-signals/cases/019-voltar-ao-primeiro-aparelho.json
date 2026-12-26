@@ -1,0 +1,32 @@
+{
+  "kind": "run",
+  "description": "Voltar ao primeiro aparelho é outra troca; o mesmo aparelho não conta.",
+  "config": {},
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "takeover",
+      "device": "B"
+    },
+    {
+      "at": 20,
+      "op": "takeover",
+      "device": "A"
+    },
+    {
+      "at": 30,
+      "op": "takeover",
+      "device": "A"
+    }
+  ],
+  "final": {
+    "takeovers": 2,
+    "device": "A"
+  }
+}

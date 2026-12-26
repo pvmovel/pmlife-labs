@@ -1,0 +1,43 @@
+{
+  "kind": "grade",
+  "description": "Metade da múltipla é errada, e a resposta do formato errado também.",
+  "passPercent": 70,
+  "keys": [
+    {
+      "id": "q1",
+      "kind": "multiple",
+      "key": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "q2",
+      "kind": "multiple",
+      "key": [
+        "a"
+      ]
+    },
+    {
+      "id": "q3",
+      "kind": "single",
+      "key": "a"
+    }
+  ],
+  "answers": [
+    [
+      "a"
+    ],
+    "a",
+    [
+      "a"
+    ]
+  ],
+  "expect": {
+    "correct": 0,
+    "total": 3,
+    "score": 0,
+    "passed": false,
+    "rooms": []
+  }
+}

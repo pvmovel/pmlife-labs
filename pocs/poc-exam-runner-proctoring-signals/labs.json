@@ -1,0 +1,30 @@
+{
+  "title": "Simulado avançado: o tempo no servidor, o modo prova ou estudo e os sinais de integridade para o professor",
+  "summary": "A prova como na prova real: uma questão por tela, o tempo total e o tempo de cada questão contados no servidor, o mapa de questões, a marcação de dúvida, o riscador, a pausa com limite, o modo prova (a nota só no fim) ou o modo estudo (a resposta certa logo depois) e, no fim, a sala da cidade que ensina cada assunto errado. O professor vê os sinais de integridade em texto, como indícios para conversar com o aluno, sem veredito.",
+  "problem": "Os preparatórios pedem o simulado com tempo, e o tempo não pode ser do relógio do aparelho, que o aluno muda. O gabarito não pode chegar ao navegador antes do envio, a mesma prova aberta em dois aparelhos não pode gravar duas vezes, o envio automático no fim do tempo tem de acontecer uma vez só, e os sinais (a saída da aba, a troca de aparelho, a resposta atrasada, o IP diferente) não podem punir ninguém sozinhos nem guardar o IP do aluno. Tudo num MySQL 5.7 compartilhado, sem custo.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 32 casos (o prazo com a pausa, a questão que fecha e avança, a volta e a edição desligadas, o envio automático, o modo estudo, a nota de corte, as salas sem repetir e os sinais). O servidor decide o tempo, e o aparelho só mostra. No MySQL 5.7, um UPDATE condicional pela versão garante a troca de aparelho contada uma vez e o envio automático uma vez só, com dois pedidos ao mesmo tempo; o IP fica só em hash; as consultas passam pelos índices, conferidas no EXPLAIN, e a resposta grava em 2 ms na mediana com 200 alunos no banco (o limite do teste é 100 ms). Um e2e no Chrome prova a prova só pelo teclado, a segunda aba que assume, o tempo da questão que acaba, o modo estudo, o toque e um celular de 390 px, sem o gabarito em nenhuma resposta antes do envio.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "TypeScript",
+    "React",
+    "Concorrência",
+    "LGPD",
+    "Acessibilidade",
+    "Teclado",
+    "Vitest",
+    "Puppeteer",
+    "Custo zero"
+  ],
+  "roadmap": "US99",
+  "date": "2026-12-26",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Três simulados: a prova de Git, SQL e Docker (8 min, 90 s por questão, com pausa), o estudo de produto e liderança (a resposta certa logo depois) e o relâmpago (20 s por questão, sem voltar nem mudar a resposta, com a cópia bloqueada). Tudo funciona só pelo teclado: N e B avançam e voltam, F marca a dúvida, X risca a alternativa, P pausa e L troca o idioma. Em \"Abrir em outro aparelho\", a nova aba assume a prova e a primeira mostra o aviso. Em \"Professor\", as tentativas com os sinais em texto, junto com três alunos fictícios. As tentativas ficam só na sessão do navegador."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + Vitest + verify.php + e2e no Chrome headless (teclado, clique, toque, celular)\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name exam-mysql -e MYSQL_ROOT_PASSWORD=rootpw -e MYSQL_DATABASE=engage \\\n  -e MYSQL_USER=engage -e MYSQL_PASSWORD=engagepw -p 127.0.0.1:13306:3306 mysql:5.7\nexport EXAM_MYSQL_HOST=127.0.0.1 EXAM_MYSQL_PORT=13306 EXAM_MYSQL_DB=engage EXAM_MYSQL_USER=engage EXAM_MYSQL_PASS=engagepw\nphp scripts/verify.php\ndocker stop exam-mysql",
+  "dependsOn": []
+}

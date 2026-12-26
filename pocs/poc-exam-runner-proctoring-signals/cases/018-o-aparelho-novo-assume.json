@@ -1,0 +1,43 @@
+{
+  "kind": "run",
+  "description": "Decisão do Pablo: o aparelho novo assume a prova; o antigo recebe EXAM_MOVED, e a troca é um sinal.",
+  "config": {},
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 30,
+      "op": "takeover",
+      "device": "B"
+    },
+    {
+      "at": 40,
+      "op": "answer",
+      "index": 0,
+      "value": "a",
+      "device": "A",
+      "expect": {
+        "error": "EXAM_MOVED"
+      }
+    },
+    {
+      "at": 41,
+      "op": "answer",
+      "index": 0,
+      "value": "b",
+      "device": "B"
+    }
+  ],
+  "final": {
+    "takeovers": 1,
+    "device": "B",
+    "answers": [
+      "b",
+      null
+    ]
+  }
+}

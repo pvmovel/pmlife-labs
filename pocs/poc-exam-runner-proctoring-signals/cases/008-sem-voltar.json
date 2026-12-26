@@ -1,0 +1,63 @@
+{
+  "kind": "run",
+  "description": "Sem voltar: só a próxima, sair fecha a questão, e a anterior não abre.",
+  "config": {
+    "allowBack": false
+  },
+  "questions": 3,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "goTo",
+      "index": 2,
+      "expect": {
+        "error": "SKIP_NOT_ALLOWED"
+      }
+    },
+    {
+      "at": 10,
+      "op": "goTo",
+      "index": 1
+    },
+    {
+      "at": 20,
+      "op": "goTo",
+      "index": 0,
+      "expect": {
+        "error": "BACK_NOT_ALLOWED"
+      }
+    },
+    {
+      "at": 20,
+      "op": "view",
+      "expect": {
+        "view": {
+          "current": 1,
+          "slots": [
+            "closed",
+            "open",
+            "open"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "current": 1,
+    "closed": [
+      "left",
+      null,
+      null
+    ],
+    "spent": [
+      10,
+      0,
+      0
+    ]
+  }
+}

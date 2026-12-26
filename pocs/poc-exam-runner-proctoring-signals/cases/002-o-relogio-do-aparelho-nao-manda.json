@@ -1,0 +1,33 @@
+{
+  "kind": "run",
+  "description": "A resposta que chega 5 s depois do fim do tempo total é recusada (EXAM_TIME_UP) e vira um sinal; a prova fica enviada no prazo.",
+  "config": {
+    "totalMinutes": 1
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 65,
+      "op": "answer",
+      "index": 0,
+      "value": "a",
+      "expect": {
+        "error": "EXAM_TIME_UP"
+      }
+    }
+  ],
+  "final": {
+    "submittedAt": 60,
+    "autoSubmitted": true,
+    "lateAnswers": 1,
+    "answers": [
+      null,
+      null
+    ]
+  }
+}

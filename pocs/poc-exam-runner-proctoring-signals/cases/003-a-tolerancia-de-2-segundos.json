@@ -1,0 +1,39 @@
+{
+  "kind": "run",
+  "description": "A resposta 1 s depois do prazo ainda vale (a rede); 2 s depois, não.",
+  "config": {
+    "totalMinutes": 1
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 61,
+      "op": "answer",
+      "index": 0,
+      "value": "a"
+    },
+    {
+      "at": 62,
+      "op": "answer",
+      "index": 0,
+      "value": "b",
+      "expect": {
+        "error": "EXAM_TIME_UP"
+      }
+    }
+  ],
+  "final": {
+    "submittedAt": 60,
+    "autoSubmitted": true,
+    "lateAnswers": 1,
+    "answers": [
+      "a",
+      null
+    ]
+  }
+}

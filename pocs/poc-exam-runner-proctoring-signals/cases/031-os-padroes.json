@@ -1,0 +1,17 @@
+{
+  "kind": "config",
+  "description": "Sem o bloco exam, o quiz continua o de antes: voltar e editar, sem tempo, sem pausa, no modo prova, sem bloquear a cópia.",
+  "raw": {},
+  "expect": {
+    "allowBack": true,
+    "allowEdit": true,
+    "allowPause": false,
+    "maxPauses": 2,
+    "maxPauseSeconds": 600,
+    "totalSeconds": null,
+    "perQuestionSeconds": null,
+    "mode": "exam",
+    "blockCopy": false,
+    "passPercent": 70
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kind": "run",
+  "description": "O limite de pausas, e a pausa que já está pausada.",
+  "config": {
+    "allowPause": true,
+    "maxPauses": 1
+  },
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "pause"
+    },
+    {
+      "at": 12,
+      "op": "pause",
+      "expect": {
+        "error": "ALREADY_PAUSED"
+      }
+    },
+    {
+      "at": 20,
+      "op": "resume"
+    },
+    {
+      "at": 30,
+      "op": "pause",
+      "expect": {
+        "error": "PAUSE_LIMIT",
+        "view": {
+          "pausesLeft": 0
+        }
+      }
+    }
+  ],
+  "final": {
+    "pauses": 1,
+    "pausedSeconds": 10
+  }
+}

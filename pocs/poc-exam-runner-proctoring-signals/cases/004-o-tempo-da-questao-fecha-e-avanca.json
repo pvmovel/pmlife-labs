@@ -1,0 +1,43 @@
+{
+  "kind": "run",
+  "description": "Decisão do Pablo: quando acaba o tempo da questão, ela fecha e a prova avança; a próxima conta a partir do fim da anterior.",
+  "config": {
+    "perQuestionSeconds": 60
+  },
+  "questions": 3,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 61,
+      "op": "view",
+      "expect": {
+        "view": {
+          "current": 1,
+          "remainingQuestion": 59,
+          "slots": [
+            "closed",
+            "open",
+            "open"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {
+    "current": 1,
+    "closed": [
+      "time",
+      null,
+      null
+    ],
+    "spent": [
+      60,
+      0,
+      0
+    ]
+  }
+}

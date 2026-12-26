@@ -1,0 +1,13 @@
+{
+  "kind": "signals",
+  "description": "Sem nenhum sinal, a lista vem vazia.",
+  "state": {
+    "tabExits": 0,
+    "takeovers": 0,
+    "lateAnswers": 0,
+    "ips": [
+      "h1"
+    ]
+  },
+  "expect": []
+}

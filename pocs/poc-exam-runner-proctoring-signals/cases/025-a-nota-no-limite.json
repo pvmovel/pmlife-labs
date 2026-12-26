@@ -1,0 +1,76 @@
+{
+  "kind": "grade",
+  "description": "7 de 10 é exatamente 70%: passa.",
+  "passPercent": 70,
+  "keys": [
+    {
+      "id": "q1",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q2",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q3",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q4",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q5",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q6",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q7",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q8",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q9",
+      "kind": "single",
+      "key": "a"
+    },
+    {
+      "id": "q10",
+      "kind": "single",
+      "key": "a"
+    }
+  ],
+  "answers": [
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "a",
+    "b",
+    "b",
+    "b"
+  ],
+  "expect": {
+    "correct": 7,
+    "total": 10,
+    "score": 70,
+    "passed": true,
+    "rooms": []
+  }
+}

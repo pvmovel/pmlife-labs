@@ -1,0 +1,47 @@
+{
+  "kind": "run",
+  "description": "A marcação de dúvida vale em qualquer questão, e o mapa a mostra (o * no caso).",
+  "config": {
+    "allowBack": false
+  },
+  "questions": 3,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 5,
+      "op": "mark",
+      "index": 2,
+      "flagged": true
+    },
+    {
+      "at": 6,
+      "op": "mark",
+      "index": 0,
+      "flagged": true
+    },
+    {
+      "at": 7,
+      "op": "mark",
+      "index": 0,
+      "flagged": false
+    },
+    {
+      "at": 8,
+      "op": "view",
+      "expect": {
+        "view": {
+          "slots": [
+            "open",
+            "open",
+            "open*"
+          ]
+        }
+      }
+    }
+  ],
+  "final": {}
+}

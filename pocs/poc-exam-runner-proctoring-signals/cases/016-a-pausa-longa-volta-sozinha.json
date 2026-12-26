@@ -1,0 +1,34 @@
+{
+  "kind": "run",
+  "description": "A pausa acima do limite volta sozinha no fim dele; o resto conta como tempo de prova.",
+  "config": {
+    "allowPause": true,
+    "maxPauseMinutes": 5,
+    "totalMinutes": 10
+  },
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 100,
+      "op": "pause"
+    },
+    {
+      "at": 500,
+      "op": "view",
+      "expect": {
+        "view": {
+          "status": "running",
+          "remainingTotal": 400
+        }
+      }
+    }
+  ],
+  "final": {
+    "pausedSeconds": 300
+  }
+}

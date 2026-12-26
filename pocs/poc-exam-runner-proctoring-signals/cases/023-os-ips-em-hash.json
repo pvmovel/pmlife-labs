@@ -1,0 +1,47 @@
+{
+  "kind": "run",
+  "description": "Os IPs diferentes, em hash, até 5.",
+  "config": {},
+  "questions": 1,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A",
+      "ip": "h1"
+    },
+    {
+      "at": 5,
+      "op": "view",
+      "ip": "h1"
+    },
+    {
+      "at": 6,
+      "op": "view",
+      "ip": "h2"
+    },
+    {
+      "at": 7,
+      "op": "view",
+      "ip": "h3"
+    },
+    {
+      "at": 8,
+      "op": "view",
+      "ip": "h4"
+    },
+    {
+      "at": 9,
+      "op": "view",
+      "ip": "h5"
+    },
+    {
+      "at": 10,
+      "op": "view",
+      "ip": "h6"
+    }
+  ],
+  "final": {
+    "ipCount": 5
+  }
+}

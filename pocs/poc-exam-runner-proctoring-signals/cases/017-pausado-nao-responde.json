@@ -1,0 +1,42 @@
+{
+  "kind": "run",
+  "description": "Na pausa, a prova não responde nem troca de questão.",
+  "config": {
+    "allowPause": true
+  },
+  "questions": 2,
+  "steps": [
+    {
+      "at": 0,
+      "op": "start",
+      "device": "A"
+    },
+    {
+      "at": 10,
+      "op": "pause"
+    },
+    {
+      "at": 20,
+      "op": "answer",
+      "index": 0,
+      "value": "a",
+      "expect": {
+        "error": "EXAM_PAUSED"
+      }
+    },
+    {
+      "at": 20,
+      "op": "goTo",
+      "index": 1,
+      "expect": {
+        "error": "EXAM_PAUSED"
+      }
+    }
+  ],
+  "final": {
+    "answers": [
+      null,
+      null
+    ]
+  }
+}

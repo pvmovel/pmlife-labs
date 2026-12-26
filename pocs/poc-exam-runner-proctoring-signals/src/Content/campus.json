@@ -1,0 +1,65 @@
+{
+  "$comment": "A cidade da demo: as salas que as questões apontam (roomRef), como o tour guiado da vitrine já leva até elas no produto.",
+  "rooms": [
+    {
+      "phaseId": "fase-git",
+      "building": "git",
+      "phase": {
+        "pt-BR": "Fase 1: Git",
+        "en-US": "Phase 1: Git"
+      },
+      "title": {
+        "pt-BR": "Sala do Git",
+        "en-US": "Git room"
+      }
+    },
+    {
+      "phaseId": "fase-sql",
+      "building": "sql",
+      "phase": {
+        "pt-BR": "Fase 2: SQL",
+        "en-US": "Phase 2: SQL"
+      },
+      "title": {
+        "pt-BR": "Laboratório de SQL",
+        "en-US": "SQL lab"
+      }
+    },
+    {
+      "phaseId": "fase-docker",
+      "building": "docker",
+      "phase": {
+        "pt-BR": "Fase 3: Docker",
+        "en-US": "Phase 3: Docker"
+      },
+      "title": {
+        "pt-BR": "Sala do Docker",
+        "en-US": "Docker room"
+      }
+    },
+    {
+      "phaseId": "fase-produto",
+      "building": "rice",
+      "phase": {
+        "pt-BR": "Fase 4: Produto",
+        "en-US": "Phase 4: Product"
+      },
+      "title": {
+        "pt-BR": "Sala da matriz RICE",
+        "en-US": "RICE matrix room"
+      }
+    },
+    {
+      "phaseId": "fase-lideranca",
+      "building": "lideranca",
+      "phase": {
+        "pt-BR": "Fase 5: Liderança",
+        "en-US": "Phase 5: Leadership"
+      },
+      "title": {
+        "pt-BR": "Sala da liderança",
+        "en-US": "Leadership room"
+      }
+    }
+  ]
+}

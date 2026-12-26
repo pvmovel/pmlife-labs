@@ -2,7 +2,7 @@
 // decide o tempo é o servidor: a tela conta só a partir do que ele mandou e, quando um relógio chega a zero, pergunta
 // a ele (que fecha a questão e avança, ou envia a prova). As saídas da aba (visibilitychange) vão junto com o próximo
 // pedido. 100% pelo teclado: N, B, F, X e P (nunca com Ctrl, Alt ou ⌘), além do Tab, das setas e do Espaço nativos.
-import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent, type MouseEvent } from 'react';
 import type { AnswerValue } from '../Domain/Exam';
 import type { AttemptView, ExamAction, ExamPort, Outcome } from '../Domain/ExamPort';
 import { clock, type Locale, type Translate } from './i18n';
@@ -178,7 +178,9 @@ export function Runner({ port, first, lang, t, onFinished, onError }: Props) {
     else if (running && (p?.pausesLeft ?? 0) > 0) void send({ action: 'pause' });
   };
 
-  useEffect(() => {
+  // As teclas leem a tela que está à vista: o atalho é trocado junto com a mudança da tela (useLayoutEffect), antes de
+  // o navegador tratar a próxima tecla. Com o useEffect, o F logo depois do N ainda marcava a questão anterior.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (ignoredKey(e) || confirming) return;
       const key = e.key.toLowerCase();

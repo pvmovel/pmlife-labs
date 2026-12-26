@@ -90,12 +90,18 @@ try {
   check((await text(page, 'clock-total')).length > 0 && (await text(page, 'clock-question')).length > 0, '1. os dois relógios do servidor', `${await text(page, 'clock-total')} · ${await text(page, 'clock-question')}`);
 
   step = 'responder pelo teclado';
-  check(await tabTo(page, 'option-a'), '1. o Tab chega à alternativa');
+  // As alternativas também saem embaralhadas pela semente: o Tab entra no grupo pela primeira da tela, seja qual for.
+  let option = '';
+  for (let i = 0; i < 60 && !option.startsWith('option-'); i++) {
+    await page.keyboard.press('Tab');
+    option = await focused(page);
+  }
+  check(option.startsWith('option-'), '1. o Tab chega à alternativa', option);
   await page.keyboard.press('Space');
   await page.waitForSelector('[data-testid="saved"]');
   check((await label(page, 'map-1')).includes('respondida'), '1. o Espaço responde, e o mapa diz "respondida"', await label(page, 'map-1'));
   await page.keyboard.press('x');
-  await page.waitForSelector('[data-testid="strike-a"][aria-pressed="true"]');
+  await page.waitForSelector(`[data-testid="strike-${option.slice('option-'.length)}"][aria-pressed="true"]`);
   check(true, '1. o X risca a alternativa em foco (aria-pressed)');
   await page.keyboard.press('n');
   await waitText(page, 'question-heading', 'Questão 2');

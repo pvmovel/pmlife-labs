@@ -281,7 +281,7 @@ if ($env === null) {
     [, $b] = $svc->start('prova-dev', $A, null, 0, 'pt-BR');
     foreach ($b['attempt']['questions'] as $i => $qq) {
         $t = microtime(true);
-        $svc->act($b['attempt']['id'], ['op' => 'answer', 'questionId' => $qq['id'], 'value' => $qq['options'][0]['id']], $A, null, 0, 'pt-BR');
+        $svc->act($b['attempt']['id'], ['op' => 'answer', 'questionId' => $qq['id'], 'value' => $qq['kind'] === 'single' ? $qq['options'][0]['id'] : [$qq['options'][0]['id']]], $A, null, 0, 'pt-BR');
         $times[] = (microtime(true) - $t) * 1000;
         if ($i + 1 < count($b['attempt']['questions'])) {
             $svc->act($b['attempt']['id'], ['op' => 'goTo', 'index' => $i + 1], $A, null, 0, 'pt-BR');
@@ -340,7 +340,9 @@ try {
     $raw = json_encode($b, JSON_UNESCAPED_UNICODE);
     check($st === 200 && !str_contains($raw, '"key"') && in_array('Cache-Control: no-store', $headers, true), 'abrir pela API: a prova sem o gabarito, com no-store');
     $att = $b['attempt'];
-    [$st, $b] = $http('POST', '', ['action' => 'answer', 'attemptId' => $att['id'], 'questionId' => $att['questions'][0]['id'], 'value' => $att['questions'][0]['options'][0]['id'], 'exits' => 1], $devA);
+    $q0 = $att['questions'][0]; // sorteada: pode ser a de múltipla escolha, que responde com uma lista
+    $v0 = $q0['kind'] === 'single' ? $q0['options'][0]['id'] : [$q0['options'][0]['id']];
+    [$st, $b] = $http('POST', '', ['action' => 'answer', 'attemptId' => $att['id'], 'questionId' => $q0['id'], 'value' => $v0, 'exits' => 1], $devA);
     check($st === 200 && $b['attempt']['progress']['slots'][0]['status'] === 'answered', 'responder pela API');
     [$st, $b] = $http('POST', '', ['action' => 'start', 'examId' => 'prova-dev'], $devB);
     check($st === 200 && $b['resumed'] === true && $b['attempt']['id'] === $att['id'], 'outra aba (outro aparelho) abre a mesma prova e assume');

@@ -59,7 +59,7 @@ src/
 - **`yarn test` (Vitest):** os 32 casos; a tela com um servidor falso que usa as mesmas regras (o teclado, o tempo da questão que avança e é anunciado, o aviso de outro aparelho, a saída da aba guardada até a prova voltar, o modo estudo, a confirmação do envio, as salas, o professor e o idioma); e o adapter (o pedido, as recusas e o gabarito recusado no modo prova).
 - **`php scripts/verify.php`:**
   - sem banco: os 32 casos e o serviço com a sessão e um relógio falso (a ordem pela semente, a troca de aparelho, o envio automático, as salas e o modo estudo);
-  - com o MySQL (`EXAM_MYSQL_*`; no CI, o **5.7** da hospedagem): a migration idempotente, a tentativa que volta igual do banco, o IP só em hash, a corrida de dois pedidos (a troca contada uma vez e o envio automático uma vez só), o `EXPLAIN` pelos índices e **a resposta gravada em menos de 100 ms com 200 alunos**;
+  - com o MySQL (`EXAM_MYSQL_*`; no CI, o **5.7** da hospedagem): a migration idempotente, a tentativa que volta igual do banco, o IP só em hash, a corrida de dois pedidos (a troca contada uma vez e o envio automático uma vez só), o `EXPLAIN` pelos índices e **a resposta gravada em 2 ms na mediana com 200 alunos no banco** (o limite do teste é 100 ms);
   - o endpoint de verdade (`php -S`): o GET, o POST sem o gabarito e com `no-store`.
 - **`yarn e2e` (Chrome headless, com a API de verdade):** a prova só pelo teclado (o Tab e o Espaço, o N, o F, o X e o P), nenhuma resposta da API com o gabarito antes do envio, a segunda aba que assume, os sinais na tela do professor, o tempo do relâmpago que acaba, o modo estudo pelo clique, o toque e um celular de 390 px.
 

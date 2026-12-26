@@ -1,0 +1,14 @@
+{
+  "description": "o aluno, sem papel na equipe, não vê o painel",
+  "kind": "visibility",
+  "checks": [
+    [
+      {
+        "tenantRole": "student",
+        "courseRoles": {}
+      },
+      "dados",
+      "none"
+    ]
+  ]
+}

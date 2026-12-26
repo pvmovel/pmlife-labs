@@ -1,0 +1,417 @@
+{
+  "institution": {
+    "pt-BR": "Escola Horizonte (fictícia)",
+    "en-US": "Horizonte School (fictional)"
+  },
+  "courses": [
+    {
+      "id": "dados",
+      "title": {
+        "pt-BR": "Análise de dados",
+        "en-US": "Data analysis"
+      },
+      "phases": [
+        {
+          "id": "planilhas",
+          "title": {
+            "pt-BR": "Planilhas",
+            "en-US": "Spreadsheets"
+          },
+          "missions": [
+            {
+              "id": "p1",
+              "title": {
+                "pt-BR": "Abrir a base",
+                "en-US": "Open the dataset"
+              }
+            },
+            {
+              "id": "p2",
+              "title": {
+                "pt-BR": "Filtrar e ordenar",
+                "en-US": "Filter and sort"
+              }
+            },
+            {
+              "id": "p3",
+              "title": {
+                "pt-BR": "Tabela dinâmica",
+                "en-US": "Pivot table"
+              }
+            },
+            {
+              "id": "p4",
+              "title": {
+                "pt-BR": "Gráfico simples",
+                "en-US": "Simple chart"
+              }
+            },
+            {
+              "id": "p5",
+              "title": {
+                "pt-BR": "Quiz de planilhas",
+                "en-US": "Spreadsheets quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sql",
+          "title": {
+            "pt-BR": "Consultas SQL",
+            "en-US": "SQL queries"
+          },
+          "missions": [
+            {
+              "id": "s1",
+              "title": {
+                "pt-BR": "SELECT e WHERE",
+                "en-US": "SELECT and WHERE"
+              }
+            },
+            {
+              "id": "s2",
+              "title": {
+                "pt-BR": "JOIN entre tabelas",
+                "en-US": "Joining tables"
+              }
+            },
+            {
+              "id": "s3",
+              "title": {
+                "pt-BR": "GROUP BY",
+                "en-US": "GROUP BY"
+              }
+            },
+            {
+              "id": "s4",
+              "title": {
+                "pt-BR": "Subconsultas",
+                "en-US": "Subqueries"
+              }
+            },
+            {
+              "id": "s5",
+              "title": {
+                "pt-BR": "Quiz de SQL",
+                "en-US": "SQL quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "estatistica",
+          "title": {
+            "pt-BR": "Estatística básica",
+            "en-US": "Basic statistics"
+          },
+          "missions": [
+            {
+              "id": "e1",
+              "title": {
+                "pt-BR": "Média e mediana",
+                "en-US": "Mean and median"
+              }
+            },
+            {
+              "id": "e2",
+              "title": {
+                "pt-BR": "Desvio padrão",
+                "en-US": "Standard deviation"
+              }
+            },
+            {
+              "id": "e3",
+              "title": {
+                "pt-BR": "Correlação",
+                "en-US": "Correlation"
+              }
+            },
+            {
+              "id": "e4",
+              "title": {
+                "pt-BR": "Amostragem",
+                "en-US": "Sampling"
+              }
+            },
+            {
+              "id": "e5",
+              "title": {
+                "pt-BR": "Quiz de estatística",
+                "en-US": "Statistics quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "python",
+          "title": {
+            "pt-BR": "Python para dados",
+            "en-US": "Python for data"
+          },
+          "missions": [
+            {
+              "id": "y1",
+              "title": {
+                "pt-BR": "Ler um CSV",
+                "en-US": "Read a CSV"
+              }
+            },
+            {
+              "id": "y2",
+              "title": {
+                "pt-BR": "Limpar os dados",
+                "en-US": "Clean the data"
+              }
+            },
+            {
+              "id": "y3",
+              "title": {
+                "pt-BR": "Agrupar",
+                "en-US": "Group by"
+              }
+            },
+            {
+              "id": "y4",
+              "title": {
+                "pt-BR": "Gráficos",
+                "en-US": "Charts"
+              }
+            },
+            {
+              "id": "y5",
+              "title": {
+                "pt-BR": "Quiz de Python",
+                "en-US": "Python quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "painel",
+          "title": {
+            "pt-BR": "O painel",
+            "en-US": "The dashboard"
+          },
+          "missions": [
+            {
+              "id": "d1",
+              "title": {
+                "pt-BR": "Escolher os números",
+                "en-US": "Pick the numbers"
+              }
+            },
+            {
+              "id": "d2",
+              "title": {
+                "pt-BR": "Montar o painel",
+                "en-US": "Build the dashboard"
+              }
+            },
+            {
+              "id": "d3",
+              "title": {
+                "pt-BR": "Contar a história",
+                "en-US": "Tell the story"
+              }
+            },
+            {
+              "id": "d4",
+              "title": {
+                "pt-BR": "Revisão do colega",
+                "en-US": "Peer review"
+              }
+            },
+            {
+              "id": "d5",
+              "title": {
+                "pt-BR": "Apresentação",
+                "en-US": "Presentation"
+              }
+            }
+          ]
+        },
+        {
+          "id": "projeto",
+          "title": {
+            "pt-BR": "Projeto final",
+            "en-US": "Final project"
+          },
+          "missions": [
+            {
+              "id": "f1",
+              "title": {
+                "pt-BR": "A pergunta",
+                "en-US": "The question"
+              }
+            },
+            {
+              "id": "f2",
+              "title": {
+                "pt-BR": "A base",
+                "en-US": "The dataset"
+              }
+            },
+            {
+              "id": "f3",
+              "title": {
+                "pt-BR": "A análise",
+                "en-US": "The analysis"
+              }
+            },
+            {
+              "id": "f4",
+              "title": {
+                "pt-BR": "O relatório",
+                "en-US": "The report"
+              }
+            },
+            {
+              "id": "f5",
+              "title": {
+                "pt-BR": "A defesa",
+                "en-US": "The defense"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idiomas",
+      "title": {
+        "pt-BR": "Inglês para o trabalho",
+        "en-US": "English for work"
+      },
+      "phases": [
+        {
+          "id": "apresentacao",
+          "title": {
+            "pt-BR": "Apresentação",
+            "en-US": "Introductions"
+          },
+          "missions": [
+            {
+              "id": "a1",
+              "title": {
+                "pt-BR": "Dizer quem você é",
+                "en-US": "Say who you are"
+              }
+            },
+            {
+              "id": "a2",
+              "title": {
+                "pt-BR": "Falar da empresa",
+                "en-US": "Talk about the company"
+              }
+            },
+            {
+              "id": "a3",
+              "title": {
+                "pt-BR": "Quiz de apresentação",
+                "en-US": "Introductions quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reunioes",
+          "title": {
+            "pt-BR": "Reuniões",
+            "en-US": "Meetings"
+          },
+          "missions": [
+            {
+              "id": "r1",
+              "title": {
+                "pt-BR": "Abrir a reunião",
+                "en-US": "Open the meeting"
+              }
+            },
+            {
+              "id": "r2",
+              "title": {
+                "pt-BR": "Pedir a palavra",
+                "en-US": "Ask to speak"
+              }
+            },
+            {
+              "id": "r3",
+              "title": {
+                "pt-BR": "Resumir decisões",
+                "en-US": "Sum up decisions"
+              }
+            },
+            {
+              "id": "r4",
+              "title": {
+                "pt-BR": "Quiz de reuniões",
+                "en-US": "Meetings quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "emails",
+          "title": {
+            "pt-BR": "E-mails",
+            "en-US": "E-mails"
+          },
+          "missions": [
+            {
+              "id": "m1",
+              "title": {
+                "pt-BR": "O assunto",
+                "en-US": "The subject line"
+              }
+            },
+            {
+              "id": "m2",
+              "title": {
+                "pt-BR": "Pedir com educação",
+                "en-US": "Ask politely"
+              }
+            },
+            {
+              "id": "m3",
+              "title": {
+                "pt-BR": "Quiz de e-mails",
+                "en-US": "E-mails quiz"
+              }
+            }
+          ]
+        },
+        {
+          "id": "entrevista",
+          "title": {
+            "pt-BR": "Entrevista",
+            "en-US": "Job interview"
+          },
+          "missions": [
+            {
+              "id": "i1",
+              "title": {
+                "pt-BR": "Contar a trajetória",
+                "en-US": "Tell your story"
+              }
+            },
+            {
+              "id": "i2",
+              "title": {
+                "pt-BR": "Perguntas difíceis",
+                "en-US": "Hard questions"
+              }
+            },
+            {
+              "id": "i3",
+              "title": {
+                "pt-BR": "Simulação",
+                "en-US": "Mock interview"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

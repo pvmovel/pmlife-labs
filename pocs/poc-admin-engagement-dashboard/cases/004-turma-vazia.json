@@ -1,0 +1,66 @@
+{
+  "description": "a turma vazia: tudo zero, sem ponto de parada",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": 1,
+      "slug": "a"
+    },
+    {
+      "id": 2,
+      "slug": "b"
+    }
+  ],
+  "cohortId": 2,
+  "learners": [
+    {
+      "count": 5,
+      "name": "Ana",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 00:00:00",
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 0,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 0,
+      "completedPercent": 0
+    },
+    "funnel": [
+      [
+        0,
+        0
+      ]
+    ],
+    "stop": null,
+    "cohorts": [
+      {
+        "cohortId": 2,
+        "enrolled": 0,
+        "active7": 0,
+        "active30": 0,
+        "completedByPhase": [
+          0
+        ]
+      }
+    ],
+    "learners": []
+  }
+}

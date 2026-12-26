@@ -49,6 +49,12 @@ jobs:
       SPIKE_PGSQL_DB: spike
       SPIKE_PGSQL_USER: spike
       SPIKE_PGSQL_PASS: spikepw
+      # O MySQL 5.7 da PoC do painel de engajamento (US80), no serviço mysql57.
+      ENGAGE_MYSQL_HOST: 127.0.0.1
+      ENGAGE_MYSQL_PORT: 13306
+      ENGAGE_MYSQL_DB: engage
+      ENGAGE_MYSQL_USER: engage
+      ENGAGE_MYSQL_PASS: engagepw
       # Servidores SMTP de teste (Mailpit) para o spike de recuperação de senha: um sem TLS e um com TLS implícito.
       SPIKE_SMTP_HOST: 127.0.0.1
       SPIKE_SMTP_PORT: 1025
@@ -68,6 +74,18 @@ jobs:
         ports: ['3306:3306']
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -uspike -pspikepw --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+      # US80: o painel de engajamento mede as consultas no MySQL da hospedagem (o 5.7), não no 8.4 dos spikes.
+      mysql57:
+        image: mysql:5.7
+        env:
+          MYSQL_ROOT_PASSWORD: rootpw
+          MYSQL_DATABASE: engage
+          MYSQL_USER: engage
+          MYSQL_PASSWORD: engagepw
+        ports: ['13306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uengage -pengagepw --silent"
           --health-interval=5s --health-timeout=5s --health-retries=24
       postgres:
         image: postgres:16

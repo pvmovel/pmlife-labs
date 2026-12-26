@@ -1,0 +1,147 @@
+{
+  "description": "Gherkin \"Onde os alunos param\": 15 concluíram a fase 1 e só 4 a fase 2, e a fase 2 é o ponto de parada",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c3",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1",
+          "m2"
+        ]
+      },
+      {
+        "id": "f2",
+        "missions": [
+          "m3",
+          "m4",
+          "m5"
+        ]
+      },
+      {
+        "id": "f3",
+        "missions": [
+          "m6"
+        ]
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": 1,
+      "slug": "a"
+    }
+  ],
+  "learners": [
+    {
+      "count": 5,
+      "name": "Bia",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 10:00:00",
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 6,
+      "name": "Caio",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 10:00:00",
+      "completed": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "count": 4,
+      "name": "Duda",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 10:00:00",
+      "completed": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "count": 1,
+      "name": "Eva",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 10:00:00",
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    {
+      "count": 4,
+      "name": "Gil",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": "2026-12-24 10:00:00",
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 20,
+      "pending": 0,
+      "active7": 20,
+      "active30": 20,
+      "completed": 4,
+      "completedPercent": 20
+    },
+    "funnel": [
+      [
+        15,
+        75
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        20
+      ]
+    ],
+    "stop": {
+      "phaseId": "f2",
+      "reached": 15,
+      "completed": 4,
+      "dropPercent": 73,
+      "mission": {
+        "id": "m3",
+        "stuck": 6
+      }
+    },
+    "cohorts": [
+      {
+        "cohortId": 1,
+        "enrolled": 20,
+        "active7": 20,
+        "active30": 20,
+        "completedByPhase": [
+          15,
+          4,
+          4
+        ]
+      }
+    ]
+  }
+}

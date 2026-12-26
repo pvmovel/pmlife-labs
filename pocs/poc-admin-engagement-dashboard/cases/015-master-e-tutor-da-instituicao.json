@@ -1,0 +1,22 @@
+{
+  "description": "o master e o tutor da instituição veem a lista por aluno de todo curso",
+  "kind": "visibility",
+  "checks": [
+    [
+      {
+        "tenantRole": "tenant_admin",
+        "courseRoles": {}
+      },
+      "dados",
+      "learners"
+    ],
+    [
+      {
+        "tenantRole": "tutor",
+        "courseRoles": {}
+      },
+      "idiomas",
+      "learners"
+    ]
+  ]
+}

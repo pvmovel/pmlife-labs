@@ -1,0 +1,117 @@
+{
+  "description": "a parada é a fase em que mais alunos param, em número: a última fase perde 50% (5 alunos), mas a primeira perde 8",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c3",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1",
+          "m2"
+        ]
+      },
+      {
+        "id": "f2",
+        "missions": [
+          "m3",
+          "m4",
+          "m5"
+        ]
+      },
+      {
+        "id": "f3",
+        "missions": [
+          "m6"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 8,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": []
+    },
+    {
+      "count": 2,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "count": 5,
+      "name": "Caio",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ]
+    },
+    {
+      "count": 5,
+      "name": "Duda",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 20,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 5,
+      "completedPercent": 25
+    },
+    "funnel": [
+      [
+        12,
+        60
+      ],
+      [
+        10,
+        50
+      ],
+      [
+        5,
+        25
+      ]
+    ],
+    "stop": {
+      "phaseId": "f1",
+      "reached": 20,
+      "completed": 12,
+      "dropPercent": 40,
+      "mission": {
+        "id": "m1",
+        "stuck": 8
+      }
+    },
+    "cohorts": []
+  }
+}

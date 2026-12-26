@@ -1,0 +1,79 @@
+{
+  "description": "o aluno sem turma conta no curso, mas não na linha de nenhuma turma",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": 1,
+      "slug": "a"
+    }
+  ],
+  "learners": [
+    {
+      "count": 2,
+      "name": "Ana",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 3,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 5,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 2,
+      "completedPercent": 40
+    },
+    "funnel": [
+      [
+        2,
+        40
+      ]
+    ],
+    "stop": {
+      "phaseId": "f1",
+      "reached": 5,
+      "completed": 2,
+      "dropPercent": 60,
+      "mission": {
+        "id": "m1",
+        "stuck": 3
+      }
+    },
+    "cohorts": [
+      {
+        "cohortId": 1,
+        "enrolled": 2,
+        "active7": 0,
+        "active30": 0,
+        "completedByPhase": [
+          2
+        ]
+      }
+    ]
+  }
+}

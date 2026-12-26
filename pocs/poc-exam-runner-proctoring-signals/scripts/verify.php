@@ -197,12 +197,12 @@ if ($env === null) {
     $row = $store->find(1, $id);
     check($st === 200 && $row['state']['slots'][0]['answer'] === $keysOf('relampago')[$qs[0]['id']]['key'] && $row['state']['slots'][2]['flagged'] === true && $row['state']['tabExits'] === 3 && count($row['state']['ips']) === 2, 'a tentativa volta igual do banco: a resposta, a marcação, as saídas da aba e os IPs em hash');
     check(strlen((string) $pdo->query('SELECT ip_hashes FROM poc_exam_attempts WHERE id = ' . $id)->fetchColumn()) === 65 && !str_contains((string) $pdo->query('SELECT ip_hashes FROM poc_exam_attempts')->fetchColumn(), '10.0.0'), 'o IP fica só em hash (nenhum IP em claro no banco)');
-    [$st, $body] = $mysql->act($id, ['op' => 'goTo', 'index' => 0], $A, null, 0, 'pt-BR');
-    check($st === 409 && $body['error']['code'] === 'BACK_NOT_ALLOWED', 'sem voltar: 409 BACK_NOT_ALLOWED');
     $now += 30;
     [$st, $body] = $mysql->act($id, ['op' => 'answer', 'questionId' => $qs[0]['id'], 'value' => 'b'], $A, null, 0, 'pt-BR');
     $row = $store->find(1, $id);
     check($st === 409 && $body['error']['code'] === 'QUESTION_TIME_UP' && $row['state']['lateAnswers'] === 1 && $row['state']['current'] === 1, 'a resposta depois do tempo da questão: recusada, vira um sinal, e a prova já avançou');
+    [$st, $body] = $mysql->act($id, ['op' => 'goTo', 'index' => 0], $A, null, 0, 'pt-BR');
+    check($st === 409 && $body['error']['code'] === 'BACK_NOT_ALLOWED', 'sem voltar: a questão 1 não reabre (409 BACK_NOT_ALLOWED)');
 
     // Dois pedidos ao mesmo tempo: o RacyStore grava, logo antes do 1º save, o pedido concorrente pela outra conexão.
     $other = new MysqlExamStore(Demo::pdo($env), 7);
@@ -264,7 +264,7 @@ if ($env === null) {
         $pdo->exec("INSERT INTO poc_exam_people (id, display_name) VALUES ({$u}, 'Aluno {$u}')");
         (new ExamService($store, $bank, $clock, $u))->start($u % 2 === 0 ? 'prova-dev' : 'relampago', $A, null, 0, 'pt-BR');
     }
-    $pdo->exec('ANALYZE TABLE poc_exam_attempts, poc_exam_answers, poc_exam_people');
+    $pdo->query('ANALYZE TABLE poc_exam_attempts, poc_exam_answers, poc_exam_people')->fetchAll(); // devolve linhas: lidas, para não ficar pendente
     $plan = static function (string $sql, array $args) use ($pdo): array {
         $st = $pdo->prepare('EXPLAIN ' . $sql);
         $st->execute($args);

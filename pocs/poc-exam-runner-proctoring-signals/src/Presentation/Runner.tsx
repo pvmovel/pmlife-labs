@@ -34,7 +34,6 @@ export function Runner({ port, first, lang, t, onFinished, onError }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [strikes, setStrikes] = useState<Record<string, readonly string[]>>({});
   const exits = useRef(0);
-  const busy = useRef(false);
   const userNav = useRef(false);
   const announced = useRef<string>('');
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -63,25 +62,37 @@ export function Runner({ port, first, lang, t, onFinished, onError }: Props) {
     [t, onFinished],
   );
 
+  // Os pedidos vão em fila, um de cada vez: a ação do aluno que chega durante outro pedido espera e nunca se perde. Só
+  // a conferência (view) fica de fora quando já há pedido na fila, porque a resposta dele já traz a tentativa nova.
+  const latest = useRef<AttemptView | null>(first.attempt);
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const pending = useRef(0);
   const send = useCallback(
-    async (action: ExamAction) => {
-      if (!attempt || busy.current) return;
-      busy.current = true;
-      const n = exits.current;
-      exits.current = 0;
-      try {
-        const out = await port.act(attempt.id, action, lang, n);
-        // O aparelho que perdeu a prova não grava nada: as saídas vão junto quando ele a retomar.
-        if (!out.ok && out.code === 'EXAM_MOVED') exits.current += n;
-        receive(out, attempt);
-      } catch {
-        exits.current += n;
-        onError();
-      } finally {
-        busy.current = false;
-      }
+    (action: ExamAction): Promise<void> => {
+      if (latest.current === null || (action.action === 'view' && pending.current > 0)) return queue.current;
+      pending.current += 1;
+      const run = async () => {
+        const before = latest.current;
+        const n = exits.current;
+        exits.current = 0;
+        try {
+          if (before === null) return;
+          const out = await port.act(before.id, action, lang, n);
+          // O aparelho que perdeu a prova não grava nada: as saídas vão junto quando ele a retomar.
+          if (!out.ok && out.code === 'EXAM_MOVED') exits.current += n;
+          if (out.attempt) latest.current = out.attempt;
+          receive(out, before);
+        } catch {
+          exits.current += n;
+          onError();
+        } finally {
+          pending.current -= 1;
+        }
+      };
+      queue.current = queue.current.then(run);
+      return queue.current;
     },
-    [attempt, port, lang, receive, onError],
+    [port, lang, receive, onError],
   );
 
   // A prova abre com o foco no título da questão (o leitor de tela começa por ela).

@@ -115,6 +115,24 @@ describe('a demo do simulado', () => {
     await waitFor(() => expect(port.calls.at(-1)).toEqual({ action: 'takeover', exits: 1 }));
   });
 
+  it('a resposta clicada durante outro pedido espera na fila e não se perde', async () => {
+    const port = new FakeExamPort(EXAMS);
+    await openExam(port);
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const act = port.act.bind(port);
+    port.act = async (...args) => {
+      if (args[1].action === 'mark') await gate;
+      return act(...args);
+    };
+    await key('f'); // a marcação fica presa no servidor
+    fireEvent.click(screen.getByTestId('option-a'));
+    release();
+    await screen.findByTestId('saved');
+    expect(port.calls.map((c) => c.action).slice(-2)).toEqual(['mark', 'answer']);
+    expect(screen.getByTestId('map-1')).toHaveAccessibleName('Questão 1: respondida, marcada como dúvida, atual');
+  });
+
   it('a cópia do enunciado bloqueada quando o simulado pede', async () => {
     const port = new FakeExamPort(EXAMS);
     await openExam(port);

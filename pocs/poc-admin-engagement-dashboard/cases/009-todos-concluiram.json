@@ -1,0 +1,47 @@
+{
+  "description": "todos concluíram: 100% e nenhum ponto de parada",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 5,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-20 00:00:00",
+      "completed": [
+        "m1"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 5,
+      "pending": 0,
+      "active7": 5,
+      "active30": 5,
+      "completed": 5,
+      "completedPercent": 100
+    },
+    "funnel": [
+      [
+        5,
+        100
+      ]
+    ],
+    "stop": null,
+    "cohorts": []
+  }
+}

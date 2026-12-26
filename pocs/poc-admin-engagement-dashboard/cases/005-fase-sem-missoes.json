@@ -1,0 +1,85 @@
+{
+  "description": "a fase sem missões passa para quem concluiu as anteriores, e não vira ponto de parada",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c5",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      },
+      {
+        "id": "f2",
+        "missions": []
+      },
+      {
+        "id": "f3",
+        "missions": [
+          "m2"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 6,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 4,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 10,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 4,
+      "completedPercent": 40
+    },
+    "funnel": [
+      [
+        10,
+        100
+      ],
+      [
+        10,
+        100
+      ],
+      [
+        4,
+        40
+      ]
+    ],
+    "stop": {
+      "phaseId": "f3",
+      "reached": 10,
+      "completed": 4,
+      "dropPercent": 60,
+      "mission": {
+        "id": "m2",
+        "stuck": 6
+      }
+    },
+    "cohorts": []
+  }
+}

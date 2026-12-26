@@ -1,0 +1,80 @@
+{
+  "description": "a matrícula pendente só entra na contagem dela, e a recusada não aparece",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 3,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 2,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "pending",
+      "lastActivity": null,
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Caio",
+      "cohortId": null,
+      "status": "rejected",
+      "lastActivity": null,
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 3,
+      "pending": 2,
+      "active7": 0,
+      "active30": 0,
+      "completed": 3,
+      "completedPercent": 100
+    },
+    "funnel": [
+      [
+        3,
+        100
+      ]
+    ],
+    "stop": null,
+    "cohorts": [],
+    "learners": [
+      [
+        "Ana 01",
+        null,
+        null
+      ],
+      [
+        "Ana 02",
+        null,
+        null
+      ],
+      [
+        "Ana 03",
+        null,
+        null
+      ]
+    ]
+  }
+}

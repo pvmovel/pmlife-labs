@@ -1,0 +1,26 @@
+{
+  "description": "o tutor do curso vê a lista por aluno do curso dele, e nada do outro",
+  "kind": "visibility",
+  "checks": [
+    [
+      {
+        "tenantRole": "student",
+        "courseRoles": {
+          "dados": "tutor"
+        }
+      },
+      "dados",
+      "learners"
+    ],
+    [
+      {
+        "tenantRole": "student",
+        "courseRoles": {
+          "dados": "tutor"
+        }
+      },
+      "idiomas",
+      "none"
+    ]
+  ]
+}

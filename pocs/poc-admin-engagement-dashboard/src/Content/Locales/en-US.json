@@ -1,0 +1,92 @@
+{
+  "title": "Engagement dashboard",
+  "lead": "{institution}: how many students are active, how far each cohort gets and where they stop. Everything comes from what the server already stores; nothing tracks the student.",
+  "keys": "Shortcut: L switches the language. Everything else works with Tab and Enter.",
+  "language": "Português",
+  "languageLabel": "Switch the language to Portuguese (L key)",
+  "demo": {
+    "legend": "View as",
+    "roles": {
+      "master": "Institution master",
+      "author": "Author of English for work",
+      "tutor": "Tutor of Data analysis",
+      "student": "Student"
+    },
+    "note": "In the demo, the role comes from this choice; in the product, from the admin session. The server filters the response in both cases."
+  },
+  "filters": {
+    "course": "Course",
+    "cohort": "Cohort",
+    "allCohorts": "All cohorts"
+  },
+  "cards": {
+    "label": "The course numbers",
+    "enrolled": "Enrolled",
+    "pending": "{n} pending",
+    "active7": "Active in 7 days",
+    "active30": "Active in 30 days",
+    "completed": "Completed the course",
+    "ofEnrolled": "{p}% of enrolled",
+    "activeHint": "Completed a mission, took a quiz, reviewed a flashcard or wrote in the chat."
+  },
+  "funnel": {
+    "caption": "Completion by phase",
+    "phase": "Phase",
+    "completed": "Completed",
+    "percent": "% of enrolled",
+    "stop": "Where they stop",
+    "stopBadge": "Biggest drop: −{p}% ({lost} of {reached} students stop here)",
+    "mission": "Where most stop: {mission} ({n} students)",
+    "noStop": "No phase with stalled students."
+  },
+  "cohorts": {
+    "caption": "By cohort: how many completed each phase",
+    "cohort": "Cohort",
+    "enrolled": "Enrolled",
+    "active7": "Active in 7 days",
+    "none": "The course has no cohorts."
+  },
+  "learners": {
+    "caption": "Students, from the most stalled to the most recent",
+    "search": "Search by name",
+    "name": "Student",
+    "phase": "Current phase",
+    "last": "Last action",
+    "done": "Completed the course",
+    "never": "Never acted",
+    "today": "Today",
+    "days": "{n} days ago",
+    "oneDay": "1 day ago",
+    "empty": "No student with that name.",
+    "aggregate": "You only see this course's numbers: the per-student list belongs to the master and the tutor."
+  },
+  "export": {
+    "button": "Export CSV",
+    "done": "CSV downloaded: {file}. Numbers only, no names or e-mails."
+  },
+  "csv": {
+    "course": "Course",
+    "cohort": "Cohort",
+    "all": "All",
+    "generated": "Generated at (UTC)",
+    "metric": "Metric",
+    "value": "Value",
+    "phase": "Phase",
+    "completed": "Completed",
+    "percent": "% of enrolled",
+    "file": "engagement",
+    "allFile": "all"
+  },
+  "scroll": "Table {name}: scroll sideways to see every column",
+  "loading": "Loading the dashboard…",
+  "errors": {
+    "FORBIDDEN": "This role does not see the engagement dashboard: only the institution master and the course staff.",
+    "COURSE_NOT_FOUND": "This course does not exist.",
+    "COHORT_NOT_IN_COURSE": "This cohort is not in this course.",
+    "UNAVAILABLE": "The dashboard is down. Try again in a moment.",
+    "NETWORK": "No connection to the server.",
+    "INVALID_RESPONSE": "The server answered in the wrong format.",
+    "other": "The dashboard could not be loaded."
+  },
+  "footer": "Fictional data, generated again every day. PMLife Labs, US80."
+}

@@ -1,0 +1,115 @@
+{
+  "description": "a lista por aluno: quem nunca agiu primeiro, depois do mais parado ao mais recente, e o nome no empate",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 1,
+      "name": "Zé",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 1,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-01 00:00:00",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Caio",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-11-01 00:00:00",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Duda",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-01 00:00:00",
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 5,
+      "pending": 0,
+      "active7": 0,
+      "active30": 2,
+      "completed": 1,
+      "completedPercent": 20
+    },
+    "funnel": [
+      [
+        1,
+        20
+      ]
+    ],
+    "stop": {
+      "phaseId": "f1",
+      "reached": 5,
+      "completed": 1,
+      "dropPercent": 80,
+      "mission": {
+        "id": "m1",
+        "stuck": 4
+      }
+    },
+    "cohorts": [],
+    "learners": [
+      [
+        "Ana 01",
+        null,
+        null
+      ],
+      [
+        "Zé 01",
+        0,
+        null
+      ],
+      [
+        "Caio 01",
+        0,
+        "2026-11-01 00:00:00"
+      ],
+      [
+        "Bia 01",
+        0,
+        "2026-12-01 00:00:00"
+      ],
+      [
+        "Duda 01",
+        0,
+        "2026-12-01 00:00:00"
+      ]
+    ]
+  }
+}

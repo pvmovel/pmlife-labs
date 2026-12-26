@@ -1,0 +1,30 @@
+{
+  "title": "Painel de engajamento: quem está ativo, quanto cada turma avança e onde os alunos param",
+  "summary": "O master da instituição, o autor e o tutor de um curso veem quantos alunos estão ativos em 7 e em 30 dias, a conclusão por fase e por turma, a fase e a missão em que mais alunos param e, para o master e o tutor, a lista por aluno. Tudo sai do que o servidor já guarda (as missões, o quiz, os flashcards e o chat, com a data), sem rastreamento novo, e o CSV leva só números.",
+  "problem": "A instituição precisa provar que os alunos usam a plataforma e saber onde eles travam, e o investidor pede a métrica de tração. Mas não se pode rastrear o aluno (LGPD: nada de tempo de tela nem cliques), o autor do curso não deve ver os nomes, o CSV não pode levar e-mail nem abrir uma fórmula no Excel, e a hospedagem é um MySQL 5.7 compartilhado, sem CTE nem window function.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 19 casos (as janelas de 7 e 30 dias com as bordas, a fase sem missões, a parada em alunos e não em percentual, a missão que mais falta, quem vê o quê e o CSV sem fórmula). As consultas usam só os índices que as tabelas do produto já têm e dão o mesmo painel que a memória; no MySQL 5.7, 2.000 alunos num curso de 30 missões saem em menos de 300 ms. O servidor filtra por papel (o autor nem recebe a lista), e um e2e no Chrome prova tudo pelo teclado, pelo clique, pelo toque e num celular de 390 px.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "TypeScript",
+    "React",
+    "LGPD",
+    "Desempenho",
+    "Acessibilidade",
+    "Teclado",
+    "Vitest",
+    "Puppeteer",
+    "Custo zero"
+  ],
+  "roadmap": "US80",
+  "date": "2026-12-25",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre como o master da instituição, com a parada destacada na Estatística. Em \"Ver como\", troque o papel pelas setas: a autora do Inglês vê só os números (a lista por aluno nem chega do servidor), o tutor vê a lista do curso dele e o aluno recebe a recusa. Filtre a turma, busque um aluno pelo nome, troque o idioma com o L e exporte o CSV: só números, sem nome nem e-mail. Tudo funciona só pelo teclado. A escola e os alunos são fictícios, e os dados são gerados de novo a cada dia."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + Vitest + verify.php + e2e no Chrome headless (teclado, clique, toque, celular)\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name engage-mysql -e MYSQL_ROOT_PASSWORD=rootpw -e MYSQL_DATABASE=engage \\\n  -e MYSQL_USER=engage -e MYSQL_PASSWORD=engagepw -p 127.0.0.1:13306:3306 mysql:5.7\nexport ENGAGE_MYSQL_HOST=127.0.0.1 ENGAGE_MYSQL_PORT=13306 ENGAGE_MYSQL_DB=engage ENGAGE_MYSQL_USER=engage ENGAGE_MYSQL_PASS=engagepw\nphp scripts/verify.php\ndocker stop engage-mysql",
+  "dependsOn": []
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Gherkin \"Exportar\": o CSV com ponto e vírgula, e o texto que vira fórmula no Excel ganha o apóstrofo",
+  "kind": "csv",
+  "rows": [
+    [
+      "Fase",
+      "Concluíram"
+    ],
+    [
+      "=SOMA(A1)",
+      3
+    ],
+    [
+      "-5",
+      -5
+    ],
+    [
+      "a;b",
+      "diz \"oi\""
+    ],
+    [
+      "@x",
+      "linha\nnova"
+    ],
+    [
+      "+1",
+      "ok"
+    ]
+  ],
+  "expect": "Fase;Concluíram\r\n'=SOMA(A1);3\r\n'-5;-5\r\n\"a;b\";\"diz \"\"oi\"\"\"\r\n'@x;\"linha\nnova\"\r\n'+1;ok\r\n"
+}

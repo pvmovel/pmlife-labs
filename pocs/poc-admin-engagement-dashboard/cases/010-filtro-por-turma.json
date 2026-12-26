@@ -1,0 +1,75 @@
+{
+  "description": "o filtro por turma: só os alunos dela, e só a linha dela",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": 1,
+      "slug": "a"
+    },
+    {
+      "id": 2,
+      "slug": "b"
+    }
+  ],
+  "cohortId": 1,
+  "learners": [
+    {
+      "count": 3,
+      "name": "Ana",
+      "cohortId": 1,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1"
+      ]
+    },
+    {
+      "count": 7,
+      "name": "Bia",
+      "cohortId": 2,
+      "status": "active",
+      "lastActivity": null,
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 3,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 3,
+      "completedPercent": 100
+    },
+    "funnel": [
+      [
+        3,
+        100
+      ]
+    ],
+    "stop": null,
+    "cohorts": [
+      {
+        "cohortId": 1,
+        "enrolled": 3,
+        "active7": 0,
+        "active30": 0,
+        "completedByPhase": [
+          3
+        ]
+      }
+    ]
+  }
+}

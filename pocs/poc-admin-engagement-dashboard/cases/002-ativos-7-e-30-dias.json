@@ -1,0 +1,102 @@
+{
+  "description": "as janelas de 7 e 30 dias com as bordas exatas; a ação no futuro e quem nunca agiu não contam",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 1,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-18 12:00:00",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Beto",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-18 11:59:59",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Cris",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-11-25 12:00:00",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Davi",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-11-25 11:59:59",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Eli",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-25 12:00:01",
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Fábio",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": []
+    },
+    {
+      "count": 1,
+      "name": "Gabi",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": "2026-12-25 12:00:00",
+      "completed": []
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 7,
+      "pending": 0,
+      "active7": 2,
+      "active30": 4,
+      "completed": 0,
+      "completedPercent": 0
+    },
+    "funnel": [
+      [
+        0,
+        0
+      ]
+    ],
+    "stop": {
+      "phaseId": "f1",
+      "reached": 7,
+      "completed": 0,
+      "dropPercent": 100,
+      "mission": {
+        "id": "m1",
+        "stuck": 7
+      }
+    },
+    "cohorts": []
+  }
+}

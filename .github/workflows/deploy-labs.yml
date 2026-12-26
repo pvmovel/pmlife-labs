@@ -675,6 +675,30 @@ jobs:
           TL_BASE="${LABS_URL}/pocs/poc-tenant-labels/dist"
           TL_JS=$(curl -sS -A "pmlife-labs-smoke" "${TL_BASE}/" | grep -o 'assets/index-[^"]*\.js' | head -1)
           [ -n "$TL_JS" ] && header "/pocs/poc-tenant-labels/dist/${TL_JS}" "immutable" || { echo "::error::não achei o bundle com hash dos nomes da instituição"; fail=1; }
+          # US80: o painel de engajamento. O HTML sem cache e o bundle com hash; o código, as regras, os casos, a migration e os
+          # scripts bloqueados (403). A API prova o env, o banco, as tabelas poc_engagement_* (criadas à mão no phpMyAdmin) e
+          # o filtro por papel: a autora recebe só os números (a lista por aluno vazia), o aluno recebe 403 e nada tem e-mail.
+          check "/catalogo/poc-admin-engagement-dashboard/" 200
+          check "/pocs/poc-admin-engagement-dashboard/dist/" 200
+          header "/pocs/poc-admin-engagement-dashboard/dist/" "no-cache"
+          for path in src/Domain/Engagement.ts php/Demo.php php/Engagement.php cases/001-gherkin-onde-param.json migrations/mysql/001_create_poc_engagement.sql scripts/verify.php src/Content/courses.json; do
+            check "/pocs/poc-admin-engagement-dashboard/${path}" 403
+          done
+          EG_BASE="${LABS_URL}/pocs/poc-admin-engagement-dashboard"
+          EG_JS=$(curl -sS -A "pmlife-labs-smoke" "${EG_BASE}/dist/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$EG_JS" ] && header "/pocs/poc-admin-engagement-dashboard/dist/${EG_JS}" "immutable" || { echo "::error::não achei o bundle com hash do painel de engajamento"; fail=1; }
+          EG_AUTHOR=$(curl -sS -A "pmlife-labs-smoke" "${EG_BASE}/public/api/engagement.php?role=author&course=idiomas") || true
+          case "$EG_AUTHOR" in
+            '{"data":{"institution"'*'"visibility":"aggregate"'*'"learners":[]'*) echo "ok  engajamento: a autora recebe só os números (o banco e as tabelas no ar)" ;;
+            *) echo "::error::engajamento: a resposta da autora veio ${EG_AUTHOR:0:200}"; fail=1 ;;
+          esac
+          EG_MASTER=$(curl -sS -A "pmlife-labs-smoke" "${EG_BASE}/public/api/engagement.php?role=master&course=dados") || true
+          case "$EG_MASTER" in
+            *'@'*) echo "::error::engajamento: a resposta do master tem um @"; fail=1 ;;
+            '{"data":{"institution"'*'"learners":[{"name"'*) echo "ok  engajamento: o master recebe a lista por aluno, sem e-mail" ;;
+            *) echo "::error::engajamento: a resposta do master veio ${EG_MASTER:0:200}"; fail=1 ;;
+          esac
+          check "/pocs/poc-admin-engagement-dashboard/public/api/engagement.php?role=student" 403
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

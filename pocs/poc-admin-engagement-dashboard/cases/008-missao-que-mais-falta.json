@@ -1,0 +1,107 @@
+{
+  "description": "a missão do ponto de parada é a primeira que falta a cada um, mesmo fora de ordem; no empate, a mais cedo",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c3",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1",
+          "m2"
+        ]
+      },
+      {
+        "id": "f2",
+        "missions": [
+          "m3",
+          "m4",
+          "m5"
+        ]
+      },
+      {
+        "id": "f3",
+        "missions": [
+          "m6"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 2,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2",
+        "m4"
+      ]
+    },
+    {
+      "count": 2,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m5"
+      ]
+    },
+    {
+      "count": 1,
+      "name": "Caio",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 5,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 0,
+      "completedPercent": 0
+    },
+    "funnel": [
+      [
+        5,
+        100
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "stop": {
+      "phaseId": "f2",
+      "reached": 5,
+      "completed": 0,
+      "dropPercent": 100,
+      "mission": {
+        "id": "m3",
+        "stuck": 2
+      }
+    },
+    "cohorts": []
+  }
+}

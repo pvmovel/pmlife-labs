@@ -1,0 +1,92 @@
+{
+  "title": "Painel de engajamento",
+  "lead": "{institution}: quantos alunos estão ativos, quanto cada turma avança e onde eles param. Tudo sai do que o servidor já guarda; nada rastreia o aluno.",
+  "keys": "Atalho: L troca o idioma. O resto funciona pelo Tab e pelo Enter.",
+  "language": "English",
+  "languageLabel": "Trocar o idioma para o inglês (tecla L)",
+  "demo": {
+    "legend": "Ver como",
+    "roles": {
+      "master": "Master da instituição",
+      "author": "Autora do Inglês para o trabalho",
+      "tutor": "Tutor do Análise de dados",
+      "student": "Aluno"
+    },
+    "note": "Na demo, o papel vem desta escolha; no produto, da sessão do admin. O servidor filtra a resposta nos dois casos."
+  },
+  "filters": {
+    "course": "Curso",
+    "cohort": "Turma",
+    "allCohorts": "Todas as turmas"
+  },
+  "cards": {
+    "label": "Os números do curso",
+    "enrolled": "Matriculados",
+    "pending": "{n} pendentes",
+    "active7": "Ativos em 7 dias",
+    "active30": "Ativos em 30 dias",
+    "completed": "Concluíram o curso",
+    "ofEnrolled": "{p}% dos matriculados",
+    "activeHint": "Concluiu missão, fez quiz, revisou flashcard ou escreveu no chat."
+  },
+  "funnel": {
+    "caption": "Conclusão por fase",
+    "phase": "Fase",
+    "completed": "Concluíram",
+    "percent": "% dos matriculados",
+    "stop": "Onde param",
+    "stopBadge": "Maior queda: −{p}% ({lost} de {reached} alunos param aqui)",
+    "mission": "Onde mais param: {mission} ({n} alunos)",
+    "noStop": "Nenhuma fase com alunos parados."
+  },
+  "cohorts": {
+    "caption": "Por turma: quantos concluíram cada fase",
+    "cohort": "Turma",
+    "enrolled": "Matriculados",
+    "active7": "Ativos em 7 dias",
+    "none": "O curso não tem turmas."
+  },
+  "learners": {
+    "caption": "Alunos, do mais parado ao mais recente",
+    "search": "Buscar pelo nome",
+    "name": "Aluno",
+    "phase": "Fase atual",
+    "last": "Última ação",
+    "done": "Concluiu o curso",
+    "never": "Nunca agiu",
+    "today": "Hoje",
+    "days": "Há {n} dias",
+    "oneDay": "Há 1 dia",
+    "empty": "Nenhum aluno com esse nome.",
+    "aggregate": "Você vê só os números deste curso: a lista por aluno é do master e do tutor."
+  },
+  "export": {
+    "button": "Exportar CSV",
+    "done": "CSV baixado: {file}. Só números, sem nome nem e-mail."
+  },
+  "csv": {
+    "course": "Curso",
+    "cohort": "Turma",
+    "all": "Todas",
+    "generated": "Gerado em (UTC)",
+    "metric": "Indicador",
+    "value": "Valor",
+    "phase": "Fase",
+    "completed": "Concluíram",
+    "percent": "% dos matriculados",
+    "file": "engajamento",
+    "allFile": "todas"
+  },
+  "scroll": "Tabela {name}: role para o lado para ver todas as colunas",
+  "loading": "Carregando o painel…",
+  "errors": {
+    "FORBIDDEN": "Este papel não vê o painel de engajamento: só o master da instituição e a equipe do curso.",
+    "COURSE_NOT_FOUND": "Este curso não existe.",
+    "COHORT_NOT_IN_COURSE": "Esta turma não é deste curso.",
+    "UNAVAILABLE": "O painel está fora do ar. Tente de novo em instantes.",
+    "NETWORK": "Sem conexão com o servidor.",
+    "INVALID_RESPONSE": "O servidor respondeu fora do formato.",
+    "other": "Não deu para carregar o painel."
+  },
+  "footer": "Dados fictícios, gerados de novo a cada dia. PMLife Labs, US80."
+}

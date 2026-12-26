@@ -1,0 +1,67 @@
+{
+  "description": "a missão que não está no curso (de outra versão) não conta",
+  "kind": "report",
+  "now": "2026-12-25 12:00:00",
+  "course": {
+    "id": "c1",
+    "phases": [
+      {
+        "id": "f1",
+        "missions": [
+          "m1"
+        ]
+      }
+    ]
+  },
+  "cohorts": [],
+  "learners": [
+    {
+      "count": 5,
+      "name": "Ana",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "velha",
+        "m1"
+      ]
+    },
+    {
+      "count": 5,
+      "name": "Bia",
+      "cohortId": null,
+      "status": "active",
+      "lastActivity": null,
+      "completed": [
+        "velha"
+      ]
+    }
+  ],
+  "expect": {
+    "summary": {
+      "enrolled": 10,
+      "pending": 0,
+      "active7": 0,
+      "active30": 0,
+      "completed": 5,
+      "completedPercent": 50
+    },
+    "funnel": [
+      [
+        5,
+        50
+      ]
+    ],
+    "stop": {
+      "phaseId": "f1",
+      "reached": 10,
+      "completed": 5,
+      "dropPercent": 50,
+      "mission": {
+        "id": "m1",
+        "stuck": 5
+      }
+    },
+    "cohorts": []
+  }
+}

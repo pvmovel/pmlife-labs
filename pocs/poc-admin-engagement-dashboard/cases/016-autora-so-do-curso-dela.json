@@ -1,0 +1,26 @@
+{
+  "description": "Gherkin \"Autor vê só os cursos dele\": a autora do Idiomas vê só os números dele, e nada do outro curso",
+  "kind": "visibility",
+  "checks": [
+    [
+      {
+        "tenantRole": "student",
+        "courseRoles": {
+          "idiomas": "author"
+        }
+      },
+      "idiomas",
+      "aggregate"
+    ],
+    [
+      {
+        "tenantRole": "student",
+        "courseRoles": {
+          "idiomas": "author"
+        }
+      },
+      "dados",
+      "none"
+    ]
+  ]
+}

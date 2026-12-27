@@ -1,0 +1,60 @@
+{
+  "kind": "status",
+  "description": "as horas mínimas somam as optativas mais curtas até o mínimo (as duas do 2º período: 20 + 30)",
+  "set": [
+    [
+      "periods.1.minElectives",
+      2
+    ]
+  ],
+  "completed": [],
+  "enrolled": false,
+  "expect": {
+    "complete": false,
+    "certificate": false,
+    "hours": 0,
+    "minimumHours": 310,
+    "periods": [
+      [
+        "p1",
+        [
+          "logica",
+          "git"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p2",
+        [
+          "javascript",
+          "banco"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p3",
+        [
+          "projeto"
+        ],
+        0,
+        0,
+        false
+      ]
+    ],
+    "states": {
+      "logica": "enroll",
+      "git": "enroll",
+      "ingles": "enroll",
+      "design": "enroll",
+      "javascript": "enroll",
+      "banco": "enroll",
+      "acessibilidade": "enroll",
+      "testes": "enroll",
+      "projeto": "enroll"
+    }
+  }
+}

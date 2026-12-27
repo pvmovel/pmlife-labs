@@ -1,0 +1,37 @@
+{
+  "kind": "validate",
+  "description": "a disciplina que não está no catálogo, no período e nos pré-requisitos",
+  "set": [
+    [
+      "periods.2.required.1",
+      "devops"
+    ],
+    [
+      "prerequisites.banco",
+      [
+        "logica",
+        "sql"
+      ]
+    ],
+    [
+      "prerequisites.devops",
+      [
+        "git"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "UNKNOWN_DISCIPLINE",
+      "at": "periods.2.required.1"
+    },
+    {
+      "code": "UNKNOWN_DISCIPLINE",
+      "at": "prerequisites.banco.1"
+    },
+    {
+      "code": "UNKNOWN_DISCIPLINE",
+      "at": "prerequisites.devops"
+    }
+  ]
+}

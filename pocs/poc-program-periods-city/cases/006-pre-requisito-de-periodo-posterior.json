@@ -1,0 +1,18 @@
+{
+  "kind": "validate",
+  "description": "o pré-requisito de um período posterior (o Git do 1º exigindo o JavaScript do 2º) é recusado",
+  "set": [
+    [
+      "prerequisites.git",
+      [
+        "javascript"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "PREREQUISITE_NOT_EARLIER",
+      "at": "prerequisites.git.0"
+    }
+  ]
+}

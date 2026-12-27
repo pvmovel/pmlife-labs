@@ -1,0 +1,56 @@
+{
+  "kind": "status",
+  "description": "as duas optativas do 1º período concluídas: contam até o mínimo (1), e as horas somam as duas",
+  "completed": [
+    "logica",
+    "git",
+    "ingles",
+    "design"
+  ],
+  "enrolled": true,
+  "expect": {
+    "complete": false,
+    "certificate": false,
+    "hours": 110,
+    "minimumHours": 280,
+    "periods": [
+      [
+        "p1",
+        [],
+        2,
+        1,
+        true
+      ],
+      [
+        "p2",
+        [
+          "javascript",
+          "banco"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p3",
+        [
+          "projeto"
+        ],
+        0,
+        0,
+        false
+      ]
+    ],
+    "states": {
+      "logica": "done",
+      "git": "done",
+      "ingles": "done",
+      "design": "done",
+      "javascript": "available",
+      "banco": "available",
+      "acessibilidade": "available",
+      "testes": "available",
+      "projeto": "locked:javascript,banco"
+    }
+  }
+}

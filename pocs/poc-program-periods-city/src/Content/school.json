@@ -1,0 +1,67 @@
+{
+  "institution": { "pt-BR": "Escola Horizonte (fictícia)", "en-US": "Horizonte School (fictional)" },
+  "program": {
+    "programId": "formacao-web",
+    "title": { "pt-BR": "Formação em Desenvolvimento Web", "en-US": "Web Development Program" },
+    "enrollment": "free",
+    "disciplines": [
+      { "courseId": "logica", "title": { "pt-BR": "Lógica de programação", "en-US": "Programming logic" }, "workloadHours": 40 },
+      { "courseId": "git", "title": { "pt-BR": "Git e versionamento", "en-US": "Git and version control" }, "workloadHours": 20 },
+      { "courseId": "ingles", "title": { "pt-BR": "Inglês técnico", "en-US": "Technical English" }, "workloadHours": 20 },
+      { "courseId": "design", "title": { "pt-BR": "Design de interfaces", "en-US": "Interface design" }, "workloadHours": 30 },
+      {
+        "courseId": "javascript",
+        "title": { "pt-BR": "JavaScript", "en-US": "JavaScript" },
+        "workloadHours": 60,
+        "phases": [
+          { "phaseId": "fundamentos", "workloadHours": 30 },
+          { "phaseId": "dom", "workloadHours": 30 }
+        ]
+      },
+      { "courseId": "banco", "title": { "pt-BR": "Banco de dados", "en-US": "Databases" }, "workloadHours": 40 },
+      { "courseId": "acessibilidade", "title": { "pt-BR": "Acessibilidade", "en-US": "Accessibility" }, "workloadHours": 20 },
+      { "courseId": "testes", "title": { "pt-BR": "Testes automatizados", "en-US": "Automated testing" }, "workloadHours": 30 },
+      { "courseId": "projeto", "title": { "pt-BR": "Projeto final", "en-US": "Final project" }, "workloadHours": 80 }
+    ],
+    "periods": [
+      {
+        "id": "p1",
+        "title": { "pt-BR": "1º período: a base", "en-US": "Term 1: the basics" },
+        "required": ["logica", "git"],
+        "electives": ["ingles", "design"],
+        "minElectives": 1
+      },
+      {
+        "id": "p2",
+        "title": { "pt-BR": "2º período: o código", "en-US": "Term 2: the code" },
+        "required": ["javascript", "banco"],
+        "electives": ["acessibilidade", "testes"],
+        "minElectives": 1
+      },
+      {
+        "id": "p3",
+        "title": { "pt-BR": "3º período: o projeto", "en-US": "Term 3: the project" },
+        "required": ["projeto"],
+        "electives": [],
+        "minElectives": 0
+      }
+    ],
+    "prerequisites": {
+      "javascript": ["logica"],
+      "banco": ["logica"],
+      "testes": ["git"],
+      "projeto": ["javascript", "banco"]
+    }
+  },
+  "missions": {
+    "logica": ["variaveis", "condicoes"],
+    "git": ["commit", "branch"],
+    "ingles": ["leitura"],
+    "design": ["prototipo"],
+    "javascript": ["funcoes", "eventos"],
+    "banco": ["tabelas", "consultas"],
+    "acessibilidade": ["contraste"],
+    "testes": ["unitario"],
+    "projeto": ["entrega"]
+  }
+}

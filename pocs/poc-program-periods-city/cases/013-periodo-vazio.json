@@ -1,0 +1,20 @@
+{
+  "kind": "validate",
+  "description": "o período sem nenhuma disciplina, e a disciplina que fica sem lugar",
+  "set": [
+    [
+      "periods.2.required",
+      []
+    ]
+  ],
+  "expect": [
+    {
+      "code": "EMPTY_PERIOD",
+      "at": "periods.2"
+    },
+    {
+      "code": "UNPLACED_DISCIPLINE",
+      "at": "disciplines.8"
+    }
+  ]
+}

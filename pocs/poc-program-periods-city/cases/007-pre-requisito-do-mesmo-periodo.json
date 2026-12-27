@@ -1,0 +1,18 @@
+{
+  "kind": "validate",
+  "description": "o pré-requisito do mesmo período também é recusado: ele vem sempre de um período anterior",
+  "set": [
+    [
+      "prerequisites.design",
+      [
+        "logica"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "PREREQUISITE_NOT_EARLIER",
+      "at": "prerequisites.design.0"
+    }
+  ]
+}

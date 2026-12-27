@@ -1,0 +1,18 @@
+{
+  "kind": "validate",
+  "description": "a disciplina como pré-requisito dela mesma é um círculo",
+  "set": [
+    [
+      "prerequisites.git",
+      [
+        "git"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.git.0"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "status",
+  "description": "o período só com optativas e o mínimo zero já está concluído",
+  "set": [
+    [
+      "periods.2.required",
+      []
+    ],
+    [
+      "periods.2.electives",
+      [
+        "projeto"
+      ]
+    ]
+  ],
+  "completed": [
+    "logica",
+    "git",
+    "ingles",
+    "javascript",
+    "banco",
+    "acessibilidade"
+  ],
+  "enrolled": true,
+  "expect": {
+    "complete": true,
+    "certificate": true,
+    "hours": 200,
+    "minimumHours": 200,
+    "periods": [
+      [
+        "p1",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p2",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p3",
+        [],
+        0,
+        0,
+        true
+      ]
+    ],
+    "states": {
+      "logica": "done",
+      "git": "done",
+      "ingles": "done",
+      "design": "available",
+      "javascript": "done",
+      "banco": "done",
+      "acessibilidade": "done",
+      "testes": "available",
+      "projeto": "available"
+    }
+  }
+}

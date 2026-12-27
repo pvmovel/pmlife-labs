@@ -1,0 +1,5 @@
+{
+  "kind": "validate",
+  "description": "o programa da escola fictícia (3 períodos, obrigatórias, optativas, pré-requisitos e as horas por fase) é válido",
+  "expect": []
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "validate",
+  "description": "a lista de pré-requisitos vazia ou com a disciplina repetida",
+  "set": [
+    [
+      "prerequisites.testes",
+      []
+    ],
+    [
+      "prerequisites.banco",
+      [
+        "logica",
+        "logica"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_LIST",
+      "at": "prerequisites.banco"
+    },
+    {
+      "code": "INVALID_LIST",
+      "at": "prerequisites.testes"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "validate",
+  "description": "a carga horária zero, em texto ou acima de 2.000 horas",
+  "set": [
+    [
+      "disciplines.0.workloadHours",
+      0
+    ],
+    [
+      "disciplines.1.workloadHours",
+      "20"
+    ],
+    [
+      "disciplines.2.workloadHours",
+      2001
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_WORKLOAD",
+      "at": "disciplines.0.workloadHours"
+    },
+    {
+      "code": "INVALID_WORKLOAD",
+      "at": "disciplines.1.workloadHours"
+    },
+    {
+      "code": "INVALID_WORKLOAD",
+      "at": "disciplines.2.workloadHours"
+    }
+  ]
+}

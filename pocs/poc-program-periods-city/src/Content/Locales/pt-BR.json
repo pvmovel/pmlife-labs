@@ -1,0 +1,98 @@
+{
+  "app": {
+    "eyebrow": "PMLife Labs · US73",
+    "title": "A cidade do programa",
+    "lead": "O programa (a graduação, a formação ou a trilha) junta disciplinas em períodos. A cidade sai do documento: um bairro por período e um prédio por disciplina. O servidor decide a matrícula, a trava do pré-requisito e os certificados.",
+    "keys": "Teclado: Tab chega ao mapa; as setas ← e → andam pelos prédios, ↑ e ↓ trocam de bairro, Home e End vão ao primeiro e ao último; E ou Enter abre a disciplina; Esc volta ao mapa.",
+    "language": "English",
+    "languageLabel": "Mudar o idioma para o inglês",
+    "fictional": "A escola, o programa e os alunos são fictícios. O que você faz fica só nesta sessão do navegador.",
+    "loading": "Carregando…",
+    "loadingCity": "Montando a cidade…"
+  },
+  "persona": {
+    "legend": "Ver como",
+    "bia": "Bia, sem matrícula",
+    "caio": "Caio, matriculado",
+    "reset": "Recomeçar a demo",
+    "resetDone": "A demo voltou ao início."
+  },
+  "enrollment": {
+    "none": "Sem matrícula no programa: as disciplinas ficam fechadas até a matrícula.",
+    "pending": "Matrícula pendente: aguardando a aprovação da escola.",
+    "active": "Matriculado no programa: a matrícula libera todas as disciplinas dele.",
+    "enroll": "Matricular-se no programa",
+    "enrolled": "Matrícula feita: as disciplinas do programa estão liberadas."
+  },
+  "summary": {
+    "heading": "A situação no programa",
+    "hours": "{hours} h concluídas de {minimum} h mínimas",
+    "period": "{title}",
+    "missingRequired": "faltam as obrigatórias: {list}",
+    "requiredDone": "obrigatórias concluídas",
+    "electives": "optativas: {counted} de {min} (concluídas: {done})",
+    "noElectives": "sem optativas",
+    "periodDone": "período concluído",
+    "complete": "Programa concluído."
+  },
+  "map": {
+    "heading": "O mapa da cidade",
+    "hint": "Um bairro por período, um prédio por disciplina.",
+    "neighborhood": "Bairro: {title}",
+    "required": "obrigatória",
+    "elective": "optativa",
+    "hours": "{hours} h",
+    "state": {
+      "done": "concluída",
+      "enroll": "fechada: falta a matrícula",
+      "locked": "com cadeado: falta {list}",
+      "available": "aberta"
+    }
+  },
+  "scene": {
+    "label": "A cidade do programa {title}: {count} bairros e {buildings} prédios. O prédio selecionado é {selected}. Use o mapa em lista para navegar.",
+    "none": "nenhum",
+    "required": "Obrigatória",
+    "elective": "Optativa"
+  },
+  "panel": {
+    "close": "Voltar ao mapa",
+    "kind": "Disciplina {kind} do {period}",
+    "hours": "Carga horária: {hours} h",
+    "phases": "Por fase: {list}",
+    "missions": "As missões",
+    "complete": "Concluir a missão",
+    "doneMission": "concluída",
+    "lockedNote": "Com cadeado: conclua antes {list}. O botão continua ativo para mostrar que o servidor recusa.",
+    "enrollNote": "Sem a matrícula no programa, o servidor recusa as missões.",
+    "missionDone": "Missão concluída: {mission}."
+  },
+  "errors": {
+    "NOT_ENROLLED": "O servidor recusou: falta a matrícula no programa.",
+    "PREREQUISITE_MISSING": "O servidor recusou: falta concluir {list}.",
+    "DISCIPLINE_NOT_FOUND": "Essa disciplina não existe.",
+    "MISSION_NOT_FOUND": "Essa missão não existe.",
+    "INVALID_CODE": "O código de matrícula não confere.",
+    "INVALID_REQUEST": "O pedido veio fora do formato.",
+    "UNAVAILABLE": "O servidor não respondeu. Tente de novo.",
+    "INVALID_RESPONSE": "A resposta do servidor veio fora do formato."
+  },
+  "certificates": {
+    "heading": "Os certificados",
+    "none": "Nenhum certificado ainda: cada disciplina concluída emite o dela, e o programa concluído emite o do programa.",
+    "program": "Certificado do programa: {title}, {hours} h, {count} disciplinas ({list}). Código de verificação {code}.",
+    "discipline": "{title}: {hours} h. Código {code}.",
+    "issued": "Certificado emitido: {title}."
+  },
+  "missions": {
+    "logica": { "variaveis": "Variáveis", "condicoes": "Condições" },
+    "git": { "commit": "O primeiro commit", "branch": "Branches" },
+    "ingles": { "leitura": "Ler a documentação" },
+    "design": { "prototipo": "O protótipo" },
+    "javascript": { "funcoes": "Funções", "eventos": "Eventos do DOM" },
+    "banco": { "tabelas": "Tabelas", "consultas": "Consultas" },
+    "acessibilidade": { "contraste": "O contraste" },
+    "testes": { "unitario": "O teste unitário" },
+    "projeto": { "entrega": "A entrega" }
+  }
+}

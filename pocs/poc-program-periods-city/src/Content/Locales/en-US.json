@@ -1,0 +1,98 @@
+{
+  "app": {
+    "eyebrow": "PMLife Labs · US73",
+    "title": "The program city",
+    "lead": "A program (a degree, a professional program or a track) groups courses into terms. The city comes from the document: one neighborhood per term and one building per course. The server decides the enrollment, the prerequisite lock and the certificates.",
+    "keys": "Keyboard: Tab reaches the map; ← and → move between buildings, ↑ and ↓ change neighborhood, Home and End go to the first and the last; E or Enter opens the course; Esc goes back to the map.",
+    "language": "Português",
+    "languageLabel": "Switch the language to Portuguese",
+    "fictional": "The school, the program and the learners are fictional. What you do stays only in this browser session.",
+    "loading": "Loading…",
+    "loadingCity": "Building the city…"
+  },
+  "persona": {
+    "legend": "View as",
+    "bia": "Bia, not enrolled",
+    "caio": "Caio, enrolled",
+    "reset": "Restart the demo",
+    "resetDone": "The demo is back to the start."
+  },
+  "enrollment": {
+    "none": "Not enrolled in the program: the courses stay closed until enrollment.",
+    "pending": "Enrollment pending: waiting for the school's approval.",
+    "active": "Enrolled in the program: the enrollment unlocks all of its courses.",
+    "enroll": "Enroll in the program",
+    "enrolled": "Enrolled: the program's courses are unlocked."
+  },
+  "summary": {
+    "heading": "Progress in the program",
+    "hours": "{hours} h completed of {minimum} h minimum",
+    "period": "{title}",
+    "missingRequired": "required courses missing: {list}",
+    "requiredDone": "required courses completed",
+    "electives": "electives: {counted} of {min} (completed: {done})",
+    "noElectives": "no electives",
+    "periodDone": "term completed",
+    "complete": "Program completed."
+  },
+  "map": {
+    "heading": "The city map",
+    "hint": "One neighborhood per term, one building per course.",
+    "neighborhood": "Neighborhood: {title}",
+    "required": "required",
+    "elective": "elective",
+    "hours": "{hours} h",
+    "state": {
+      "done": "completed",
+      "enroll": "closed: enrollment needed",
+      "locked": "locked: needs {list}",
+      "available": "open"
+    }
+  },
+  "scene": {
+    "label": "The city of the program {title}: {count} neighborhoods and {buildings} buildings. The selected building is {selected}. Use the list map to navigate.",
+    "none": "none",
+    "required": "Required",
+    "elective": "Elective"
+  },
+  "panel": {
+    "close": "Back to the map",
+    "kind": "{kind} course in {period}",
+    "hours": "Workload: {hours} h",
+    "phases": "By phase: {list}",
+    "missions": "The missions",
+    "complete": "Complete the mission",
+    "doneMission": "completed",
+    "lockedNote": "Locked: complete {list} first. The button stays enabled to show that the server refuses.",
+    "enrollNote": "Without the program enrollment, the server refuses the missions.",
+    "missionDone": "Mission completed: {mission}."
+  },
+  "errors": {
+    "NOT_ENROLLED": "The server refused: program enrollment needed.",
+    "PREREQUISITE_MISSING": "The server refused: complete {list} first.",
+    "DISCIPLINE_NOT_FOUND": "This course does not exist.",
+    "MISSION_NOT_FOUND": "This mission does not exist.",
+    "INVALID_CODE": "The enrollment code does not match.",
+    "INVALID_REQUEST": "The request was malformed.",
+    "UNAVAILABLE": "The server did not answer. Try again.",
+    "INVALID_RESPONSE": "The server's answer was malformed."
+  },
+  "certificates": {
+    "heading": "The certificates",
+    "none": "No certificate yet: each completed course issues its own, and the completed program issues the program's.",
+    "program": "Program certificate: {title}, {hours} h, {count} courses ({list}). Verification code {code}.",
+    "discipline": "{title}: {hours} h. Code {code}.",
+    "issued": "Certificate issued: {title}."
+  },
+  "missions": {
+    "logica": { "variaveis": "Variables", "condicoes": "Conditions" },
+    "git": { "commit": "The first commit", "branch": "Branches" },
+    "ingles": { "leitura": "Reading the docs" },
+    "design": { "prototipo": "The prototype" },
+    "javascript": { "funcoes": "Functions", "eventos": "DOM events" },
+    "banco": { "tabelas": "Tables", "consultas": "Queries" },
+    "acessibilidade": { "contraste": "Contrast" },
+    "testes": { "unitario": "The unit test" },
+    "projeto": { "entrega": "The delivery" }
+  }
+}

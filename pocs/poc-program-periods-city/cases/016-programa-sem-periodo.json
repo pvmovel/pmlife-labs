@@ -1,0 +1,16 @@
+{
+  "kind": "validate",
+  "description": "o programa sem período",
+  "set": [
+    [
+      "periods",
+      []
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_PERIODS",
+      "at": "periods"
+    }
+  ]
+}

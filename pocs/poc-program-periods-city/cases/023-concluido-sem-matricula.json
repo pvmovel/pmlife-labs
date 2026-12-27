@@ -1,0 +1,54 @@
+{
+  "kind": "status",
+  "description": "tudo concluído como cursos livres, sem a matrícula: o programa concluído, mas sem o certificado",
+  "completed": [
+    "logica",
+    "git",
+    "design",
+    "javascript",
+    "banco",
+    "acessibilidade",
+    "projeto"
+  ],
+  "enrolled": false,
+  "expect": {
+    "complete": true,
+    "certificate": false,
+    "hours": 290,
+    "minimumHours": 280,
+    "periods": [
+      [
+        "p1",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p2",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p3",
+        [],
+        0,
+        0,
+        true
+      ]
+    ],
+    "states": {
+      "logica": "done",
+      "git": "done",
+      "ingles": "enroll",
+      "design": "done",
+      "javascript": "done",
+      "banco": "done",
+      "acessibilidade": "done",
+      "testes": "enroll",
+      "projeto": "done"
+    }
+  }
+}

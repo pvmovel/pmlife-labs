@@ -1,0 +1,54 @@
+{
+  "kind": "status",
+  "description": "matriculado, no início: o 1º período e as disciplinas sem pré-requisito abertas, o resto com o cadeado e o motivo",
+  "completed": [],
+  "enrolled": true,
+  "expect": {
+    "complete": false,
+    "certificate": false,
+    "hours": 0,
+    "minimumHours": 280,
+    "periods": [
+      [
+        "p1",
+        [
+          "logica",
+          "git"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p2",
+        [
+          "javascript",
+          "banco"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p3",
+        [
+          "projeto"
+        ],
+        0,
+        0,
+        false
+      ]
+    ],
+    "states": {
+      "logica": "available",
+      "git": "available",
+      "ingles": "available",
+      "design": "available",
+      "javascript": "locked:logica",
+      "banco": "locked:logica",
+      "acessibilidade": "available",
+      "testes": "locked:git",
+      "projeto": "locked:javascript,banco"
+    }
+  }
+}

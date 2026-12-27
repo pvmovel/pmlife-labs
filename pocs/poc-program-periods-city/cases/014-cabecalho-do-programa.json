@@ -1,0 +1,42 @@
+{
+  "kind": "validate",
+  "description": "o id fora do formato, o título sem o inglês, a regra de matrícula que não existe e o id de período repetido",
+  "set": [
+    [
+      "programId",
+      "Formação"
+    ],
+    [
+      "title",
+      {
+        "pt-BR": "Formação"
+      }
+    ],
+    [
+      "enrollment",
+      "paid"
+    ],
+    [
+      "periods.1.id",
+      "p1"
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_ID",
+      "at": "programId"
+    },
+    {
+      "code": "INVALID_TITLE",
+      "at": "title"
+    },
+    {
+      "code": "INVALID_ENROLLMENT",
+      "at": "enrollment"
+    },
+    {
+      "code": "DUPLICATE_PERIOD",
+      "at": "periods.1.id"
+    }
+  ]
+}

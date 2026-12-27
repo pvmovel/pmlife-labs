@@ -1,0 +1,30 @@
+{
+  "title": "O programa: os períodos, as disciplinas obrigatórias e optativas, os pré-requisitos e a cidade gerada do documento",
+  "summary": "A graduação, a formação ou a trilha num documento só: os períodos, as disciplinas obrigatórias e optativas com o mínimo de cada período, os pré-requisitos e a carga horária. A cidade do programa sai do documento, com um bairro por período e um prédio por disciplina. A matrícula no programa libera as disciplinas, o servidor trava a disciplina sem o pré-requisito, e o certificado do programa sai com as horas.",
+  "problem": "Faculdades, escolas técnicas e preparatórios vendem programas, não cursos soltos: o aluno precisa ver o que é obrigatório, o que é optativo, o que vem antes e quanto falta. O curso de hoje tem de virar a disciplina sem mudar nada do que já está publicado. O pré-requisito não pode ser só um aviso na tela, e o certificado do programa não pode sair duas vezes. A cidade também não pode ser mais um mapa para o autor desenhar à mão. Tudo num MySQL 5.7 compartilhado, sem custo.",
+  "result": "O documento do programa e o validador em TypeScript e em PHP, com os mesmos 26 casos: a disciplina repetida, o pré-requisito em círculo ou do mesmo período, o mínimo de optativas, as horas das fases, as optativas que contam até o mínimo, o aproveitamento e as horas mínimas. A cidade sai do documento, sem desenho do autor. O servidor recusa a missão sem a matrícula ou sem o pré-requisito, com o que falta. No MySQL 5.7, a chave única emite o certificado uma vez só, mesmo com dois pedidos ao mesmo tempo. Um e2e no Chrome prova a demo pelo teclado, pelo clique, pelo toque e num celular de 390 px.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "TypeScript",
+    "React",
+    "React Three Fiber",
+    "Concorrência",
+    "Acessibilidade",
+    "Teclado",
+    "Vitest",
+    "Puppeteer",
+    "Custo zero"
+  ],
+  "roadmap": "US73",
+  "date": "2026-12-27",
+  "demos": [
+    {
+      "path": "dist/",
+      "label": "Abrir a demo",
+      "note": "Abre como o Caio, matriculado na Formação em Desenvolvimento Web da Escola Horizonte (fictícia), com 3 períodos. No mapa, as setas andam pelos prédios e trocam de bairro, e o E abre a disciplina. Abra o JavaScript, que está com o cadeado, e tente a missão: o servidor recusa e diz o que falta. Conclua a Lógica, e o JavaScript abre, com o certificado da disciplina. Em \"Ver como\", a Bia começa sem matrícula e se matricula no programa. Concluídas as obrigatórias e uma optativa por período, sai o certificado do programa com as horas. Tudo funciona só pelo teclado, e o que você faz fica só na sessão do navegador."
+    }
+  ],
+  "run": "yarn install --frozen-lockfile\nyarn verify   # lint + tsc + Vitest + verify.php + e2e no Chrome headless (teclado, clique, toque, celular)\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name program-mysql -e MYSQL_ROOT_PASSWORD=rootpw -e MYSQL_DATABASE=engage \\\n  -e MYSQL_USER=engage -e MYSQL_PASSWORD=engagepw -p 127.0.0.1:13306:3306 mysql:5.7\nexport PROGRAM_MYSQL_HOST=127.0.0.1 PROGRAM_MYSQL_PORT=13306 PROGRAM_MYSQL_DB=engage PROGRAM_MYSQL_USER=engage PROGRAM_MYSQL_PASS=engagepw\nphp scripts/verify.php\ndocker stop program-mysql",
+  "dependsOn": []
+}

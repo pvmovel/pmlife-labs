@@ -1,0 +1,54 @@
+{
+  "kind": "status",
+  "description": "sem a matrícula, toda disciplina pede a matrícula, e nada conta",
+  "completed": [],
+  "enrolled": false,
+  "expect": {
+    "complete": false,
+    "certificate": false,
+    "hours": 0,
+    "minimumHours": 280,
+    "periods": [
+      [
+        "p1",
+        [
+          "logica",
+          "git"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p2",
+        [
+          "javascript",
+          "banco"
+        ],
+        0,
+        0,
+        false
+      ],
+      [
+        "p3",
+        [
+          "projeto"
+        ],
+        0,
+        0,
+        false
+      ]
+    ],
+    "states": {
+      "logica": "enroll",
+      "git": "enroll",
+      "ingles": "enroll",
+      "design": "enroll",
+      "javascript": "enroll",
+      "banco": "enroll",
+      "acessibilidade": "enroll",
+      "testes": "enroll",
+      "projeto": "enroll"
+    }
+  }
+}

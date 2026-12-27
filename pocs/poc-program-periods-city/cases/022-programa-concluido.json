@@ -1,0 +1,54 @@
+{
+  "kind": "status",
+  "description": "as obrigatórias e o mínimo de optativas concluídos: o programa concluído, com o certificado e as horas",
+  "completed": [
+    "logica",
+    "git",
+    "ingles",
+    "javascript",
+    "banco",
+    "testes",
+    "projeto"
+  ],
+  "enrolled": true,
+  "expect": {
+    "complete": true,
+    "certificate": true,
+    "hours": 290,
+    "minimumHours": 280,
+    "periods": [
+      [
+        "p1",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p2",
+        [],
+        1,
+        1,
+        true
+      ],
+      [
+        "p3",
+        [],
+        0,
+        0,
+        true
+      ]
+    ],
+    "states": {
+      "logica": "done",
+      "git": "done",
+      "ingles": "done",
+      "design": "available",
+      "javascript": "done",
+      "banco": "done",
+      "acessibilidade": "available",
+      "testes": "done",
+      "projeto": "done"
+    }
+  }
+}

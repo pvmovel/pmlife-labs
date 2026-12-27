@@ -1,0 +1,24 @@
+{
+  "kind": "validate",
+  "description": "as fases vazias ou com o id repetido",
+  "set": [
+    [
+      "disciplines.0.phases",
+      []
+    ],
+    [
+      "disciplines.4.phases.1.phaseId",
+      "fundamentos"
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_PHASES",
+      "at": "disciplines.0.phases"
+    },
+    {
+      "code": "INVALID_PHASES",
+      "at": "disciplines.4.phases"
+    }
+  ]
+}

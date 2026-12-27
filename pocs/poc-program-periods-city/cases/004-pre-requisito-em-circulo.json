@@ -1,0 +1,34 @@
+{
+  "kind": "validate",
+  "description": "o pré-requisito em círculo (a Lógica exigindo o Projeto final): cada ligação do círculo é apontada",
+  "set": [
+    [
+      "prerequisites.logica",
+      [
+        "projeto"
+      ]
+    ]
+  ],
+  "expect": [
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.javascript.0"
+    },
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.banco.0"
+    },
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.projeto.0"
+    },
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.projeto.1"
+    },
+    {
+      "code": "PREREQUISITE_CYCLE",
+      "at": "prerequisites.logica.0"
+    }
+  ]
+}

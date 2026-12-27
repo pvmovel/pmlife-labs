@@ -1,0 +1,32 @@
+{
+  "kind": "validate",
+  "description": "o mínimo de optativas maior que as optativas do período, negativo ou fracionado",
+  "set": [
+    [
+      "periods.0.minElectives",
+      3
+    ],
+    [
+      "periods.1.minElectives",
+      1.5
+    ],
+    [
+      "periods.2.minElectives",
+      -1
+    ]
+  ],
+  "expect": [
+    {
+      "code": "MIN_ELECTIVES_TOO_HIGH",
+      "at": "periods.0.minElectives"
+    },
+    {
+      "code": "INVALID_MIN_ELECTIVES",
+      "at": "periods.1.minElectives"
+    },
+    {
+      "code": "INVALID_MIN_ELECTIVES",
+      "at": "periods.2.minElectives"
+    }
+  ]
+}

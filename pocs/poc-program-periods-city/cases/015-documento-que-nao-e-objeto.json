@@ -1,0 +1,14 @@
+{
+  "kind": "validate",
+  "description": "o documento que não é um objeto",
+  "input": [
+    1,
+    2
+  ],
+  "expect": [
+    {
+      "code": "NOT_AN_OBJECT",
+      "at": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "validate",
+  "description": "o título com mais de 80 caracteres",
+  "set": [
+    [
+      "disciplines.0.title.pt-BR",
+      "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+    ]
+  ],
+  "expect": [
+    {
+      "code": "INVALID_TITLE",
+      "at": "disciplines.0.title"
+    }
+  ]
+}

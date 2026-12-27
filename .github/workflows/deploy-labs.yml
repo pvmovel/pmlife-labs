@@ -715,6 +715,33 @@ jobs:
             '{"exams":[{"id":"prova-dev"'*) echo "ok  simulado: a lista dos simulados, sem o gabarito" ;;
             *) echo "::error::simulado: a lista veio ${EX_LIST:0:200}"; fail=1 ;;
           esac
+          # US73: o programa. O HTML sem cache; o bundle e o pedaço da cena 3D com hash e imutáveis; o código, as regras, os
+          # casos, o conteúdo, a migration e os scripts bloqueados (403). A API (na sessão, sem banco) prova o Caio
+          # matriculado e a missão travada recusada pelo servidor, com o que falta.
+          check "/catalogo/poc-program-periods-city/" 200
+          check "/pocs/poc-program-periods-city/dist/" 200
+          header "/pocs/poc-program-periods-city/dist/" "no-cache"
+          for path in src/Domain/Program.ts php/Program.php php/ProgramService.php cases/001-o-programa-da-escola-e-valido.json src/Content/school.json migrations/mysql/001_create_poc_program.sql scripts/verify.php; do
+            check "/pocs/poc-program-periods-city/${path}" 403
+          done
+          PG_BASE="${LABS_URL}/pocs/poc-program-periods-city"
+          PG_JS=$(curl -sS -A "pmlife-labs-smoke" "${PG_BASE}/dist/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$PG_JS" ] && header "/pocs/poc-program-periods-city/dist/${PG_JS}" "immutable" || { echo "::error::não achei o bundle com hash do programa"; fail=1; }
+          PG_3D=$(curl -sS -A "pmlife-labs-smoke" "${PG_BASE}/dist/${PG_JS}" | grep -o 'CityCanvas-[A-Za-z0-9_-]*\.js' | head -1)
+          [ -n "$PG_3D" ] && header "/pocs/poc-program-periods-city/dist/assets/${PG_3D}" "immutable" || { echo "::error::o bundle do programa não referencia o pedaço da cena 3D (CityCanvas-<hash>.js)"; fail=1; }
+          PG_JAR=$(mktemp)
+          PG_STATE=$(curl -sS -A "pmlife-labs-smoke" -c "$PG_JAR" -b "$PG_JAR" "${PG_BASE}/public/api/program.php?as=caio") || true
+          case "$PG_STATE" in
+            '{"data":{"persona":"caio","enrollment":"active"'*) echo "ok  programa: o Caio matriculado (a sessão no ar)" ;;
+            *) echo "::error::programa: a situação do Caio veio ${PG_STATE:0:200}"; fail=1 ;;
+          esac
+          PG_LOCKED=$(curl -sS -A "pmlife-labs-smoke" -c "$PG_JAR" -b "$PG_JAR" -H 'Content-Type: application/json' \
+            --data '{"action":"mission","as":"caio","courseId":"projeto","missionId":"entrega"}' "${PG_BASE}/public/api/program.php") || true
+          case "$PG_LOCKED" in
+            '{"error":{"code":"PREREQUISITE_MISSING","missing":["javascript","banco"]}}') echo "ok  programa: o servidor recusa a missão travada, com o que falta" ;;
+            *) echo "::error::programa: a missão travada veio ${PG_LOCKED:0:200}"; fail=1 ;;
+          esac
+          rm -f "$PG_JAR"
           # US57: registro declarativo das ferramentas de ensino. Sem demo (as regras rodam no verify, nos dois lados): a
           # prova é a execução no catálogo; o código, o registro e os casos ficam bloqueados (403).
           check "/catalogo/spike-phase-tools-registry/" 200

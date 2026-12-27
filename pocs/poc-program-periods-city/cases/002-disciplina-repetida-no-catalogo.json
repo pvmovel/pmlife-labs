@@ -1,0 +1,24 @@
+{
+  "kind": "validate",
+  "description": "a disciplina repetida no catálogo: a segunda é recusada, e o Git, que sumiu, vira desconhecido no período e no pré-requisito",
+  "set": [
+    [
+      "disciplines.1.courseId",
+      "logica"
+    ]
+  ],
+  "expect": [
+    {
+      "code": "DUPLICATE_DISCIPLINE",
+      "at": "disciplines.1.courseId"
+    },
+    {
+      "code": "UNKNOWN_DISCIPLINE",
+      "at": "periods.0.required.1"
+    },
+    {
+      "code": "UNKNOWN_DISCIPLINE",
+      "at": "prerequisites.testes.0"
+    }
+  ]
+}

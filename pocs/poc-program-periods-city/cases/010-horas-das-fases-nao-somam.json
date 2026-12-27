@@ -1,0 +1,16 @@
+{
+  "kind": "validate",
+  "description": "as horas das fases que não somam a carga horária da disciplina (30 + 20 em 60 horas)",
+  "set": [
+    [
+      "disciplines.4.phases.1.workloadHours",
+      20
+    ]
+  ],
+  "expect": [
+    {
+      "code": "PHASE_HOURS_MISMATCH",
+      "at": "disciplines.4.phases"
+    }
+  ]
+}

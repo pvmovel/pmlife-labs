@@ -61,6 +61,12 @@ jobs:
       EXAM_MYSQL_DB: engage
       EXAM_MYSQL_USER: engage
       EXAM_MYSQL_PASS: engagepw
+      # O MySQL 5.7 da PoC do programa (US73), no mesmo serviço mysql57.
+      PROGRAM_MYSQL_HOST: 127.0.0.1
+      PROGRAM_MYSQL_PORT: 13306
+      PROGRAM_MYSQL_DB: engage
+      PROGRAM_MYSQL_USER: engage
+      PROGRAM_MYSQL_PASS: engagepw
       # Servidores SMTP de teste (Mailpit) para o spike de recuperação de senha: um sem TLS e um com TLS implícito.
       SPIKE_SMTP_HOST: 127.0.0.1
       SPIKE_SMTP_PORT: 1025

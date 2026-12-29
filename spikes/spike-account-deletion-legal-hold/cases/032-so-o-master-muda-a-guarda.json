@@ -1,0 +1,12 @@
+{
+  "description": "O autor não muda a política de guarda.",
+  "action": "policy",
+  "role": "author",
+  "regulated": false,
+  "policy": {
+    "free_course_certificate": 2
+  },
+  "expect": {
+    "problem": "FORBIDDEN"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "O tipo de documento fora da lista é recusado.",
+  "action": "policy",
+  "role": "tenant_admin",
+  "regulated": false,
+  "policy": {
+    "chat": 1
+  },
+  "expect": {
+    "problem": "TYPE_UNKNOWN"
+  }
+}

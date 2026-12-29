@@ -1,0 +1,8 @@
+{
+  "description": "O admin vê só os 6 dígitos do meio.",
+  "action": "mask",
+  "cpf": "529.982.247-25",
+  "expect": {
+    "masked": "***.982.247-**"
+  }
+}

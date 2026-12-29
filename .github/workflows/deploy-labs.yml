@@ -509,6 +509,25 @@ jobs:
           curl -sS -A "pmlife-labs-smoke" "$R/verify.php?code=ZZZZZZZZZZZZZZZZZZZZ" | grep -q 'Certificado não encontrado' && [ "$rmissing" = "404" ] && echo "ok  revogação: código inexistente -> 404 (env, banco e tabelas no ar)" || { echo "::error::revogação: código inexistente -> $rmissing (as tabelas spike_revocable_certificates e spike_revocation_audit foram criadas no banco do labs?)"; fail=1; }
           radmin=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$R/admin.php") || true
           [ "$radmin" = "401" ] && echo "ok  revogação: o admin sem sessão -> 401" || { echo "::error::revogação: o admin sem sessão -> $radmin"; fail=1; }
+          # US100: o responsável, a exclusão e a guarda legal. A demo guarda os bancos na sessão (sem tabelas no banco do labs):
+          # o HTML sem cache; o código, as regras, os casos, os scripts e as migrations bloqueados (403); a API começa a
+          # demo na sessão, sem o CPF, e recusa outro método (405).
+          check "/catalogo/spike-account-deletion-legal-hold/" 200
+          check "/spikes/spike-account-deletion-legal-hold/public/" 200
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-account-deletion-legal-hold/public/" | grep -q 'a exclusão da conta e a guarda legal' && echo "ok  a demo da LGPD tem o título" || { echo "::error::a demo da LGPD sem o título"; fail=1; }
+          header "/spikes/spike-account-deletion-legal-hold/public/" "no-cache"
+          for path in php/bootstrap.php php/LegalHold/PrivacyService.php php/LegalHold/CpfCipher.php src/privacy.ts cases/001-o-cpf-com-pontuacao-vale.json scripts/verify.php migrations/mysql-tenant/001_create_spike_legal_hold_tenant.sql; do
+            check "/spikes/spike-account-deletion-legal-hold/${path}" 403
+          done
+          LH="${LABS_URL}/spikes/spike-account-deletion-legal-hold/public/api.php"
+          LH_STATE=$(curl -sS -A "pmlife-labs-smoke" "$LH") || true
+          case "$LH_STATE" in
+            *cpf_cipher*|*52998224725*) echo "::error::LGPD: a API levou o CPF"; fail=1 ;;
+            '{"data":[],"state":{"clock":"'*'"users":[{"id":1,"email":"ana@exemplo.test"'*) echo "ok  LGPD: a API começa a demo na sessão, sem o CPF" ;;
+            *) echo "::error::LGPD: a API veio ${LH_STATE:0:200}"; fail=1 ;;
+          esac
+          lhput=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$LH") || true
+          [ "$lhput" = "405" ] && echo "ok  LGPD: outro método -> 405" || { echo "::error::LGPD: o PUT -> $lhput"; fail=1; }
           # US52: portais pelo teclado (só front). O HTML sem cache, o bundle com hash e imutável, o código-fonte bloqueado.
           check "/catalogo/poc-hud-keyboard-list-navigation/" 200
           check "/pocs/poc-hud-keyboard-list-navigation/dist/" 200

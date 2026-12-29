@@ -1,0 +1,19 @@
+{
+  "description": "O menor sem o responsável entra, mas fica pendente.",
+  "action": "registration",
+  "institution": {
+    "servesMinors": true,
+    "regulated": false
+  },
+  "input": {
+    "birthdate": "2011-09-12"
+  },
+  "today": "2027-01-04",
+  "expect": {
+    "registration": {
+      "problem": null,
+      "minor": true,
+      "status": "pending_guardian"
+    }
+  }
+}

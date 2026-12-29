@@ -1,0 +1,8 @@
+{
+  "description": "Um dígito verificador errado: o CPF não vale.",
+  "action": "cpf",
+  "cpf": "529.982.247-24",
+  "expect": {
+    "valid": false
+  }
+}

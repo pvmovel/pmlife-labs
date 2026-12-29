@@ -67,6 +67,8 @@ jobs:
       PROGRAM_MYSQL_DB: engage
       PROGRAM_MYSQL_USER: engage
       PROGRAM_MYSQL_PASS: engagepw
+      # US100: o spike da exclusão roda nos dois MySQL (o 8.4 e o 5.7), com o root criando um banco por instituição.
+      LEGAL_HOLD_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
       # Servidores SMTP de teste (Mailpit) para o spike de recuperação de senha: um sem TLS e um com TLS implícito.
       SPIKE_SMTP_HOST: 127.0.0.1
       SPIKE_SMTP_PORT: 1025

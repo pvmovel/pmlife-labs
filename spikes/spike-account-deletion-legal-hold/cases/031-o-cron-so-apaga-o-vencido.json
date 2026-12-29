@@ -1,0 +1,12 @@
+{
+  "description": "O Cron não apaga antes do prazo.",
+  "action": "due",
+  "deletion": {
+    "state": "pending",
+    "scheduledFor": "2027-01-11 12:00:00"
+  },
+  "now": "2027-01-10 23:00:00",
+  "expect": {
+    "due": false
+  }
+}

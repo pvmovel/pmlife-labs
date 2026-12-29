@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>LGPD: o responsável, a exclusão e a guarda legal · PMLife Labs</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --text:#1b1c1f; --muted:#5d6068; --line:#e3e3de; --accent:#1c7ed6; --ok:#2b8a3e; --warn:#b35c00; --no:#c2255c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1014; --card:#17191e; --text:#ecedf0; --muted:#9da1ab; --line:#2a2d35; --accent:#4dabf7; --ok:#69db7c; --warn:#ffa94d; --no:#f783ac; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 0 0 8px; } h3 { font-size: 1rem; margin: 16px 0 6px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; min-width: 0; }
+    .scroll { overflow-x: auto; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    form, .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; flex: 1 1 150px; }
+    label.inline { flex-direction: row; align-items: center; color: var(--text); font-size: .95rem; flex: 0 1 auto; }
+    input, select, button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+    input[type=checkbox] { width: 1.1rem; height: 1.1rem; }
+    button { cursor: pointer; } button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.danger { border-color: var(--no); color: var(--no); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .ok { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; } .no { color: var(--no); font-weight: 600; }
+    .clock { font-size: 1.05rem; font-weight: 600; }
+    .status { min-height: 1.5em; font-size: .92rem; } .status.err { color: var(--no); }
+    .badge { display: inline-block; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-right: 4px; color: var(--muted); }
+    ul.log, ul.chat { margin: 0; padding-left: 20px; font-size: .9rem; }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 10px; } legend { font-size: .85rem; color: var(--muted); }
+    dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); max-width: 520px; width: calc(100% - 32px); }
+    dialog::backdrop { background: rgb(0 0 0 / .45); }
+    details summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>LGPD: o responsável pelo aluno menor, a exclusão da conta e a guarda legal</h1>
+  <p>Duas instituições fictícias com bancos separados: a Escola Aurora vende cursos livres e atende menores; a Faculdade Horizonte é do MEC. A Ana estuda nas duas. Peça a exclusão da conta dela, avance o relógio e rode o Cron: o nome vira "Anônimo #XXXXX" nos três bancos, menos nos documentos que a lei manda guardar, e esses trocam o nome quando a guarda vence. Tudo funciona só pelo teclado, e o que você faz fica só na sessão do navegador.</p>
+
+  <section class="card" aria-labelledby="clockTitle">
+    <h2 id="clockTitle">O relógio e o Cron</h2>
+    <p>Agora (UTC): <span class="clock" id="clock">…</span></p>
+    <div class="row" role="group" aria-label="Avançar o relógio">
+      <button type="button" data-step="1h">+1 hora</button>
+      <button type="button" data-step="1d">+1 dia</button>
+      <button type="button" data-step="7d">+7 dias</button>
+      <button type="button" data-step="1y">+1 ano</button>
+      <button type="button" data-step="5y">+5 anos</button>
+      <button type="button" class="primary" id="cron">Rodar o Cron diário</button>
+      <button type="button" class="danger" id="crash">Rodar o Cron e derrubar no meio</button>
+      <button type="button" id="reset">Recomeçar a demo</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="anaTitle">
+      <h2 id="anaTitle">A conta da Ana</h2>
+      <p>A senha de todas as contas da demo é <code id="pw">…</code>.</p>
+      <form id="deleteForm">
+        <label>Senha, para confirmar a exclusão <input name="password" type="password" autocomplete="off" required></label>
+        <button type="submit" class="danger">Pedir a exclusão da conta</button>
+      </form>
+      <p class="hint" id="anaDeletion"></p>
+      <form id="loginForm">
+        <label>E-mail <input name="email" type="email" value="ana@exemplo.test" required></label>
+        <label>Senha <input name="password" type="password" autocomplete="off" required></label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="hint" id="terms"></p>
+    </section>
+
+    <section class="card" aria-labelledby="regTitle">
+      <h2 id="regTitle">Cadastro numa instituição</h2>
+      <form id="regForm">
+        <label>Instituição <select name="tenant"><option value="1">Escola Aurora (atende menores)</option><option value="2">Faculdade Horizonte (MEC, só adultos)</option></select></label>
+        <label>Nome (fictício) <input name="name" maxlength="40" required value="Davi Rocha"></label>
+        <label>E-mail <input name="email" type="email" required value="davi@exemplo.test"></label>
+        <label>Senha (8 ou mais) <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label>Data de nascimento <input name="birthdate" type="date"></label>
+        <label class="inline"><input type="checkbox" name="withGuardian"> Incluir o responsável agora</label>
+        <fieldset id="regGuardian" disabled>
+          <legend>O responsável (só para menores de 18)</legend>
+          <label>Nome <input name="gname" maxlength="80" value="Marta Rocha"></label>
+          <label>CPF (fictício) <input name="gcpf" inputmode="numeric" value="111.444.777-35"></label>
+          <label class="inline"><input type="checkbox" name="gconsent"> Sou o responsável e autorizo o uso dos dados do menor</label>
+        </fieldset>
+        <button type="submit" class="primary">Cadastrar</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="platTitle">
+    <h2 id="platTitle">O banco da plataforma</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="A tabela das contas"><table>
+      <thead><tr><th scope="col">Id</th><th scope="col">E-mail</th><th scope="col">Nome</th><th scope="col">Situação</th><th scope="col">Termos</th><th scope="col">Sessões</th><th scope="col">Exclusão</th></tr></thead>
+      <tbody id="users"></tbody>
+    </table></div>
+  </section>
+
+  <div id="tenants"></div>
+
+  <section class="card" aria-labelledby="logTitle">
+    <h2 id="logTitle">O que aconteceu</h2>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>O rascunho dos termos (versão <span id="termsVersion">…</span>)</summary>
+      <h3>Alunos menores de 18 anos</h3>
+      <p>Quando a instituição atende menores, ela pede a data de nascimento. Abaixo de 18 anos, o cadastro só se completa com o nome, o CPF e o aceite do responsável. Até lá, o aluno entra, mas não se matricula. Esses dados ficam no banco da instituição, que é a controladora, e o CPF fica cifrado. A instituição que não atende menores não pede nada disso.</p>
+      <h3>Exclusão da conta</h3>
+      <p>Você pode pedir a exclusão da conta a qualquer momento, com a sua senha. Ela fica definitiva em 7 dias; se entrar de novo nesse prazo, o pedido é cancelado. Depois disso, o seu e-mail, a sua senha, o seu avatar e as suas mensagens são apagados, e o seu nome vira "Anônimo" na plataforma e em todas as instituições. O seu progresso fica, sem o nome, nas estatísticas das instituições.</p>
+      <h3>O que a lei manda guardar</h3>
+      <p>Alguns documentos ficam com o seu nome pelo prazo que a lei exige (LGPD, art. 16, I): o diploma e o histórico das instituições do MEC, para sempre (Portaria MEC 315/2018); os documentos fiscais, por 5 anos (CTN, art. 173); e o certificado do curso livre, pelo prazo que a instituição escolher. Quando o prazo vence, o nome sai. Assim, a verificação pública de um certificado continua valendo para quem o recebeu.</p>
+    </details>
+  </section>
+</main>
+
+<dialog id="guardianDialog" aria-labelledby="gdTitle">
+  <form id="guardianForm">
+    <h2 id="gdTitle">O responsável</h2>
+    <p id="gdWho"></p>
+    <div class="row">
+      <label>Nome <input name="name" maxlength="80" required value="Marta Souza"></label>
+      <label>CPF (fictício) <input name="cpf" inputmode="numeric" required value="529.982.247-25"></label>
+      <label class="inline"><input type="checkbox" name="consent"> Sou o responsável e autorizo o uso dos dados do menor</label>
+    </div>
+    <p class="status err" id="gdError" role="alert"></p>
+    <div class="row"><button type="button" id="gdCancel">Cancelar</button><button type="submit" class="primary">Registrar o aceite</button></div>
+  </form>
+</dialog>
+
+<script>
+const TYPE = { academic_record: 'Diploma e histórico', free_course_certificate: 'Certificado de curso livre', fiscal: 'Fiscal' };
+const STATE = { pending: 'na carência', cancelled: 'cancelada', running: 'em andamento (o Cron parou no meio)', done: 'concluída' };
+const ERROR = {
+  INVALID_REQUEST: 'Pedido fora do formato.', INVALID_CREDENTIALS: 'E-mail ou senha errados (a conta apagada não entra).', PASSWORD_INVALID: 'A senha não confere.',
+  ALREADY_REQUESTED: 'A exclusão já foi pedida.', ACCOUNT_DELETED: 'Esta conta já foi apagada.', ACCOUNT_DELETING: 'A carência acabou: a conta será apagada no próximo Cron.',
+  EMAIL_TAKEN: 'Este e-mail já tem conta.', BIRTHDATE_NOT_ALLOWED: 'Esta instituição não atende menores e não pede a data de nascimento.', BIRTHDATE_REQUIRED: 'Esta instituição atende menores: a data de nascimento é obrigatória.',
+  BIRTHDATE_INVALID: 'Data de nascimento inválida.', GUARDIAN_NOT_ALLOWED: 'Só o menor de 18 tem responsável.', GUARDIAN_NAME_INVALID: 'O nome do responsável é inválido.', CPF_INVALID: 'O CPF do responsável é inválido.',
+  CONSENT_REQUIRED: 'Falta o aceite do responsável.', FORBIDDEN: 'Só o master da instituição muda a guarda.', TYPE_UNKNOWN: 'Tipo de documento desconhecido.', RETENTION_INVALID: 'O prazo deve ser de 0 a 100 anos, ou permanente.',
+  RETENTION_BELOW_LEGAL_MINIMUM: 'O prazo fica abaixo do que a lei exige.',
+};
+const $ = (id) => document.getElementById(id);
+const status = (text, err = false) => { $('status').textContent = text; $('status').className = 'status' + (err ? ' err' : ''); };
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const wrap = (table, label) => { const d = el('div', undefined, 'scroll'); d.tabIndex = 0; d.setAttribute('role', 'region'); d.setAttribute('aria-label', label); d.append(table); return d; };
+const errorOf = (res) => ERROR[res.json?.error?.code] ?? `Erro ${res.status}.`;
+let state = null;
+let anaId = null;
+let guardianTarget = null;
+
+async function api(body) {
+  const r = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) } : { credentials: 'same-origin' });
+  const json = await r.json().catch(() => ({}));
+  if (json.state) render(json.state);
+  return { ok: r.ok, status: r.status, json };
+}
+const years = (v) => (v === 'permanent' ? 'permanente' : `${v} ano${v === 1 ? '' : 's'}`);
+
+function render(s) {
+  state = s;
+  $('clock').textContent = s.clock;
+  $('pw').textContent = s.password;
+  $('termsVersion').textContent = s.termsVersion;
+  const users = $('users');
+  users.replaceChildren();
+  for (const u of s.users) {
+    if (u.email === 'ana@exemplo.test' || (anaId === null && u.name === 'Ana Lima')) anaId = anaId ?? u.id;
+    const tr = el('tr');
+    const d = u.deletion;
+    tr.append(el('td', String(u.id)), el('td', u.email), el('td', u.name), el('td', u.status === 'deleted' ? 'apagada' : 'ativa', u.status === 'deleted' ? 'no' : 'ok'), el('td', u.terms), el('td', String(u.sessions)),
+      el('td', d ? `${STATE[d.state]}; definitiva em ${d.scheduledFor}${d.code ? `; Anônimo #${d.code}` : ''}; diário: ${d.steps.length ? d.steps.map((t) => `instituição ${t}`).join(', ') : 'nada'}` : '—'));
+    users.append(tr);
+  }
+  const ana = s.users.find((u) => u.id === anaId);
+  $('anaDeletion').textContent = ana?.deletion ? `Exclusão ${STATE[ana.deletion.state]}; definitiva em ${ana.deletion.scheduledFor} UTC.` : 'Nenhum pedido de exclusão.';
+
+  const host = $('tenants');
+  host.replaceChildren();
+  for (const t of s.tenants) {
+    const sec = el('section', undefined, 'card');
+    sec.setAttribute('aria-labelledby', `t${t.id}`);
+    const h = el('h2', `Banco da instituição ${t.id}: ${t.settings.name}`); h.id = `t${t.id}`;
+    const tags = el('p');
+    tags.append(el('span', t.settings.servesMinors ? 'atende menores' : 'só adultos', 'badge'), el('span', t.settings.regulated ? 'regulada pelo MEC' : 'curso livre', 'badge'));
+    sec.append(h, tags);
+
+    sec.append(el('h3', 'A política de guarda'));
+    const form = el('form');
+    form.setAttribute('aria-label', `A política de guarda de ${t.settings.name}`);
+    const role = el('select'); role.name = 'role';
+    for (const [v, l] of [['tenant_admin', 'Master da instituição'], ['author', 'Autor (não muda)']]) { const o = el('option', l); o.value = v; role.append(o); }
+    const roleLabel = el('label', 'Quem muda'); roleLabel.append(role); form.append(roleLabel);
+    for (const [type, value] of Object.entries(t.policy)) {
+      const lab = el('label', `${TYPE[type]} (mínimo da lei: ${years(t.minimum[type])})`);
+      const input = el('input'); input.name = type; input.value = value === 'permanent' ? 'permanente' : String(value); input.setAttribute('aria-describedby', `hint${t.id}`);
+      lab.append(input); form.append(lab);
+    }
+    const save = el('button', 'Salvar a guarda'); save.type = 'submit'; form.append(save);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const policy = {};
+      for (const type of Object.keys(t.policy)) { const v = String(f.get(type)).trim().toLowerCase(); policy[type] = v.startsWith('perm') ? 'permanent' : Number(v); }
+      const res = await api({ action: 'policy', tenant: t.id, role: f.get('role'), policy });
+      status(res.ok ? `A guarda de ${t.settings.name} foi salva.` : errorOf(res), !res.ok);
+    });
+    const hint = el('p', 'Os anos (0 a 100) ou "permanente". O prazo conta da data do documento; o fiscal, do 1º de janeiro do ano seguinte.', 'hint'); hint.id = `hint${t.id}`;
+    sec.append(form, hint);
+
+    sec.append(el('h3', 'As pessoas'));
+    const pt = el('table');
+    pt.innerHTML = '<thead><tr><th scope="col">Nome</th><th scope="col">Avatar</th><th scope="col">Nascimento</th><th scope="col">Situação</th><th scope="col">Responsável</th><th scope="col">Progresso</th></tr></thead>';
+    const pb = el('tbody');
+    for (const p of t.people) {
+      const tr = el('tr');
+      const st = el('td', p.status === 'active' ? 'ativa' : 'pendente: falta o responsável (não se matricula)', p.status === 'active' ? 'ok' : 'warn');
+      const gd = el('td', p.guardian ? `${p.guardian.name}, CPF ${p.guardian.cpf}, aceite em ${p.guardian.consentAt}` : '—');
+      if (p.status === 'pending_guardian') {
+        const b = el('button', 'Registrar o responsável'); b.type = 'button';
+        b.setAttribute('aria-label', `Registrar o responsável de ${p.name}`);
+        b.addEventListener('click', () => openGuardian(t, p));
+        gd.replaceChildren(b);
+      }
+      tr.append(el('td', p.name), el('td', p.avatar ?? '—'), el('td', p.birthdate ?? (t.settings.servesMinors ? 'apagada' : 'não pedida')), st, gd, el('td', `${p.progress} missão(ões)`));
+      pb.append(tr);
+    }
+    pt.append(pb); sec.append(wrap(pt, `As pessoas de ${t.settings.name}`));
+
+    sec.append(el('h3', 'Os documentos (o nome é o que a verificação pública mostra)'));
+    const dt = el('table');
+    dt.innerHTML = '<thead><tr><th scope="col">Documento</th><th scope="col">Tipo</th><th scope="col">Emitido</th><th scope="col">Nome</th><th scope="col">Guarda</th></tr></thead>';
+    const db = el('tbody');
+    for (const d of t.documents) {
+      const tr = el('tr');
+      const g = { normal: ['a conta está ativa', ''], hold: [`com o nome até ${d.holdUntil}`, 'warn'], permanent: ['com o nome para sempre', 'warn'], anonymized: [`anonimizado em ${d.anonymizedAt}`, 'no'] }[d.state];
+      tr.append(el('td', d.title), el('td', TYPE[d.type]), el('td', d.issuedAt.slice(0, 10)), el('td', d.holder), el('td', g[0], g[1]));
+      db.append(tr);
+    }
+    dt.append(db); sec.append(wrap(dt, `Os documentos de ${t.settings.name}`));
+
+    sec.append(el('h3', 'O chat'));
+    const ul = el('ul', undefined, 'chat');
+    for (const c of t.chat) ul.append(el('li', `${c.author}: ${c.removed ? '(mensagem removida)' : c.body}`));
+    if (!t.chat.length) ul.append(el('li', 'Nenhuma mensagem.'));
+    sec.append(ul);
+    sec.append(el('h3', 'Os arquivos enviados'));
+    sec.append(el('p', t.files.length ? t.files.map((f) => f.name).join(', ') : 'Nenhum arquivo.'));
+    host.append(sec);
+  }
+  const log = $('log');
+  log.replaceChildren(...s.log.slice().reverse().map((l) => el('li', `${l.at}: ${l.text}`)));
+}
+
+function openGuardian(t, p) {
+  guardianTarget = { tenant: t.id, userId: p.userId };
+  $('gdWho').textContent = `${p.name}, na ${t.settings.name}`;
+  $('gdError').textContent = '';
+  $('guardianDialog').showModal();
+  $('guardianForm').elements.name.focus();
+}
+$('gdCancel').addEventListener('click', () => $('guardianDialog').close());
+$('guardianForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData($('guardianForm'));
+  const res = await api({ action: 'guardian', ...guardianTarget, name: f.get('name'), cpf: f.get('cpf'), consent: f.get('consent') === 'on' });
+  if (!res.ok) { $('gdError').textContent = errorOf(res); return; }
+  $('guardianDialog').close();
+  status('O responsável aceitou: a conta fica ativa. O admin vê o CPF mascarado; no banco, ele fica cifrado.');
+});
+
+document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', async () => {
+  const res = await api({ action: 'clock', step: b.dataset.step });
+  status(res.ok ? `Relógio: ${state.clock} UTC.` : errorOf(res), !res.ok);
+}));
+$('cron').addEventListener('click', async () => {
+  const res = await api({ action: 'cron' });
+  if (!res.ok) return status(errorOf(res), true);
+  const d = res.json.data;
+  status(`Cron: ${d.deleted.length} conta(s) apagada(s)${d.deleted.length ? ` (${d.deleted.map((x) => `Anônimo #${x.code}`).join(', ')})` : ''}; ${d.expired} documento(s) com a guarda vencida.`);
+});
+$('crash').addEventListener('click', async () => {
+  const res = await api({ action: 'cron', crash: true });
+  if (!res.ok) return status(errorOf(res), true);
+  status(res.json.data.crashed ? 'O Cron caiu depois da primeira instituição. Avance 1 hora e rode o Cron: ele retoma só o que falta.' : 'Nenhuma exclusão vencida para derrubar.');
+});
+$('reset').addEventListener('click', async () => { anaId = null; await api({ action: 'reset' }); status('A demo recomeçou.'); });
+$('deleteForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await api({ action: 'request_deletion', userId: anaId, password: new FormData(e.target).get('password') });
+  status(res.ok ? `Pedido feito: a exclusão fica definitiva em ${res.json.data.scheduledFor} UTC. Entrar antes disso cancela.` : errorOf(res), !res.ok);
+});
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const res = await api({ action: 'login', email: f.get('email'), password: f.get('password') });
+  $('terms').replaceChildren();
+  if (!res.ok) return status(errorOf(res), true);
+  status(res.json.data.cancelled ? 'Entrou: a exclusão foi cancelada.' : 'Entrou.');
+  if (res.json.data.termsOutdated) {
+    $('terms').append(el('span', `Os termos mudaram (versão ${state.termsVersion}). `));
+    const b = el('button', 'Aceitar os termos novos'); b.type = 'button';
+    b.addEventListener('click', async () => { const r = await api({ action: 'accept_terms', userId: res.json.data.userId }); $('terms').replaceChildren(); status(r.ok ? 'Termos aceitos.' : errorOf(r), !r.ok); });
+    $('terms').append(b);
+  }
+});
+const reg = $('regForm');
+reg.elements.withGuardian.addEventListener('change', () => { $('regGuardian').disabled = !reg.elements.withGuardian.checked; });
+reg.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = new FormData(reg);
+  const body = { action: 'register', tenant: Number(f.get('tenant')), name: f.get('name'), email: f.get('email'), password: f.get('password'), birthdate: f.get('birthdate') || null };
+  if (f.get('withGuardian') === 'on') body.guardian = { name: f.get('gname'), cpf: f.get('gcpf'), consent: f.get('gconsent') === 'on' };
+  const res = await api(body);
+  status(res.ok ? `Cadastro feito: ${res.json.data.status === 'active' ? 'conta ativa' : 'conta pendente, até o responsável aceitar'}.` : errorOf(res), !res.ok);
+});
+api().then((res) => { if (!res.ok) status(errorOf(res), true); });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "description": "Na instituição do MEC, o diploma e o histórico não descem de \"permanente\".",
+  "action": "policy",
+  "role": "tenant_admin",
+  "regulated": true,
+  "policy": {
+    "academic_record": 30
+  },
+  "expect": {
+    "problem": "RETENTION_BELOW_LEGAL_MINIMUM"
+  }
+}

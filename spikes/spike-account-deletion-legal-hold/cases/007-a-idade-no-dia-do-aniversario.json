@@ -1,0 +1,9 @@
+{
+  "description": "No dia do aniversário de 18 anos, a idade já é 18.",
+  "action": "age",
+  "birthdate": "2009-01-04",
+  "today": "2027-01-04",
+  "expect": {
+    "age": 18
+  }
+}

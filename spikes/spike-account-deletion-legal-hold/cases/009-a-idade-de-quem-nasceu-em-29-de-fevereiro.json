@@ -1,0 +1,9 @@
+{
+  "description": "Quem nasceu em 29/02 faz anos em 01/03 no ano que não é bissexto.",
+  "action": "age",
+  "birthdate": "2008-02-29",
+  "today": "2026-02-28",
+  "expect": {
+    "age": 17
+  }
+}

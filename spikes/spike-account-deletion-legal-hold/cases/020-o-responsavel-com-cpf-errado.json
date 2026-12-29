@@ -1,0 +1,12 @@
+{
+  "description": "O CPF errado do responsável é recusado antes do aceite.",
+  "action": "guardian",
+  "guardian": {
+    "name": "Marta Lima",
+    "cpf": "123.456.789-00",
+    "consent": false
+  },
+  "expect": {
+    "problem": "CPF_INVALID"
+  }
+}

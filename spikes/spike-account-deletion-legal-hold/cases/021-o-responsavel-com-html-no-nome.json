@@ -1,0 +1,12 @@
+{
+  "description": "O nome do responsável com HTML é recusado.",
+  "action": "guardian",
+  "guardian": {
+    "name": "<b>Marta</b>",
+    "cpf": "529.982.247-25",
+    "consent": true
+  },
+  "expect": {
+    "problem": "GUARDIAN_NAME_INVALID"
+  }
+}

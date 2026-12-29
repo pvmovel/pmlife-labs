@@ -1,0 +1,15 @@
+{
+  "description": "A conta apagada não entra.",
+  "action": "login",
+  "account": {
+    "status": "deleted",
+    "deletion": {
+      "state": "done",
+      "scheduledFor": "2027-01-11 12:00:00"
+    }
+  },
+  "now": "2027-02-01 00:00:00",
+  "expect": {
+    "outcome": "ACCOUNT_DELETED"
+  }
+}

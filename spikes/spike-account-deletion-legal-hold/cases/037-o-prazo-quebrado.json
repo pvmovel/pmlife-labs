@@ -1,0 +1,12 @@
+{
+  "description": "O prazo com fração ou negativo é recusado.",
+  "action": "policy",
+  "role": "tenant_admin",
+  "regulated": false,
+  "policy": {
+    "free_course_certificate": -1
+  },
+  "expect": {
+    "problem": "RETENTION_INVALID"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "O certificado do curso livre conta da data da emissão.",
+  "action": "holdUntil",
+  "type": "free_course_certificate",
+  "issuedAt": "2024-02-29 08:30:00",
+  "retention": 1,
+  "expect": {
+    "until": "2025-03-01 08:30:00"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "O CPF com a pontuação e os dígitos verificadores certos vale.",
+  "action": "cpf",
+  "cpf": "529.982.247-25",
+  "expect": {
+    "valid": true
+  }
+}

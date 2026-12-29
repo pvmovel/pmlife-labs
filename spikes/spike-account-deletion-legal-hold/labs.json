@@ -1,0 +1,28 @@
+{
+  "title": "LGPD: o responsável pelo aluno menor, a exclusão da conta e a guarda legal dos documentos",
+  "summary": "A instituição que atende menores pede a data de nascimento e, abaixo de 18 anos, o responsável, com o CPF cifrado. O aluno pede a exclusão da conta e tem 7 dias para desistir; depois, o Cron troca o nome por \"Anônimo #XXXXX\" no banco da plataforma e no de cada instituição. Os documentos que a lei manda guardar ficam com o nome até o prazo vencer: o diploma do MEC para sempre, o fiscal por 5 anos, e o certificado do curso livre pelo prazo que a instituição escolhe.",
+  "problem": "Para vender a menores e cumprir a LGPD, a plataforma precisa registrar o responsável sem pedir dado a mais de quem não atende menores, e apagar a conta de quem pede. Só que o nome está em vários bancos sem FK entre eles (um por instituição), o processo pode cair no meio, e a lei manda guardar alguns documentos: o diploma e o histórico (Portaria MEC 315/2018) e os fiscais (CTN, art. 173). Tudo numa hospedagem compartilhada com MySQL 5.7, sem custo.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 43 casos: a idade, o CPF, o responsável, a carência, o login que cancela, a política de guarda com o mínimo da lei e o prazo de cada documento. No MySQL 5.7 e 8.4, um banco da plataforma e um por instituição: o Cron cai no meio e a retomada trata só o que falta, com o mesmo \"Anônimo\"; dois Crons ao mesmo tempo não tratam a mesma conta duas vezes; o e-mail fica livre, o chat perde o texto, o diploma fica com o nome e o Cron da guarda anonimiza o que venceu. O CPF nunca sai em claro.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "TypeScript",
+    "LGPD",
+    "sodium",
+    "Concorrência",
+    "Acessibilidade",
+    "Custo zero"
+  ],
+  "roadmap": "US100",
+  "date": "2026-12-27",
+  "demos": [
+    {
+      "path": "public/",
+      "label": "Abrir a demo",
+      "note": "A Ana estuda na Escola Aurora (cursos livres, atende menores) e na Faculdade Horizonte (MEC). Peça a exclusão da conta dela com a senha da tela, avance 7 dias e rode o Cron: o nome vira \"Anônimo #XXXXX\" nos três bancos, o chat perde o texto e o diploma fica com o nome. Experimente derrubar o Cron no meio e retomar uma hora depois, entrar antes dos 7 dias para cancelar, registrar o responsável da Bia (15 anos) e avançar 5 anos para ver a guarda vencer. Tudo funciona só pelo teclado, e o que você faz fica só na sessão do navegador."
+    }
+  ],
+  "run": "node --no-warnings --test src/privacy.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                            # as mesmas regras em PHP, a cifra, o roteiro na sessão e os endpoints\n\n# com o MySQL 5.7 (o da hospedagem), como no CI; o root faz o papel do cPanel (cria os bancos)\ndocker run -d --rm --name lh-mysql -e MYSQL_ROOT_PASSWORD=rootpw -p 127.0.0.1:13306:3306 mysql:5.7\nexport LEGAL_HOLD_MYSQL_TARGETS=127.0.0.1:13306 SPIKE_MYSQL_ROOT_PASS=rootpw\nyarn verify\ndocker stop lh-mysql",
+  "dependsOn": []
+}

@@ -1,0 +1,15 @@
+{
+  "description": "O pedido em andamento não se repete.",
+  "action": "deletionRequest",
+  "account": {
+    "status": "active",
+    "deletion": {
+      "state": "pending",
+      "scheduledFor": "2027-01-11 12:00:00"
+    }
+  },
+  "passwordOk": true,
+  "expect": {
+    "problem": "ALREADY_REQUESTED"
+  }
+}

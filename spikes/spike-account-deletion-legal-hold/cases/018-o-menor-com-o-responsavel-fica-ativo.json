@@ -1,0 +1,24 @@
+{
+  "description": "O menor com o responsável (o nome, o CPF e o aceite) fica ativo.",
+  "action": "registration",
+  "institution": {
+    "servesMinors": true,
+    "regulated": false
+  },
+  "input": {
+    "birthdate": "2011-09-12",
+    "guardian": {
+      "name": "Marta Lima",
+      "cpf": "529.982.247-25",
+      "consent": true
+    }
+  },
+  "today": "2027-01-04",
+  "expect": {
+    "registration": {
+      "problem": null,
+      "minor": true,
+      "status": "active"
+    }
+  }
+}

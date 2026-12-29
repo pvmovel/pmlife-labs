@@ -1,0 +1,8 @@
+{
+  "description": "O CPF só com os 11 dígitos também vale.",
+  "action": "cpf",
+  "cpf": "11144477735",
+  "expect": {
+    "valid": true
+  }
+}

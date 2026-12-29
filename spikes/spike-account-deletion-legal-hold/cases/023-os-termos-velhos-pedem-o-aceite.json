@@ -1,0 +1,8 @@
+{
+  "description": "Quem aceitou os termos de 2026-11 aceita os novos no próximo login.",
+  "action": "terms",
+  "accepted": "2026-11",
+  "expect": {
+    "outdated": true
+  }
+}

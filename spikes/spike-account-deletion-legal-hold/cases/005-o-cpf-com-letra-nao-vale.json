@@ -1,0 +1,8 @@
+{
+  "description": "O CPF com letra ou fora do formato não vale.",
+  "action": "cpf",
+  "cpf": "529.982.247-2X",
+  "expect": {
+    "valid": false
+  }
+}

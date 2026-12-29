@@ -1,0 +1,8 @@
+{
+  "description": "Os 11 dígitos iguais passam na conta, mas não valem.",
+  "action": "cpf",
+  "cpf": "111.111.111-11",
+  "expect": {
+    "valid": false
+  }
+}

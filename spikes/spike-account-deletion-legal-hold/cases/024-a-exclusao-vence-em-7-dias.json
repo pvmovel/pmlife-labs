@@ -1,0 +1,8 @@
+{
+  "description": "A exclusão pedida vira definitiva 7 dias depois.",
+  "action": "scheduledFor",
+  "requestedAt": "2027-01-04 12:00:00",
+  "expect": {
+    "scheduledFor": "2027-01-11 12:00:00"
+  }
+}

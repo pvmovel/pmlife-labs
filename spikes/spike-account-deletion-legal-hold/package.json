@@ -1,0 +1,13 @@
+{
+  "name": "spike-account-deletion-legal-hold",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: LGPD na plataforma de ensino (US100): a data de nascimento só onde há menores, o responsável com o CPF cifrado, a exclusão da conta com 7 dias de carência e o \"Anônimo #XXXXX\" no banco da plataforma e no de cada instituição (sem FK, com o diário retomável), e a guarda legal configurável por tipo de documento",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node --no-warnings --test src/privacy.test.ts && php scripts/verify.php"
+  }
+}

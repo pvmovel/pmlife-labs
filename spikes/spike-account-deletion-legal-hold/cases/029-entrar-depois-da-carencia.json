@@ -1,0 +1,15 @@
+{
+  "description": "Depois dos 7 dias, a exclusão é definitiva: o login espera o Cron e é recusado.",
+  "action": "login",
+  "account": {
+    "status": "active",
+    "deletion": {
+      "state": "pending",
+      "scheduledFor": "2027-01-11 12:00:00"
+    }
+  },
+  "now": "2027-01-11 12:00:00",
+  "expect": {
+    "outcome": "ACCOUNT_DELETING"
+  }
+}

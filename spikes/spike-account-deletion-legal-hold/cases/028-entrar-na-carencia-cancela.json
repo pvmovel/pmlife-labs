@@ -1,0 +1,15 @@
+{
+  "description": "Entrar de novo dentro dos 7 dias cancela a exclusão.",
+  "action": "login",
+  "account": {
+    "status": "active",
+    "deletion": {
+      "state": "pending",
+      "scheduledFor": "2027-01-11 12:00:00"
+    }
+  },
+  "now": "2027-01-11 11:59:59",
+  "expect": {
+    "outcome": "cancel_deletion"
+  }
+}

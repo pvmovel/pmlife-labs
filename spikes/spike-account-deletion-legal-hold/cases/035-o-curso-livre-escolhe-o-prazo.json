@@ -1,0 +1,14 @@
+{
+  "description": "O curso livre não está sujeito ao MEC: a instituição escolhe, até 0.",
+  "action": "policy",
+  "role": "tenant_admin",
+  "regulated": false,
+  "policy": {
+    "free_course_certificate": 0,
+    "academic_record": 0,
+    "fiscal": "permanent"
+  },
+  "expect": {
+    "problem": null
+  }
+}

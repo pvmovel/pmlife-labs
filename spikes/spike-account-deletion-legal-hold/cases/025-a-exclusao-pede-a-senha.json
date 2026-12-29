@@ -1,0 +1,12 @@
+{
+  "description": "Sem a senha certa, o pedido é recusado.",
+  "action": "deletionRequest",
+  "account": {
+    "status": "active",
+    "deletion": null
+  },
+  "passwordOk": false,
+  "expect": {
+    "problem": "PASSWORD_INVALID"
+  }
+}

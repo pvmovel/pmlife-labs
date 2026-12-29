@@ -1,0 +1,15 @@
+{
+  "description": "Depois de cancelada, a exclusão pode ser pedida de novo.",
+  "action": "deletionRequest",
+  "account": {
+    "status": "active",
+    "deletion": {
+      "state": "cancelled",
+      "scheduledFor": "2027-01-11 12:00:00"
+    }
+  },
+  "passwordOk": true,
+  "expect": {
+    "problem": null
+  }
+}

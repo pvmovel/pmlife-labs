@@ -1,0 +1,8 @@
+{
+  "description": "A conta pendente não se matricula.",
+  "action": "enroll",
+  "status": "pending_guardian",
+  "expect": {
+    "canEnroll": false
+  }
+}

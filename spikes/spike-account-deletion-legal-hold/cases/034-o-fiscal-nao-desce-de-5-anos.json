@@ -1,0 +1,12 @@
+{
+  "description": "O fiscal não desce de 5 anos (CTN, art. 173).",
+  "action": "policy",
+  "role": "tenant_admin",
+  "regulated": false,
+  "policy": {
+    "fiscal": 3
+  },
+  "expect": {
+    "problem": "RETENTION_BELOW_LEGAL_MINIMUM"
+  }
+}

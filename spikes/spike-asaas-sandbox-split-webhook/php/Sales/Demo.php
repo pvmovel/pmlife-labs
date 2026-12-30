@@ -6,7 +6,8 @@ namespace Spike\Sales;
 /**
  * A montagem da demo: a loja fictícia da Escola Aurora, o comprador fictício de cada sessão e a configuração.
  * - Com o arquivo de ambiente do labs (fora do webroot): o Asaas sandbox de verdade. A chave do PMLife é a da conta
- *   sandbox; a Escola Aurora vira uma subconta dela na primeira compra, com o webhook apontado para esta demo. A URL
+ *   sandbox. No sandbox, os papéis trocam (SalesService, $sandboxRoles): a conta principal faz o papel da escola, que
+ *   emite, e a subconta criada na primeira compra faz o da plataforma, que recebe o split. A URL
  *   do webhook vem do arquivo de ambiente, nunca do cabeçalho Host: um Host forjado mandaria o token para outro site.
  * - Com SPIKE_ASAAS_FAKE_DIR (só o verify): o FakeGateway e os arquivos numa pasta de teste.
  * - Sem nenhum dos dois: a demo responde 503 ASAAS_UNAVAILABLE.
@@ -37,7 +38,7 @@ final class Demo
             }
             $store = new FileStore("{$fakeDir}/sales.json");
             $gateway = new FakeGateway("{$fakeDir}/gateway.json");
-            $service = new SalesService($store, $gateway, KeyCipher::fromBase64((string) file_get_contents($keyFile)), FakeGateway::PMLIFE_KEY, self::REVSHARE_BP);
+            $service = new SalesService($store, $gateway, KeyCipher::fromBase64((string) file_get_contents($keyFile)), FakeGateway::PMLIFE_KEY, self::REVSHARE_BP, true);
             return self::seed(['mode' => 'fake', 'service' => $service, 'store' => $store, 'gateway' => $gateway, 'webhookUrl' => 'https://fake.invalid/webhook.php']);
         }
         [$env, $dir] = self::env();
@@ -49,7 +50,7 @@ final class Demo
         }
         $store = new FileStore(is_string($env['ASAAS_DATA_FILE'] ?? null) ? $env['ASAAS_DATA_FILE'] : "{$dir}/labs-asaas/sales.json");
         $gateway = new AsaasGateway();
-        $service = new SalesService($store, $gateway, KeyCipher::fromBase64($cipher), $key, self::REVSHARE_BP);
+        $service = new SalesService($store, $gateway, KeyCipher::fromBase64($cipher), $key, self::REVSHARE_BP, true);
         return self::seed(['mode' => 'sandbox', 'service' => $service, 'store' => $store, 'gateway' => $gateway, 'webhookUrl' => $webhook]);
     }
 

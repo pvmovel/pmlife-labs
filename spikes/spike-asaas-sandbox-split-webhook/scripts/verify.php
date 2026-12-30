@@ -94,10 +94,10 @@ try {
  * O roteiro da venda com o FakeGateway, numa store. Os eventos saem do falso no formato do webhook do Asaas e entram
  * pelo SalesService::webhook, como o webhook.php faria.
  */
-function scenario(SalesStore $store, string $label): void
+function scenario(SalesStore $store, string $label, bool $sandboxRoles = false): void
 {
     $fake = new FakeGateway();
-    $service = new SalesService($store, $fake, KeyCipher::fromBase64(KeyCipher::newKey()), FakeGateway::PMLIFE_KEY, Demo::REVSHARE_BP);
+    $service = new SalesService($store, $fake, KeyCipher::fromBase64(KeyCipher::newKey()), FakeGateway::PMLIFE_KEY, Demo::REVSHARE_BP, $sandboxRoles);
     $token = SalesService::webhookToken(FakeGateway::PMLIFE_KEY);
     $deliver = static function () use ($fake, $service, $token): array {
         $out = [];
@@ -114,7 +114,11 @@ function scenario(SalesStore $store, string $label): void
     $first = $service->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), 'https://fake.invalid/webhook.php');
     $again = $service->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), 'https://fake.invalid/webhook.php');
     $inst = $store->institution(Demo::AURORA);
-    check($first['created'] && !$again['created'] && $first['pmlifeWalletId'] === 'wallet_pmlife' && !str_contains((string) json_encode($inst), 'fake_inst_key'), "{$label}: a subconta da escola nasce uma vez só, e a chave dela fica cifrada");
+    if ($sandboxRoles) {
+        check($first['created'] && !$again['created'] && $first['walletId'] === 'wallet_pmlife' && str_starts_with($first['pmlifeWalletId'], 'wallet_inst_') && $fake->webhookCount(FakeGateway::PMLIFE_KEY) === 1 && !str_contains((string) json_encode($inst), FakeGateway::PMLIFE_KEY), "{$label}: no sandbox, a conta principal faz a escola (com o webhook, uma vez só) e a subconta faz a plataforma; a chave de quem emite fica cifrada");
+    } else {
+        check($first['created'] && !$again['created'] && $first['pmlifeWalletId'] === 'wallet_pmlife' && !str_contains((string) json_encode($inst), 'fake_inst_key'), "{$label}: a subconta da escola nasce uma vez só, e a chave dela fica cifrada");
+    }
 
     $session = str_repeat('b', 32);
     $adult = $service->buy(Demo::AURORA, 'git-basico', ['name' => 'Ana Lima', 'cpf' => '529.982.247-25', 'minor' => false], $session, $now);
@@ -165,6 +169,7 @@ echo "\n== O roteiro com o gateway falso, na store de arquivo (a da demo) ==\n";
 $dir = tmpdir('file');
 $fileStore = new FileStore("{$dir}/data/sales.json");
 scenario($fileStore, 'arquivo');
+scenario(new FileStore(tmpdir('roles') . '/sales.json'), 'arquivo, papéis do sandbox', true);
 check((fileperms("{$dir}/data") & 0777) === 0700 && (fileperms("{$dir}/data/sales.json") & 0777) === 0600, 'arquivo: a pasta nasce com 700 e o arquivo com 600');
 
 echo "\n== O mesmo roteiro no MySQL (o PdoStore) ==\n";
@@ -252,7 +257,7 @@ try {
     check(str_starts_with((string) $r['state']['profiles']['adult']['cpf'], '***.') && str_starts_with((string) $r['state']['profiles']['minor']['guardian']['cpf'], '***.') && $r['state']['profiles']['minor']['cpf'] === null, 'os compradores fictícios aparecem com o CPF mascarado, e o menor sem CPF');
     [$c, $r] = $http('api.php', ['action' => 'buy', 'offer' => 'git-basico', 'profile' => 'adult']);
     $purchase = $r['data']['purchase'] ?? '';
-    check($c === 200 && $r['data']['institution'] === 'created' && $r['state']['institutionReady'] === true && $r['state']['purchases'][0]['state'] === 'pending' && str_starts_with((string) $r['state']['purchases'][0]['invoiceUrl'], 'https://'), 'a primeira compra cria a subconta da escola e a cobrança, com o link da fatura');
+    check($c === 200 && $r['data']['institution'] === 'created' && $r['state']['institutionReady'] === true && $r['state']['purchases'][0]['state'] === 'pending' && str_starts_with((string) $r['state']['purchases'][0]['invoiceUrl'], 'https://'), 'a primeira compra cria a subconta (no sandbox, a da plataforma) e a cobrança da escola, com o link da fatura');
     [$c, $r] = $http('api.php', ['action' => 'buy', 'offer' => 'sql-pratico', 'profile' => 'minor']);
     $second = array_values(array_filter($r['state']['purchases'], static fn (array $p): bool => $p['id'] === ($r['data']['purchase'] ?? '')));
     check($c === 200 && $r['data']['institution'] === 'known' && ($second[0]['payer'] ?? null) === 'guardian', 'a segunda reaproveita a subconta; para o menor, paga o responsável');
@@ -297,17 +302,17 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
     $gateway = new AsaasGateway();
     $store = new FileStore(tmpdir('sandbox') . '/sales.json');
     $sandboxCipher = KeyCipher::fromBase64(KeyCipher::newKey());
-    $service = new SalesService($store, $gateway, $sandboxCipher, $sandboxKey, Demo::REVSHARE_BP);
+    $service = new SalesService($store, $gateway, $sandboxCipher, $sandboxKey, Demo::REVSHARE_BP, true);
     $step = 'a carteira do PMLife';
     try {
         foreach (Demo::OFFERS as $id => $o) {
             $store->saveOffer(Demo::AURORA, $id, $o['title'], $o['offer']);
         }
         $pmlifeWallet = $gateway->walletId($sandboxKey);
-        check($pmlifeWallet !== '', 'a conta do PMLife no sandbox responde com a carteira dela');
+        check($pmlifeWallet !== '', 'a conta principal do sandbox responde com a carteira dela');
         $step = 'a subconta da escola';
         $inst = $service->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), null);
-        check($inst['created'] && $inst['walletId'] !== $pmlifeWallet, 'a escola vira uma subconta, com a carteira própria (sem webhook: o CI não tem URL pública)');
+        check($inst['created'] && $inst['walletId'] === $pmlifeWallet && $inst['pmlifeWalletId'] !== $pmlifeWallet, 'os papéis do sandbox: a conta principal emite como a escola, e a subconta nova recebe o split como a plataforma (sem webhook: o CI não tem URL pública)');
         $step = 'a compra';
         $session = bin2hex(random_bytes(16));
         $r = $service->buy(Demo::AURORA, 'git-basico', ['name' => 'Ana Lima', 'cpf' => Demo::randomCpf(), 'minor' => false], $session, Demo::now());
@@ -315,7 +320,7 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         check($r['problem'] === null && $p['state'] === 'pending' && str_starts_with((string) $p['invoice_url'], 'https://'), 'a cobrança nasce no sandbox, emitida pela escola, com a fatura (Pix, boleto ou cartão na página do Asaas)');
         $step = 'a consulta antes do pagamento';
         $before = $service->remotePayment((string) $p['id']);
-        check($before['status'] === 'PENDING' && $before['valueCents'] === 19990 && in_array($pmlifeWallet, array_column($before['split'], 'walletId'), true), 'a cobrança está pendente, com R$ 199,90 e o split para a carteira do PMLife');
+        check($before['status'] === 'PENDING' && $before['valueCents'] === 19990 && in_array($inst['pmlifeWalletId'], array_column($before['split'], 'walletId'), true), 'a cobrança está pendente, com R$ 199,90 e o split para a carteira da plataforma');
         $step = 'a confirmação do sandbox';
         check($service->confirmSandbox((string) $p['id'], $session) === null, 'o sandbox confirma o pagamento');
         $step = 'a reconciliação';

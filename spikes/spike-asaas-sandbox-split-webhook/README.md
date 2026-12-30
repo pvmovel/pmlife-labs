@@ -27,6 +27,7 @@ Do Pablo, 2026-12-30:
 | O cartão | **Na fatura do Asaas.** A cobrança vai com `billingType: UNDEFINED`, e o comprador escolhe Pix, boleto ou cartão na página do Asaas. | O cartão nunca passa pelo servidor da plataforma: sem PCI e sem risco de vazar cartão. |
 | A demo | **Fala com o sandbox de verdade,** com limites: 3 compras por sessão e 100 por dia. | O visitante vê o Pix, o boleto e o webhook reais, sem dinheiro de verdade. |
 | A conta da instituição | **Uma subconta da conta da plataforma, criada pela API.** | A instituição não precisa abrir conta à mão. A plataforma recebe o split na carteira dela. |
+| Os papéis no sandbox | **Trocados:** a conta principal emite como a escola, e a subconta recebe o split como a plataforma. | O Asaas só libera o split de uma subconta depois de analisar os documentos dela, e o sandbox não analisa sozinho. |
 
 A subconta pela API exige que a conta-mãe seja de empresa (CNPJ). Por isso, a conta sandbox da plataforma é PJ.
 
@@ -58,13 +59,16 @@ migrations/mysql/                  as tabelas da venda, todas com tenant_id
 ```
 
 ### Quem é quem no gateway
-- **A conta da plataforma** (a conta sandbox PJ):
-  - cria a subconta de cada instituição;
-  - recebe a parte dela pelo split.
-- **A subconta da instituição:**
-  - emite a cobrança com a chave dela, e o dinheiro cai na carteira dela;
-  - a chave chega só na criação e é guardada cifrada (a `KeyCipher`, sodium);
-  - o webhook dela aponta para a plataforma.
+- **No produto (ADR-043):**
+  - a conta da plataforma é a principal; a de cada instituição é uma subconta dela, criada pela API;
+  - a instituição emite a cobrança com a chave dela, guardada cifrada (a `KeyCipher`, sodium), e o dinheiro cai na carteira dela;
+  - a plataforma recebe a parte dela pelo split, na carteira da conta principal;
+  - o webhook da subconta aponta para a plataforma.
+- **No sandbox desta demo, os papéis trocam** (`SalesService`, `$sandboxRoles`; decisão do Pablo, 2026-12-30):
+  - o Asaas recusa o split emitido por uma subconta cujos documentos não foram analisados, e o sandbox não analisa sozinho;
+  - então a conta principal faz o papel da escola: emite a cobrança, e o webhook fica nela;
+  - a subconta criada pela API na primeira compra faz o papel da plataforma e recebe o split;
+  - o fluxo provado é o mesmo: quem emite é a escola, e o split vai para a carteira da plataforma. O verify roda os dois papéis com o gateway falso.
 - **O split:** a parte da plataforma vai na cobrança como percentual (`percentualValue`), que o Asaas aplica sobre o valor líquido, depois da tarifa. A tela mostra uma estimativa sobre o bruto, e a reconciliação guarda o valor real.
 
 ### A compra
@@ -108,7 +112,7 @@ migrations/mysql/                  as tabelas da venda, todas com tenant_id
 ## O que o verify prova
 - **As regras:** os 44 casos, iguais ao TypeScript, e o vai e volta entre centavos e o valor da API.
 - **O roteiro, com o gateway falso na store de arquivo e no MySQL 5.7 e 8.4:**
-  - a subconta nasce uma vez só, e a chave fica cifrada;
+  - a subconta nasce uma vez só, e a chave fica cifrada, nos papéis do produto e nos do sandbox;
   - o limite, e o responsável que paga pelo menor;
   - o webhook confirmado libera, o repetido não aplica nada e o token errado recebe 401;
   - o atrasado não volta a compra atrás;
@@ -116,13 +120,15 @@ migrations/mysql/                  as tabelas da venda, todas com tenant_id
   - a store sem nenhum CPF inteiro.
 - **Os endpoints da demo pelo `php -S`:** a loja, a compra, o webhook com e sem o token, o limite, os 400, 404 e 405, e nenhuma resposta com CPF inteiro ou chave.
 - **No CI, com o segredo do repositório,** o ciclo de verdade no sandbox:
-  - a carteira da plataforma e a subconta da escola;
+  - a conta principal e a subconta, nos papéis do sandbox;
   - a cobrança com o split;
   - a confirmação do sandbox e a reconciliação, com o valor líquido;
   - o estorno.
 - A saída do verify vai para a página pública do item: ela nunca mostra a chave nem um identificador do Asaas.
 
 ## Achados para a Etapa 2
+- **O split precisa ser ligado na conta principal:** em Integrações ➔ Segurança ➔ "Habilitar Split", com um código de confirmação. Sem isso, toda cobrança com split é recusada (`invalid_action`). No produto, é um passo do cadastro da conta da plataforma.
+- **A subconta só faz split depois da análise dos documentos dela** ("é necessário o envio de seus documentos"). Sem os documentos, ela já emite a cobrança sem split. No produto, a instituição envia os documentos (pelo `onboardingUrl` da subconta) antes de vender, e o admin mostra a situação (`GET /v3/myAccount/status`).
 - **A conta-mãe precisa ser de empresa:** a subconta pela API exige CNPJ. No produto, a conta da plataforma é a da empresa.
 - **A chave da subconta só vem na criação** e não pode ser lida depois. Se ela se perder, a saída é criar uma chave nova pela API de chaves da subconta. A Etapa 2 precisa de um fluxo de "nova chave".
 - **Cada CI cria uma subconta nova no sandbox** (o CI não guarda nada entre as execuções). É inofensivo no sandbox; no produto, a subconta nasce uma vez por instituição.

@@ -23,6 +23,7 @@ final class SalesService
         private readonly KeyCipher $cipher,
         private readonly string $pmlifeKey,
         private readonly int $revshareBp,
+        private readonly bool $sandboxRoles = false,
     ) {
         if (SalesRules::revshareProblem($revshareBp) !== null) {
             throw new RuntimeException('REVSHARE_INVALID');
@@ -36,8 +37,14 @@ final class SalesService
     }
 
     /**
-     * A conta da instituição no gateway, criada na primeira vez (com o webhook dela, se houver URL). Travada: dois
-     * pedidos ao mesmo tempo não criam duas subcontas.
+     * A conta da instituição no gateway, criada na primeira vez. Travada: dois pedidos ao mesmo tempo não criam duas
+     * subcontas. Os papéis:
+     * - no produto (ADR-043): a conta da plataforma é a principal, e a instituição é uma subconta dela que emite as
+     *   cobranças com a chave dela (guardada cifrada), com o webhook apontado para a plataforma;
+     * - no sandbox ($sandboxRoles): a subconta só faz split depois de enviar os documentos, que o sandbox não aprova
+     *   sozinho. Então a conta principal faz o papel da instituição (emite, e o webhook fica nela), e a subconta criada
+     *   pela API faz o da plataforma (recebe o split). O fluxo é o mesmo: quem emite é a escola, e o split vai à
+     *   plataforma.
      * @param array<string, mixed> $account os dados da subconta
      * @return array{created: bool, walletId: string, pmlifeWalletId: string}
      */
@@ -48,28 +55,42 @@ final class SalesService
             if ($known !== null) {
                 return ['created' => false, 'walletId' => $known['wallet_id'], 'pmlifeWalletId' => $known['pmlife_wallet_id']];
             }
-            $pmlifeWallet = $this->gateway->walletId($this->pmlifeKey);
-            if ($webhookUrl !== null) {
-                $account['webhooks'] = [[
-                    'name' => 'PMLife Labs (US89)',
-                    'url' => $webhookUrl,
-                    'email' => $account['email'],
-                    'sendType' => 'SEQUENTIALLY',
-                    'interrupted' => false,
-                    'enabled' => true,
-                    'apiVersion' => 3,
-                    'authToken' => self::webhookToken($this->pmlifeKey),
-                    'events' => array_keys(SalesRules::EVENT_STATE),
-                ]];
+            $webhook = $webhookUrl === null ? null : [
+                'name' => 'PMLife Labs (US89)',
+                'url' => $webhookUrl,
+                'email' => $account['email'],
+                'sendType' => 'SEQUENTIALLY',
+                'interrupted' => false,
+                'enabled' => true,
+                'apiVersion' => 3,
+                'authToken' => self::webhookToken($this->pmlifeKey),
+                'events' => array_keys(SalesRules::EVENT_STATE),
+            ];
+            if ($this->sandboxRoles) {
+                $platform = $this->gateway->createAccount($this->pmlifeKey, $account);
+                if ($webhook !== null) {
+                    $this->gateway->ensureWebhook($this->pmlifeKey, $webhook);
+                }
+                $row = [
+                    'account_id' => $platform['id'],
+                    'wallet_id' => $this->gateway->walletId($this->pmlifeKey),
+                    'api_key_cipher' => $this->cipher->encrypt($this->pmlifeKey),
+                    'pmlife_wallet_id' => $platform['walletId'],
+                ];
+            } else {
+                if ($webhook !== null) {
+                    $account['webhooks'] = [$webhook];
+                }
+                $created = $this->gateway->createAccount($this->pmlifeKey, $account);
+                $row = [
+                    'account_id' => $created['id'],
+                    'wallet_id' => $created['walletId'],
+                    'api_key_cipher' => $this->cipher->encrypt($created['apiKey']),
+                    'pmlife_wallet_id' => $this->gateway->walletId($this->pmlifeKey),
+                ];
             }
-            $created = $this->gateway->createAccount($this->pmlifeKey, $account);
-            $this->store->saveInstitution($tenantId, [
-                'account_id' => $created['id'],
-                'wallet_id' => $created['walletId'],
-                'api_key_cipher' => $this->cipher->encrypt($created['apiKey']),
-                'pmlife_wallet_id' => $pmlifeWallet,
-            ]);
-            return ['created' => true, 'walletId' => $created['walletId'], 'pmlifeWalletId' => $pmlifeWallet];
+            $this->store->saveInstitution($tenantId, $row);
+            return ['created' => true, 'walletId' => $row['wallet_id'], 'pmlifeWalletId' => $row['pmlife_wallet_id']];
         });
     }
 

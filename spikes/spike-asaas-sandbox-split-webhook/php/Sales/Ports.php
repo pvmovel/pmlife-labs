@@ -22,6 +22,12 @@ interface PaymentGateway
      */
     public function createAccount(string $parentKey, array $data): array;
 
+    /**
+     * O webhook da conta, criado se ainda não houver um com a mesma URL (a conta aceita até 10).
+     * @param array<string, mixed> $webhook
+     */
+    public function ensureWebhook(string $apiKey, array $webhook): void;
+
     public function createCustomer(string $apiKey, string $name, string $cpf): string;
 
     /**

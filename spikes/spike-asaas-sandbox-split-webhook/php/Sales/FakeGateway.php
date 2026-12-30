@@ -53,6 +53,22 @@ final class FakeGateway implements PaymentGateway
         });
     }
 
+    public function ensureWebhook(string $apiKey, array $webhook): void
+    {
+        $this->with(function (array &$s) use ($apiKey, $webhook): void {
+            $s['webhooks'] ??= [];
+            if (!in_array($webhook['url'], array_column($s['webhooks'], 'url'), true)) {
+                $s['webhooks'][] = ['apiKey' => $apiKey, 'url' => $webhook['url']];
+            }
+        });
+    }
+
+    /** Só no falso: quantos webhooks a conta tem. */
+    public function webhookCount(string $apiKey): int
+    {
+        return $this->with(fn (array &$s): int => count(array_filter($s['webhooks'] ?? [], static fn (array $w): bool => $w['apiKey'] === $apiKey)));
+    }
+
     public function createCustomer(string $apiKey, string $name, string $cpf): string
     {
         return $this->with(function (array &$s) use ($apiKey, $name, $cpf): string {
@@ -142,6 +158,9 @@ final class FakeGateway implements PaymentGateway
     /** @return array<string, mixed> */
     private function account(array $s, string $apiKey): array
     {
+        if ($apiKey === self::PMLIFE_KEY) {
+            return ['apiKey' => $apiKey, 'walletId' => 'wallet_pmlife'];
+        }
         foreach ($s['accounts'] as $a) {
             if ($a['apiKey'] === $apiKey) {
                 return $a;

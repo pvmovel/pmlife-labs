@@ -35,7 +35,7 @@
 <body>
 <main>
   <h1>Venda avulsa com o Asaas sandbox: o split e o webhook</h1>
-  <p>A Escola Aurora (fictícia) vende dois cursos. A compra vira uma cobrança no <strong>sandbox do Asaas</strong> (sem dinheiro de verdade), emitida pela conta da escola, com 10% do valor líquido indo para a carteira do PMLife pelo split. O cartão, o Pix e o boleto são pagos na fatura do Asaas: o PMLife nunca vê o cartão. O webhook do Asaas libera a matrícula quando o pagamento confirma e tira o acesso no estorno. Tudo funciona só pelo teclado.</p>
+  <p>A Escola Aurora (fictícia) vende dois cursos. A compra vira uma cobrança no <strong>sandbox do Asaas</strong> (sem dinheiro de verdade), emitida pela conta da escola, com 10% do valor líquido indo para a carteira do PMLife pelo split. No sandbox, a conta principal faz o papel da escola e uma subconta faz o do PMLife, porque o Asaas só libera o split de uma subconta depois de analisar os documentos dela. O cartão, o Pix e o boleto são pagos na fatura do Asaas: o PMLife nunca vê o cartão. O webhook do Asaas libera a matrícula quando o pagamento confirma e tira o acesso no estorno. Tudo funciona só pelo teclado.</p>
   <p id="mode" class="status" role="status"></p>
 
   <section class="card" aria-labelledby="howTitle">
@@ -103,7 +103,7 @@
   }
 
   function draw(s) {
-    $('mode').textContent = s.mode === 'sandbox' ? `Conectado ao sandbox do Asaas. A escola ${s.institutionReady ? 'já tem' : 'ganha na primeira compra'} a subconta dela; o PMLife recebe ${s.revsharePercent}% do líquido.` : 'Modo de teste (gateway falso, sem rede).';
+    $('mode').textContent = s.mode === 'sandbox' ? `Conectado ao sandbox do Asaas. A carteira do PMLife ${s.institutionReady ? 'já existe' : 'nasce na primeira compra, como subconta'}; o PMLife recebe ${s.revsharePercent}% do líquido.` : 'Modo de teste (gateway falso, sem rede).';
     const buyers = $('buyers'); buyers.replaceChildren();
     buyers.append(text('dt', 'Adulto'), text('dd', `${s.profiles.adult.name}, CPF ${s.profiles.adult.cpf}`));
     buyers.append(text('dt', 'Menor'), text('dd', `${s.profiles.minor.name}; paga o responsável, ${s.profiles.minor.guardian.name}, CPF ${s.profiles.minor.guardian.cpf}`));
@@ -148,7 +148,7 @@
   async function buy(offer, profile) {
     say('Criando a cobrança no Asaas…');
     const r = await call({ action: 'buy', offer, profile });
-    if (r) { say(r.data.institution === 'created' ? 'A subconta da escola foi criada no Asaas, e a cobrança também. Abra a fatura ou simule o pagamento.' : 'Cobrança criada no Asaas. Abra a fatura ou simule o pagamento.'); }
+    if (r) { say(r.data.institution === 'created' ? 'A carteira do PMLife foi criada no Asaas, e a cobrança da escola também. Abra a fatura ou simule o pagamento.' : 'Cobrança criada no Asaas. Abra a fatura ou simule o pagamento.'); }
   }
 
   async function act(action, purchase, done) {

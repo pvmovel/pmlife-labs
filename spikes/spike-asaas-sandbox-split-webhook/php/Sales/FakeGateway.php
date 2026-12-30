@@ -63,11 +63,12 @@ final class FakeGateway implements PaymentGateway
         });
     }
 
-    public function ensurePixKey(string $apiKey): void
+    public function ensurePixKey(string $apiKey): bool
     {
-        $this->with(function (array &$s) use ($apiKey): void {
+        return $this->with(function (array &$s) use ($apiKey): bool {
             $s['pixKeys'] ??= [];
             $s['pixKeys'][$apiKey] = true;
+            return true;
         });
     }
 

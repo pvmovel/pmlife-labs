@@ -75,48 +75,63 @@ final class AsaasGateway implements PaymentGateway
     }
 
     /**
-     * A chave Pix da conta que recebe: sem ela, o Asaas não recebe por Pix. Cria uma chave aleatória (EVP) só se a
-     * conta não tiver nenhuma ativa, e espera até 10 s pela ativação.
+     * A chave Pix da conta que emite: sem ela, o Asaas não recebe por Pix. Cria uma chave aleatória (EVP) só se a conta
+     * não tiver nenhuma ativa. Se a API não libera as chaves Pix (403: a chave de API sem a permissão, ou o Pix pela
+     * API ainda não habilitado pelo Asaas), segue sem: o pagamento simulado cai na confirmação comum.
+     * @return bool se a conta tem uma chave Pix ativa
      */
-    public function ensurePixKey(string $apiKey): void
+    public function ensurePixKey(string $apiKey): bool
     {
-        $active = fn (): bool => ($this->call($apiKey, 'GET', '/v3/pix/addressKeys?status=ACTIVE')['totalCount'] ?? 0) > 0;
-        if ($active()) {
-            return;
-        }
-        $this->call($apiKey, 'POST', '/v3/pix/addressKeys', ['type' => 'EVP']);
-        for ($i = 0; $i < 5 && !$active(); $i++) {
-            sleep(2);
+        try {
+            $active = fn (): bool => ($this->call($apiKey, 'GET', '/v3/pix/addressKeys?status=ACTIVE')['totalCount'] ?? 0) > 0;
+            if ($active()) {
+                return true;
+            }
+            $this->call($apiKey, 'POST', '/v3/pix/addressKeys', ['type' => 'EVP']);
+            for ($i = 0; $i < 5; $i++) {
+                if ($active()) {
+                    return true;
+                }
+                sleep(2);
+            }
+            return false;
+        } catch (GatewayError $e) {
+            if ($e->httpStatus === 401 || $e->httpStatus === 403) {
+                return false;
+            }
+            throw $e;
         }
     }
 
     /**
-     * Simula um pagamento por Pix: a cobrança em aberto (UNDEFINED) passa a Pix e então é confirmada. Sem a forma
-     * definida, o Asaas não aceita o estorno depois (só cartão ou Pix são estornáveis). Cada chamada diz onde falhou.
+     * Simula o pagamento. Primeiro como Pix (a cobrança em aberto passa a Pix e é confirmada), porque só cartão e Pix
+     * aceitam o estorno pela API. Se o sandbox recusar o Pix (sem chave Pix, ou o 500 "erro desconhecido" dele), a
+     * cobrança volta a "em aberto" e é confirmada assim: paga, mas sem estorno pela API.
      */
     public function confirmSandbox(string $apiKey, string $paymentId): string
     {
-        $steps = [
-            'ao trocar a forma para Pix' => fn () => $this->call($apiKey, 'POST', '/v3/payments/' . rawurlencode($paymentId), ['billingType' => 'PIX']),
-            'ao confirmar no sandbox' => fn () => $this->call($apiKey, 'POST', '/v3/sandbox/payment/' . rawurlencode($paymentId) . '/confirm', []),
-        ];
-        $last = [];
-        foreach ($steps as $where => $fn) {
-            try {
-                try {
-                    $last = $fn();
-                } catch (GatewayError $e) {
-                    if ($e->httpStatus < 500) {
-                        throw $e;
-                    }
-                    sleep(3); // o 500 "erro desconhecido" do sandbox: uma nova tentativa
-                    $last = $fn();
-                }
-            } catch (GatewayError $e) {
-                throw new GatewayError($e->errorCode, $e->httpStatus, "{$where}: " . substr($e->getMessage(), strlen("{$e->errorCode} (HTTP {$e->httpStatus}): ")));
+        $path = '/v3/payments/' . rawurlencode($paymentId);
+        $confirm = fn (): array => $this->call($apiKey, 'POST', '/v3/sandbox/payment/' . rawurlencode($paymentId) . '/confirm', []);
+        try {
+            $this->call($apiKey, 'POST', $path, ['billingType' => 'PIX']);
+            return (string) ($confirm()['status'] ?? '');
+        } catch (GatewayError $e) {
+            if ($e->httpStatus === 0) {
+                throw $e;
             }
+            try {
+                $this->call($apiKey, 'POST', $path, ['billingType' => 'UNDEFINED']);
+            } catch (GatewayError) {
+                // a cobrança pode já estar em aberto: segue para a confirmação comum
+            }
+            return (string) ($confirm()['status'] ?? '');
         }
-        return (string) ($last['status'] ?? '');
+    }
+
+    /** A forma de pagamento da cobrança (PIX, BOLETO, CREDIT_CARD ou UNDEFINED). */
+    public function billingType(string $apiKey, string $paymentId): string
+    {
+        return (string) ($this->call($apiKey, 'GET', '/v3/payments/' . rawurlencode($paymentId))['billingType'] ?? '');
     }
 
     public function payment(string $apiKey, string $paymentId): array

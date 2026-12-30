@@ -86,6 +86,7 @@
       const json = await res.json();
       if (!res.ok) {
         const code = json.error?.code ?? 'SERVER_ERROR';
+        if (code === 'GATEWAY_ERROR' && json.error?.gateway === 'invalid_object' && body?.action === 'refund') { say('O sandbox confirmou este pagamento sem Pix, e o Asaas só estorna pela API o que foi pago com Pix ou cartão.', true); return null; }
         say((ERRORS[code] ?? code) + (json.error?.gateway ? ` (${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
         if (code === 'ASAAS_UNAVAILABLE') $('mode').textContent = ERRORS.ASAAS_UNAVAILABLE;
         return null;

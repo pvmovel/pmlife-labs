@@ -28,8 +28,8 @@ interface PaymentGateway
      */
     public function ensureWebhook(string $apiKey, array $webhook): void;
 
-    /** A chave Pix da conta que emite (sem ela, o Asaas não recebe por Pix), criada se não houver uma ativa. */
-    public function ensurePixKey(string $apiKey): void;
+    /** A chave Pix da conta que emite (sem ela, o Asaas não recebe por Pix), criada se não houver uma ativa. @return bool se há uma ativa */
+    public function ensurePixKey(string $apiKey): bool;
 
     public function createCustomer(string $apiKey, string $name, string $cpf): string;
 
@@ -39,7 +39,7 @@ interface PaymentGateway
      */
     public function createPayment(string $apiKey, string $customerId, int $cents, string $dueDate, string $description, string $reference, string $splitWallet, string $splitPercent): array;
 
-    /** Só no sandbox: confirma o pagamento como se o comprador tivesse pago por Pix (estornável). @return string o status */
+    /** Só no sandbox: confirma o pagamento como se o comprador tivesse pago (por Pix, se o sandbox aceitar). @return string o status */
     public function confirmSandbox(string $apiKey, string $paymentId): string;
 
     /** @return array{id: string, status: string, valueCents: int, netCents: ?int, split: list<array{walletId: string, cents: ?int, status: ?string}>} */

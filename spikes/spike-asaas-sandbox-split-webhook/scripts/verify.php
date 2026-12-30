@@ -338,11 +338,17 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         check(is_int($net) && $net > 0 && $net <= 19990, 'o sandbox devolve o valor líquido, abaixo do bruto (a tarifa)');
         echo '   ↳ o split do PMLife: ' . ($after['pmlife_cents'] === null ? 'ainda não calculado pelo Asaas' : R::formatBrl((int) $after['pmlife_cents']) . ' de ' . R::formatBrl((int) $net) . ' líquidos') . "\n";
         $step = 'o estorno';
-        $refund = $service->refund((string) $p['id'], $session);
-        check($refund === null, 'o estorno da cobrança paga é aceito pelo sandbox');
-        $service->reconcile((string) $p['id'], Demo::now());
-        $state = (string) $store->purchase((string) $p['id'])['state'];
-        check(in_array($state, ['refunding', 'refunded'], true), "depois do estorno, a compra perde o acesso ({$state})");
+        $method = $gateway->billingType($sandboxKey, (string) $p['payment_id']);
+        echo "   ↳ a forma do pagamento simulado: {$method}" . ($method === 'PIX' ? '' : ' (o sandbox não aceitou o Pix; só cartão e Pix são estornáveis pela API)') . "\n";
+        if ($method === 'PIX' || $method === 'CREDIT_CARD') {
+            $refund = $service->refund((string) $p['id'], $session);
+            check($refund === null, 'o estorno da cobrança paga por Pix é aceito pelo sandbox');
+            $service->reconcile((string) $p['id'], Demo::now());
+            $state = (string) $store->purchase((string) $p['id'])['state'];
+            check(in_array($state, ['refunding', 'refunded'], true), "depois do estorno, a compra perde o acesso ({$state})");
+        } else {
+            echo "⚠️  O estorno real não foi testado: a cobrança foi confirmada sem Pix. O estorno fica provado com o gateway falso.\n";
+        }
     } catch (GatewayError $e) {
         // A descrição vem do Asaas (sem a chave nem o pedido). O diagnóstico separa as chamadas, sem mostrar um id.
         check(false, "o sandbox recusou ({$step}): {$e->getMessage()}");

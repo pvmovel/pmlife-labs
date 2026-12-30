@@ -1,0 +1,9 @@
+{
+  "description": "O acesso vitalício não tem fim.",
+  "action": "accessUntil",
+  "paidAt": "2026-12-30 10:00:00",
+  "accessDays": null,
+  "expect": {
+    "until": null
+  }
+}

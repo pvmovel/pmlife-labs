@@ -1,0 +1,14 @@
+{
+  "description": "O piso acima do cheio é recusado.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 29990,
+    "floorCents": 29990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_FLOOR_ABOVE_FULL"
+  }
+}

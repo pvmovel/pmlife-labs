@@ -1,0 +1,14 @@
+{
+  "description": "O estorno em andamento já tira o acesso.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_REFUND_IN_PROGRESS",
+  "expect": {
+    "result": {
+      "state": "refunding",
+      "changed": true,
+      "access": false,
+      "revoke": false
+    }
+  }
+}

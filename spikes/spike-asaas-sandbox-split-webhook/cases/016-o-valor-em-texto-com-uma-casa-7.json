@@ -1,0 +1,8 @@
+{
+  "description": "O valor em texto com uma casa ('7.5') volta a 750 centavos.",
+  "action": "centsFromApi",
+  "value": "7.5",
+  "expect": {
+    "cents": 750
+  }
+}

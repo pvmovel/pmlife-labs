@@ -1,0 +1,14 @@
+{
+  "description": "O pagamento confirmado libera o acesso.",
+  "action": "transition",
+  "current": "pending",
+  "event": "PAYMENT_CONFIRMED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": true,
+      "access": true,
+      "revoke": false
+    }
+  }
+}

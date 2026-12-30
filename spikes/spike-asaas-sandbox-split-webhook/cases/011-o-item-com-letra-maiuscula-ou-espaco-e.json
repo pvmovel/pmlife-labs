@@ -1,0 +1,14 @@
+{
+  "description": "O item com letra maiúscula ou espaço é recusado.",
+  "action": "offer",
+  "offer": {
+    "item": "Git Básico",
+    "fullCents": 19990,
+    "currentCents": 14990,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_ITEM_INVALID"
+  }
+}

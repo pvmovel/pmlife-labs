@@ -1,0 +1,14 @@
+{
+  "description": "O atual acima do cheio é recusado.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 20000,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_ABOVE_FULL"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "description": "A quarta compra na mesma sessão é recusada.",
+  "action": "limit",
+  "inSession": 3,
+  "today": 10,
+  "expect": {
+    "problem": "SESSION_LIMIT"
+  }
+}

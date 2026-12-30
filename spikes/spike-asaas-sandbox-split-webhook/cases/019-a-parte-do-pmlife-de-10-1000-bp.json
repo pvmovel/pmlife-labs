@@ -1,0 +1,8 @@
+{
+  "description": "A parte do PMLife de 10% (1000 bp) vale.",
+  "action": "revshare",
+  "bp": 1000,
+  "expect": {
+    "problem": null
+  }
+}

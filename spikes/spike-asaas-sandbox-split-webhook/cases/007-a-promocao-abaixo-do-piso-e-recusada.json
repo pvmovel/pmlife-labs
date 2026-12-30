@@ -1,0 +1,14 @@
+{
+  "description": "A promoção abaixo do piso é recusada.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 9989,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_BELOW_FLOOR"
+  }
+}

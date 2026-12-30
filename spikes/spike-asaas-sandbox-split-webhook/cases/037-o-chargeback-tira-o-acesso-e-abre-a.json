@@ -1,0 +1,14 @@
+{
+  "description": "O chargeback tira o acesso e abre a revogação do certificado (US98).",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_CHARGEBACK_REQUESTED",
+  "expect": {
+    "result": {
+      "state": "chargeback",
+      "changed": true,
+      "access": false,
+      "revoke": true
+    }
+  }
+}

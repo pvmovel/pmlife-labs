@@ -1,0 +1,14 @@
+{
+  "description": "A promoção exatamente no piso vale.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 9990,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "O \"criado\" que chega depois do pagamento (fora de ordem) não volta a compra atrás.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_CREATED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": false,
+      "access": true,
+      "revoke": false
+    }
+  }
+}

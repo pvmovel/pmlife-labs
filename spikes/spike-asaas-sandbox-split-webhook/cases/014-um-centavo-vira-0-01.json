@@ -1,0 +1,8 @@
+{
+  "description": "Um centavo vira 0.01.",
+  "action": "apiValue",
+  "cents": 1,
+  "expect": {
+    "value": "0.01"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "O acesso vitalício (accessDays null) vale.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 14990,
+    "floorCents": 9990,
+    "accessDays": null
+  },
+  "expect": {
+    "problem": null
+  }
+}

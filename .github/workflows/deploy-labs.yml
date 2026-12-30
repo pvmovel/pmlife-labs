@@ -528,6 +528,30 @@ jobs:
           esac
           lhput=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$LH") || true
           [ "$lhput" = "405" ] && echo "ok  LGPD: outro método -> 405" || { echo "::error::LGPD: o PUT -> $lhput"; fail=1; }
+          # US89: a venda avulsa com o Asaas sandbox. A API e o webhook leem a chave do sandbox, a chave da cifra e a URL do
+          # webhook no arquivo de ambiente do labs (fora do webroot): o modo "sandbox" na API prova que as três estão lá,
+          # sem criar cobrança nenhuma. O código, as regras, os casos, os scripts e a migration bloqueados (403); o webhook
+          # sem o token -> 401 (e nada é lido); outro método -> 405.
+          check "/catalogo/spike-asaas-sandbox-split-webhook/" 200
+          check "/spikes/spike-asaas-sandbox-split-webhook/public/" 200
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-asaas-sandbox-split-webhook/public/" | grep -q 'Venda avulsa com o Asaas sandbox' && echo "ok  a demo da venda tem o título" || { echo "::error::a demo da venda sem o título"; fail=1; }
+          header "/spikes/spike-asaas-sandbox-split-webhook/public/" "no-cache"
+          for path in php/bootstrap.php php/Sales/SalesService.php php/Sales/AsaasGateway.php src/sales.ts cases/001-a-oferta-com-o-cheio-o-atual-e.json scripts/verify.php migrations/mysql/001_create_spike_sales.sql; do
+            check "/spikes/spike-asaas-sandbox-split-webhook/${path}" 403
+          done
+          SA="${LABS_URL}/spikes/spike-asaas-sandbox-split-webhook/public"
+          SA_STATE=$(curl -sS -A "pmlife-labs-smoke" "$SA/api.php") || true
+          case "$SA_STATE" in
+            *'"mode":"sandbox"'*'"offers":[{'*) echo "ok  venda: a API no modo sandbox (as chaves e a URL do webhook no arquivo de ambiente)" ;;
+            *ASAAS_UNAVAILABLE*) echo "::error::venda: ASAAS_UNAVAILABLE (faltam ASAAS_SANDBOX_API_KEY, ASAAS_KEY_CIPHER ou ASAAS_WEBHOOK_URL no arquivo de ambiente do labs)"; fail=1 ;;
+            *) echo "::error::venda: a API veio ${SA_STATE:0:200}"; fail=1 ;;
+          esac
+          sa_hook=$(curl -sS -A "pmlife-labs-smoke" -o - -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"id":"evt_smoke","event":"PAYMENT_CONFIRMED","payment":{"id":"pay_smoke"}}' "$SA/webhook.php") || true
+          sa_hook_code=${sa_hook##*$'\n'}; sa_hook_body=${sa_hook%$'\n'*}
+          [ "$sa_hook_code" = "401" ] && [ "$sa_hook_body" = '{"error":{"code":"TOKEN_INVALID"}}' ] && echo "ok  venda: o webhook sem o token -> 401" || { echo "::error::venda: o webhook sem o token -> $sa_hook_code ${sa_hook_body:0:200}"; fail=1; }
+          sa_get=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$SA/webhook.php") || true
+          sa_put=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$SA/api.php") || true
+          [ "$sa_get" = "405" ] && [ "$sa_put" = "405" ] && echo "ok  venda: o webhook por GET e a API por PUT -> 405" || { echo "::error::venda: GET webhook -> $sa_get, PUT api -> $sa_put"; fail=1; }
           # US52: portais pelo teclado (só front). O HTML sem cache, o bundle com hash e imutável, o código-fonte bloqueado.
           check "/catalogo/poc-hud-keyboard-list-navigation/" 200
           check "/pocs/poc-hud-keyboard-list-navigation/dist/" 200

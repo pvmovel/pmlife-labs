@@ -1,0 +1,14 @@
+{
+  "description": "O preço zero é recusado.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 14990,
+    "floorCents": 0,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_PRICE_INVALID"
+  }
+}

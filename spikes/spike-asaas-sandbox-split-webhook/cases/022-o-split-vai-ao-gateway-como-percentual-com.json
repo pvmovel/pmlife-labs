@@ -1,0 +1,8 @@
+{
+  "description": "O split vai ao gateway como percentual com 2 casas: 1250 bp vira 12.50.",
+  "action": "splitPercent",
+  "bp": 1250,
+  "expect": {
+    "percent": "12.50"
+  }
+}

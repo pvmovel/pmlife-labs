@@ -1,0 +1,13 @@
+{
+  "description": "O nome com sinal de HTML é recusado.",
+  "action": "buyer",
+  "input": {
+    "name": "<b>Ana</b>",
+    "cpf": "52998224725",
+    "minor": false
+  },
+  "expect": {
+    "problem": "NAME_INVALID",
+    "buyer": null
+  }
+}

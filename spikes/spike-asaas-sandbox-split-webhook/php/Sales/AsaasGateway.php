@@ -75,14 +75,48 @@ final class AsaasGateway implements PaymentGateway
     }
 
     /**
+     * A chave Pix da conta que recebe: sem ela, o Asaas não recebe por Pix. Cria uma chave aleatória (EVP) só se a
+     * conta não tiver nenhuma ativa, e espera até 10 s pela ativação.
+     */
+    public function ensurePixKey(string $apiKey): void
+    {
+        $active = fn (): bool => ($this->call($apiKey, 'GET', '/v3/pix/addressKeys?status=ACTIVE')['totalCount'] ?? 0) > 0;
+        if ($active()) {
+            return;
+        }
+        $this->call($apiKey, 'POST', '/v3/pix/addressKeys', ['type' => 'EVP']);
+        for ($i = 0; $i < 5 && !$active(); $i++) {
+            sleep(2);
+        }
+    }
+
+    /**
      * Simula um pagamento por Pix: a cobrança em aberto (UNDEFINED) passa a Pix e então é confirmada. Sem a forma
-     * definida, o Asaas não aceita o estorno depois (só cartão ou Pix são estornáveis).
+     * definida, o Asaas não aceita o estorno depois (só cartão ou Pix são estornáveis). Cada chamada diz onde falhou.
      */
     public function confirmSandbox(string $apiKey, string $paymentId): string
     {
-        $path = '/v3/payments/' . rawurlencode($paymentId);
-        $this->call($apiKey, 'POST', $path, ['billingType' => 'PIX']);
-        return (string) ($this->call($apiKey, 'POST', '/v3/sandbox/payment/' . rawurlencode($paymentId) . '/confirm', [])['status'] ?? '');
+        $steps = [
+            'ao trocar a forma para Pix' => fn () => $this->call($apiKey, 'POST', '/v3/payments/' . rawurlencode($paymentId), ['billingType' => 'PIX']),
+            'ao confirmar no sandbox' => fn () => $this->call($apiKey, 'POST', '/v3/sandbox/payment/' . rawurlencode($paymentId) . '/confirm', []),
+        ];
+        $last = [];
+        foreach ($steps as $where => $fn) {
+            try {
+                try {
+                    $last = $fn();
+                } catch (GatewayError $e) {
+                    if ($e->httpStatus < 500) {
+                        throw $e;
+                    }
+                    sleep(3); // o 500 "erro desconhecido" do sandbox: uma nova tentativa
+                    $last = $fn();
+                }
+            } catch (GatewayError $e) {
+                throw new GatewayError($e->errorCode, $e->httpStatus, "{$where}: " . substr($e->getMessage(), strlen("{$e->errorCode} (HTTP {$e->httpStatus}): ")));
+            }
+        }
+        return (string) ($last['status'] ?? '');
     }
 
     public function payment(string $apiKey, string $paymentId): array

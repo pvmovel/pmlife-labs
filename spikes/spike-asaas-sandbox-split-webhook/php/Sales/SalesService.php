@@ -71,6 +71,7 @@ final class SalesService
                 if ($webhook !== null) {
                     $this->gateway->ensureWebhook($this->pmlifeKey, $webhook);
                 }
+                $this->gateway->ensurePixKey($this->pmlifeKey);
                 $row = [
                     'account_id' => $platform['id'],
                     'wallet_id' => $this->gateway->walletId($this->pmlifeKey),

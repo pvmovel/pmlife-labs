@@ -28,6 +28,9 @@ interface PaymentGateway
      */
     public function ensureWebhook(string $apiKey, array $webhook): void;
 
+    /** A chave Pix da conta que emite (sem ela, o Asaas não recebe por Pix), criada se não houver uma ativa. */
+    public function ensurePixKey(string $apiKey): void;
+
     public function createCustomer(string $apiKey, string $name, string $cpf): string;
 
     /**

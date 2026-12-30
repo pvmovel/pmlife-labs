@@ -116,6 +116,9 @@ function scenario(SalesStore $store, string $label, bool $sandboxRoles = false):
     $inst = $store->institution(Demo::AURORA);
     if ($sandboxRoles) {
         check($first['created'] && !$again['created'] && $first['walletId'] === 'wallet_pmlife' && str_starts_with($first['pmlifeWalletId'], 'wallet_inst_') && $fake->webhookCount(FakeGateway::PMLIFE_KEY) === 1 && !str_contains((string) json_encode($inst), FakeGateway::PMLIFE_KEY), "{$label}: no sandbox, a conta principal faz a escola (com o webhook, uma vez só) e a subconta faz a plataforma; a chave de quem emite fica cifrada");
+        $other = new SalesService(new FileStore(tmpdir('reuse') . '/sales.json'), $fake, KeyCipher::fromBase64(KeyCipher::newKey()), FakeGateway::PMLIFE_KEY, Demo::REVSHARE_BP, true);
+        $reused = $other->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), null);
+        check($reused['created'] && $reused['pmlifeWalletId'] === $first['pmlifeWalletId'], "{$label}: num banco novo (como cada CI), a subconta que já existe no sandbox é reaproveitada, sem criar outra");
     } else {
         check($first['created'] && !$again['created'] && $first['pmlifeWalletId'] === 'wallet_pmlife' && !str_contains((string) json_encode($inst), 'fake_inst_key'), "{$label}: a subconta da escola nasce uma vez só, e a chave dela fica cifrada");
     }
@@ -312,7 +315,7 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         check($pmlifeWallet !== '', 'a conta principal do sandbox responde com a carteira dela');
         $step = 'a subconta da escola';
         $inst = $service->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), null);
-        check($inst['created'] && $inst['walletId'] === $pmlifeWallet && $inst['pmlifeWalletId'] !== $pmlifeWallet, 'os papéis do sandbox: a conta principal emite como a escola, e a subconta nova recebe o split como a plataforma (sem webhook: o CI não tem URL pública)');
+        check($inst['created'] && $inst['walletId'] === $pmlifeWallet && $inst['pmlifeWalletId'] !== $pmlifeWallet, 'os papéis do sandbox: a conta principal emite como a escola, e a subconta (a que já existe, ou uma nova) recebe o split como a plataforma (sem webhook: o CI não tem URL pública)');
         $step = 'a compra';
         $session = bin2hex(random_bytes(16));
         $r = $service->buy(Demo::AURORA, 'git-basico', ['name' => 'Ana Lima', 'cpf' => Demo::randomCpf(), 'minor' => false], $session, Demo::now());
@@ -353,18 +356,26 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         // A descrição vem do Asaas (sem a chave nem o pedido). O diagnóstico separa as chamadas, sem mostrar um id.
         check(false, "o sandbox recusou ({$step}): {$e->getMessage()}");
         $inst = $store->institution(Demo::AURORA);
-        if ($inst !== null) {
+        $probe = static function (string $label, callable $fn): mixed {
+            try {
+                $out = $fn();
+                echo "   ↳ diagnóstico, {$label}: ok\n";
+                return $out;
+            } catch (GatewayError $e) {
+                echo "   ↳ diagnóstico, {$label}: {$e->getMessage()}\n";
+                return null;
+            }
+        };
+        if ($inst === null) {
+            // A escola não chegou a ser gravada: a conta principal diz se a chave dela ainda vale e o que ela pode.
+            $status = $probe('a situação da conta principal', static fn () => $gateway->accountStatus($sandboxKey));
+            if (is_array($status)) {
+                echo '   ↳ diagnóstico, a situação da conta principal: ' . json_encode($status) . "\n";
+            }
+            $probe('a carteira da conta principal', static fn () => $gateway->walletId($sandboxKey));
+            $probe('a lista de subcontas', static fn () => $gateway->existingAccount($sandboxKey));
+        } else {
             $subKey = $sandboxCipher->decrypt($inst['api_key_cipher']);
-            $probe = static function (string $label, callable $fn): mixed {
-                try {
-                    $out = $fn();
-                    echo "   ↳ diagnóstico, {$label}: ok\n";
-                    return $out;
-                } catch (GatewayError $e) {
-                    echo "   ↳ diagnóstico, {$label}: {$e->getMessage()}\n";
-                    return null;
-                }
-            };
             $status = $probe('a situação da conta que emite', static fn () => $gateway->accountStatus($subKey));
             if (is_array($status)) {
                 echo '   ↳ diagnóstico, a situação da conta que emite: ' . json_encode($status) . "\n";

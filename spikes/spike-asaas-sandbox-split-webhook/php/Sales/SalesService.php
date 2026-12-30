@@ -67,14 +67,16 @@ final class SalesService
                 'events' => array_keys(SalesRules::EVENT_STATE),
             ];
             if ($this->sandboxRoles) {
-                $platform = $this->gateway->createAccount($this->pmlifeKey, $account);
+                $key = $this->pmlifeKey;
+                $platform = self::step('a lista de subcontas', fn () => $this->gateway->existingAccount($key))
+                    ?? self::step('a criação da subconta', fn () => $this->gateway->createAccount($key, $account));
                 if ($webhook !== null) {
-                    $this->gateway->ensureWebhook($this->pmlifeKey, $webhook);
+                    self::step('o webhook', fn () => $this->gateway->ensureWebhook($key, $webhook));
                 }
-                $this->gateway->ensurePixKey($this->pmlifeKey);
+                self::step('a chave Pix', fn () => $this->gateway->ensurePixKey($key));
                 $row = [
                     'account_id' => $platform['id'],
-                    'wallet_id' => $this->gateway->walletId($this->pmlifeKey),
+                    'wallet_id' => self::step('a carteira da conta principal', fn () => $this->gateway->walletId($key)),
                     'api_key_cipher' => $this->cipher->encrypt($this->pmlifeKey),
                     'pmlife_wallet_id' => $platform['walletId'],
                 ];
@@ -93,6 +95,16 @@ final class SalesService
             $this->store->saveInstitution($tenantId, $row);
             return ['created' => true, 'walletId' => $row['wallet_id'], 'pmlifeWalletId' => $row['pmlife_wallet_id']];
         });
+    }
+
+    /** Põe o nome da chamada no erro do gateway, para o verify dizer qual chamada o Asaas recusou. */
+    private static function step(string $label, callable $fn): mixed
+    {
+        try {
+            return $fn();
+        } catch (GatewayError $e) {
+            throw new GatewayError($e->errorCode, $e->httpStatus, $label . ($e->description !== '' ? ', ' . $e->description : ''));
+        }
     }
 
     /**

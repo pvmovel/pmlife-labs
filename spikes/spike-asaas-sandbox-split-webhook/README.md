@@ -133,7 +133,7 @@ migrations/mysql/                  as tabelas da venda, todas com tenant_id
 - **A subconta só faz split depois da análise dos documentos dela** ("é necessário o envio de seus documentos"). Sem os documentos, ela já emite a cobrança sem split. No produto, a instituição envia os documentos (pelo `onboardingUrl` da subconta) antes de vender, e o admin mostra a situação (`GET /v3/myAccount/status`).
 - **A conta-mãe precisa ser de empresa:** a subconta pela API exige CNPJ. No produto, a conta da plataforma é a da empresa.
 - **A chave da subconta só vem na criação** e não pode ser lida depois. Se ela se perder, a saída é criar uma chave nova pela API de chaves da subconta. A Etapa 2 precisa de um fluxo de "nova chave".
-- **Cada CI cria uma subconta nova no sandbox** (o CI não guarda nada entre as execuções). É inofensivo no sandbox; no produto, a subconta nasce uma vez por instituição.
+- **Nos papéis do sandbox, a subconta é reaproveitada.** O CI não guarda nada entre as execuções, e cada uma criava uma subconta nova. Agora ela lista as subcontas (`GET /v3/accounts`) e só cria uma se não houver nenhuma. Os papéis do sandbox podem reaproveitar a subconta porque ela só recebe o split: a chave dela não é usada, e a lista não traz a chave. No produto, a subconta nasce uma vez por instituição, e a chave dela fica guardada desde a criação.
 - **O split percentual incide sobre o líquido:** a parte exata só se sabe depois da confirmação. O relatório da instituição deve mostrar o valor que o Asaas devolve, não a estimativa.
 
 ## Como rodar

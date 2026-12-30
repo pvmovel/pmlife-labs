@@ -53,6 +53,17 @@ final class FakeGateway implements PaymentGateway
         });
     }
 
+    public function existingAccount(string $parentKey): ?array
+    {
+        return $this->with(function (array &$s) use ($parentKey): ?array {
+            if ($parentKey !== self::PMLIFE_KEY) {
+                throw new GatewayError('invalid_access_token', 401);
+            }
+            $a = $s['accounts'][0] ?? null;
+            return $a === null ? null : ['id' => $a['id'], 'walletId' => $a['walletId']];
+        });
+    }
+
     public function ensureWebhook(string $apiKey, array $webhook): void
     {
         $this->with(function (array &$s) use ($apiKey, $webhook): void {

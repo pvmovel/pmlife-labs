@@ -23,6 +23,13 @@ interface PaymentGateway
     public function createAccount(string $parentKey, array $data): array;
 
     /**
+     * Uma subconta que a conta já tem (a lista não traz a chave dela). Só os papéis do sandbox usam: lá a subconta só
+     * recebe o split, e reaproveitá-la evita uma subconta nova a cada execução do CI.
+     * @return array{id: string, walletId: string}|null
+     */
+    public function existingAccount(string $parentKey): ?array;
+
+    /**
      * O webhook da conta, criado se ainda não houver um com a mesma URL (a conta aceita até 10).
      * @param array<string, mixed> $webhook
      */
@@ -52,7 +59,7 @@ interface PaymentGateway
 /** O erro do gateway: o código e a descrição que ele deu (nunca a chave nem o corpo do pedido). */
 final class GatewayError extends RuntimeException
 {
-    public function __construct(public readonly string $errorCode, public readonly int $httpStatus, string $description = '')
+    public function __construct(public readonly string $errorCode, public readonly int $httpStatus, public readonly string $description = '')
     {
         parent::__construct("{$errorCode} (HTTP {$httpStatus})" . ($description !== '' ? ": {$description}" : ''));
     }

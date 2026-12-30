@@ -39,6 +39,17 @@ final class AsaasGateway implements PaymentGateway
         return ['id' => $id, 'walletId' => $wallet, 'apiKey' => $key];
     }
 
+    public function existingAccount(string $parentKey): ?array
+    {
+        $r = $this->call($parentKey, 'GET', '/v3/accounts?limit=10');
+        foreach (is_array($r['data'] ?? null) ? $r['data'] : [] as $a) {
+            if (is_string($a['id'] ?? null) && is_string($a['walletId'] ?? null) && $a['walletId'] !== '') {
+                return ['id' => $a['id'], 'walletId' => $a['walletId']];
+            }
+        }
+        return null;
+    }
+
     public function ensureWebhook(string $apiKey, array $webhook): void
     {
         $list = $this->call($apiKey, 'GET', '/v3/webhooks?limit=100');

@@ -128,6 +128,7 @@ migrations/mysql/                  as tabelas da venda, todas com tenant_id
 
 ## Achados para a Etapa 2
 - **O split precisa ser ligado na conta principal:** em Integrações ➔ Segurança ➔ "Habilitar Split", com um código de confirmação. Sem isso, toda cobrança com split é recusada (`invalid_action`). No produto, é um passo do cadastro da conta da plataforma.
+- **Só cartão e Pix são estornáveis pela API:** a cobrança em aberto (`UNDEFINED`) confirmada no sandbox não aceita estorno. Por isso o "Simular o pagamento" troca a forma para Pix antes de confirmar, como se o comprador tivesse pago com Pix. O boleto tem um caminho de estorno próprio.
 - **A subconta só faz split depois da análise dos documentos dela** ("é necessário o envio de seus documentos"). Sem os documentos, ela já emite a cobrança sem split. No produto, a instituição envia os documentos (pelo `onboardingUrl` da subconta) antes de vender, e o admin mostra a situação (`GET /v3/myAccount/status`).
 - **A conta-mãe precisa ser de empresa:** a subconta pela API exige CNPJ. No produto, a conta da plataforma é a da empresa.
 - **A chave da subconta só vem na criação** e não pode ser lida depois. Se ela se perder, a saída é criar uma chave nova pela API de chaves da subconta. A Etapa 2 precisa de um fluxo de "nova chave".

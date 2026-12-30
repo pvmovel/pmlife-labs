@@ -74,8 +74,14 @@ final class AsaasGateway implements PaymentGateway
         ];
     }
 
+    /**
+     * Simula um pagamento por Pix: a cobrança em aberto (UNDEFINED) passa a Pix e então é confirmada. Sem a forma
+     * definida, o Asaas não aceita o estorno depois (só cartão ou Pix são estornáveis).
+     */
     public function confirmSandbox(string $apiKey, string $paymentId): string
     {
+        $path = '/v3/payments/' . rawurlencode($paymentId);
+        $this->call($apiKey, 'POST', $path, ['billingType' => 'PIX']);
         return (string) ($this->call($apiKey, 'POST', '/v3/sandbox/payment/' . rawurlencode($paymentId) . '/confirm', [])['status'] ?? '');
     }
 

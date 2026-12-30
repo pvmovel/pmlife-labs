@@ -359,16 +359,16 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
                     return null;
                 }
             };
-            $status = $probe('a situação da subconta', static fn () => $gateway->accountStatus($subKey));
+            $status = $probe('a situação da conta que emite', static fn () => $gateway->accountStatus($subKey));
             if (is_array($status)) {
-                echo '   ↳ diagnóstico, a situação da subconta: ' . json_encode($status) . "\n";
+                echo '   ↳ diagnóstico, a situação da conta que emite: ' . json_encode($status) . "\n";
             }
             $probe('a situação da conta do PMLife', static fn () => $gateway->accountStatus($sandboxKey));
-            $subCustomer = $probe('o cliente na subconta', static fn () => $gateway->createCustomer($subKey, 'Ana Lima', Demo::randomCpf()));
+            $subCustomer = $probe('o cliente na conta que emite', static fn () => $gateway->createCustomer($subKey, 'Ana Lima', Demo::randomCpf()));
             if (is_string($subCustomer)) {
                 $due = gmdate('Y-m-d', time() + 3 * 86400);
-                $probe('a cobrança da subconta sem split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), '', '0'));
-                $probe('a cobrança da subconta com split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), $inst['pmlife_wallet_id'], '10.00'));
+                $probe('a cobrança sem split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), '', '0'));
+                $probe('a cobrança com split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), $inst['pmlife_wallet_id'], '10.00'));
             }
             $parentCustomer = $probe('o cliente na conta do PMLife', static fn () => $gateway->createCustomer($sandboxKey, 'Ana Lima', Demo::randomCpf()));
             if (is_string($parentCustomer)) {

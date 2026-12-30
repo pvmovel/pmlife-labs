@@ -36,7 +36,7 @@ interface PaymentGateway
      */
     public function createPayment(string $apiKey, string $customerId, int $cents, string $dueDate, string $description, string $reference, string $splitWallet, string $splitPercent): array;
 
-    /** Só no sandbox: confirma o pagamento como se o comprador tivesse pago. @return string o status */
+    /** Só no sandbox: confirma o pagamento como se o comprador tivesse pago por Pix (estornável). @return string o status */
     public function confirmSandbox(string $apiKey, string $paymentId): string;
 
     /** @return array{id: string, status: string, valueCents: int, netCents: ?int, split: list<array{walletId: string, cents: ?int, status: ?string}>} */

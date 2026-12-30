@@ -54,8 +54,7 @@ final class AsaasGateway implements PaymentGateway
             'dueDate' => $dueDate,
             'description' => $description,
             'externalReference' => $reference,
-            'split' => [['walletId' => $splitWallet, 'percentualValue' => (float) $splitPercent]],
-        ]);
+        ] + ($splitWallet === '' ? [] : ['split' => [['walletId' => $splitWallet, 'percentualValue' => (float) $splitPercent]]]));
         return [
             'id' => (string) ($r['id'] ?? throw new GatewayError('PAYMENT_INCOMPLETE', 200)),
             'status' => (string) ($r['status'] ?? ''),
@@ -92,6 +91,20 @@ final class AsaasGateway implements PaymentGateway
     public function refund(string $apiKey, string $paymentId): string
     {
         return (string) ($this->call($apiKey, 'POST', '/v3/payments/' . rawurlencode($paymentId) . '/refund', [])['status'] ?? '');
+    }
+
+    /**
+     * Só para o diagnóstico do verify: a situação da conta (os dados comerciais, a conta bancária, os documentos e o
+     * geral), que decide se ela já pode emitir cobranças. @return array<string, string>
+     */
+    public function accountStatus(string $apiKey): array
+    {
+        $r = $this->call($apiKey, 'GET', '/v3/myAccount/status');
+        $out = [];
+        foreach (['commercialInfo', 'bankAccountInfo', 'documentation', 'general'] as $k) {
+            $out[$k] = is_string($r[$k] ?? null) ? $r[$k] : '?';
+        }
+        return $out;
     }
 
     /**

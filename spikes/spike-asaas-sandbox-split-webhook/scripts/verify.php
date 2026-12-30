@@ -296,7 +296,8 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
 } else {
     $gateway = new AsaasGateway();
     $store = new FileStore(tmpdir('sandbox') . '/sales.json');
-    $service = new SalesService($store, $gateway, KeyCipher::fromBase64(KeyCipher::newKey()), $sandboxKey, Demo::REVSHARE_BP);
+    $sandboxCipher = KeyCipher::fromBase64(KeyCipher::newKey());
+    $service = new SalesService($store, $gateway, $sandboxCipher, $sandboxKey, Demo::REVSHARE_BP);
     $step = 'a carteira do PMLife';
     try {
         foreach (Demo::OFFERS as $id => $o) {
@@ -338,7 +339,38 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         $state = (string) $store->purchase((string) $p['id'])['state'];
         check(in_array($state, ['refunding', 'refunded'], true), "depois do estorno, a compra perde o acesso ({$state})");
     } catch (GatewayError $e) {
-        check(false, "o sandbox recusou ({$step}): {$e->errorCode}, HTTP {$e->httpStatus}");
+        // A descrição vem do Asaas (sem a chave nem o pedido). O diagnóstico separa as chamadas, sem mostrar um id.
+        check(false, "o sandbox recusou ({$step}): {$e->getMessage()}");
+        $inst = $store->institution(Demo::AURORA);
+        if ($inst !== null) {
+            $subKey = $sandboxCipher->decrypt($inst['api_key_cipher']);
+            $probe = static function (string $label, callable $fn): mixed {
+                try {
+                    $out = $fn();
+                    echo "   ↳ diagnóstico, {$label}: ok\n";
+                    return $out;
+                } catch (GatewayError $e) {
+                    echo "   ↳ diagnóstico, {$label}: {$e->getMessage()}\n";
+                    return null;
+                }
+            };
+            $status = $probe('a situação da subconta', static fn () => $gateway->accountStatus($subKey));
+            if (is_array($status)) {
+                echo '   ↳ diagnóstico, a situação da subconta: ' . json_encode($status) . "\n";
+            }
+            $probe('a situação da conta do PMLife', static fn () => $gateway->accountStatus($sandboxKey));
+            $subCustomer = $probe('o cliente na subconta', static fn () => $gateway->createCustomer($subKey, 'Ana Lima', Demo::randomCpf()));
+            if (is_string($subCustomer)) {
+                $due = gmdate('Y-m-d', time() + 3 * 86400);
+                $probe('a cobrança da subconta sem split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), '', '0'));
+                $probe('a cobrança da subconta com split', static fn () => $gateway->createPayment($subKey, $subCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), $inst['pmlife_wallet_id'], '10.00'));
+            }
+            $parentCustomer = $probe('o cliente na conta do PMLife', static fn () => $gateway->createCustomer($sandboxKey, 'Ana Lima', Demo::randomCpf()));
+            if (is_string($parentCustomer)) {
+                $due = gmdate('Y-m-d', time() + 3 * 86400);
+                $probe('a cobrança da conta do PMLife com split para a subconta', static fn () => $gateway->createPayment($sandboxKey, $parentCustomer, 1990, $due, 'diagnóstico', bin2hex(random_bytes(16)), $inst['wallet_id'], '90.00'));
+            }
+        }
     }
 }
 

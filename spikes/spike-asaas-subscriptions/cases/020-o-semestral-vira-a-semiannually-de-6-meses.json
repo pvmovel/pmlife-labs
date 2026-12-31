@@ -1,0 +1,12 @@
+{
+  "description": "O semestral vira a SEMIANNUALLY, de 6 meses.",
+  "action": "period",
+  "period": "semiannual",
+  "expect": {
+    "info": {
+      "cycle": "SEMIANNUALLY",
+      "months": 6,
+      "maxPayments": null
+    }
+  }
+}

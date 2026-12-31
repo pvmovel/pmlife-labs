@@ -1,0 +1,8 @@
+{
+  "description": "A parte do PMLife acima de 50% é recusada.",
+  "action": "revshare",
+  "bp": 5001,
+  "expect": {
+    "problem": "REVSHARE_INVALID"
+  }
+}

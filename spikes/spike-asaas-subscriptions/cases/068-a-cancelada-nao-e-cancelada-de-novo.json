@@ -1,0 +1,12 @@
+{
+  "description": "A cancelada não é cancelada de novo.",
+  "action": "cancel",
+  "contract": {
+    "period": "monthly",
+    "status": "cancelled",
+    "revoked": false
+  },
+  "expect": {
+    "problem": "ALREADY_CANCELLED"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "No dia em que o período acaba, sem a renovação paga, começa a tolerância.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      },
+      {
+        "due": "2027-02-10",
+        "state": "overdue"
+      }
+    ]
+  },
+  "today": "2027-02-10",
+  "expect": {
+    "access": {
+      "state": "grace",
+      "access": true
+    }
+  }
+}

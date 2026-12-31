@@ -1,0 +1,30 @@
+{
+  "description": "Dois planos com a mesma periodicidade são recusados.",
+  "action": "offer",
+  "offer": {
+    "id": "dados-e-infra",
+    "kind": "package",
+    "program": null,
+    "items": [
+      "sql-pratico",
+      "docker-essencial"
+    ],
+    "plans": [
+      {
+        "period": "monthly",
+        "fullCents": 3990,
+        "currentCents": 3990,
+        "floorCents": 3990
+      },
+      {
+        "period": "monthly",
+        "fullCents": 2990,
+        "currentCents": 2990,
+        "floorCents": 2990
+      }
+    ]
+  },
+  "expect": {
+    "problem": "OFFER_PLAN_DUPLICATE"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "O valor da API tem sempre 2 casas.",
+  "action": "apiValue",
+  "cents": 49900,
+  "expect": {
+    "value": "499.00"
+  }
+}

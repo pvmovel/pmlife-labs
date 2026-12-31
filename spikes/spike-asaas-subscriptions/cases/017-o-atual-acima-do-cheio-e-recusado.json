@@ -1,0 +1,13 @@
+{
+  "description": "O atual acima do cheio é recusado.",
+  "action": "plan",
+  "plan": {
+    "period": "yearly",
+    "fullCents": 49900,
+    "currentCents": 59900,
+    "floorCents": 39900
+  },
+  "expect": {
+    "problem": "OFFER_ABOVE_FULL"
+  }
+}

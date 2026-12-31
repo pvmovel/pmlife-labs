@@ -1,0 +1,22 @@
+{
+  "description": "O chargeback tira o acesso de vez, mesmo dentro do período.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": true,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      }
+    ]
+  },
+  "today": "2027-01-11",
+  "expect": {
+    "access": {
+      "state": "revoked",
+      "access": false
+    }
+  }
+}

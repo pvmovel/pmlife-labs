@@ -1,0 +1,13 @@
+{
+  "description": "O preço com centavos quebrados é recusado.",
+  "action": "plan",
+  "plan": {
+    "period": "yearly",
+    "fullCents": 499.5,
+    "currentCents": 499.5,
+    "floorCents": 499.5
+  },
+  "expect": {
+    "problem": "OFFER_PRICE_INVALID"
+  }
+}

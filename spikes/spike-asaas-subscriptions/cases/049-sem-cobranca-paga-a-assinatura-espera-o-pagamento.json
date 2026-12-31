@@ -1,0 +1,22 @@
+{
+  "description": "Sem cobrança paga, a assinatura espera o pagamento.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "pending"
+      }
+    ]
+  },
+  "today": "2027-01-10",
+  "expect": {
+    "access": {
+      "state": "pending",
+      "access": false
+    }
+  }
+}

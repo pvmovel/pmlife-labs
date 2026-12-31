@@ -1,0 +1,11 @@
+{
+  "description": "A suspensão mantém o progresso e os certificados.",
+  "action": "afterAccess",
+  "state": "suspended",
+  "expect": {
+    "keep": {
+      "keepProgress": true,
+      "keepCertificates": true
+    }
+  }
+}

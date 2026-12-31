@@ -1,0 +1,8 @@
+{
+  "description": "A tela mostra o real com o ponto nos milhares.",
+  "action": "formatBrl",
+  "cents": 129900,
+  "expect": {
+    "text": "R$ 1.299,00"
+  }
+}

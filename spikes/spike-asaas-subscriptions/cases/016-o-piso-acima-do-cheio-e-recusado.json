@@ -1,0 +1,13 @@
+{
+  "description": "O piso acima do cheio é recusado.",
+  "action": "plan",
+  "plan": {
+    "period": "yearly",
+    "fullCents": 49900,
+    "currentCents": 49900,
+    "floorCents": 59900
+  },
+  "expect": {
+    "problem": "OFFER_FLOOR_ABOVE_FULL"
+  }
+}

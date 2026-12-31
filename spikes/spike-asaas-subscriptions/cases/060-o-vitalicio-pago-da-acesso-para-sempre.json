@@ -1,0 +1,22 @@
+{
+  "description": "O vitalício pago dá acesso para sempre.",
+  "action": "access",
+  "contract": {
+    "period": "lifetime",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      }
+    ]
+  },
+  "today": "2099-12-31",
+  "expect": {
+    "access": {
+      "state": "active",
+      "access": true
+    }
+  }
+}

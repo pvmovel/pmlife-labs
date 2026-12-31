@@ -1,0 +1,16 @@
+{
+  "description": "Sem o plano mensal, não há com o que comparar.",
+  "action": "savings",
+  "plans": [
+    {
+      "period": "yearly",
+      "fullCents": 49900,
+      "currentCents": 49900,
+      "floorCents": 49900
+    }
+  ],
+  "period": "yearly",
+  "expect": {
+    "percent": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "description": "Seis meses depois de 31/08 é 28/02 do ano seguinte.",
+  "action": "addMonths",
+  "date": "2026-08-31",
+  "months": 6,
+  "expect": {
+    "date": "2027-02-28"
+  }
+}

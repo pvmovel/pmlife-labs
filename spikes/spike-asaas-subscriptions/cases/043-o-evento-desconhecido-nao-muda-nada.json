@@ -1,0 +1,14 @@
+{
+  "description": "O evento desconhecido não muda nada.",
+  "action": "transition",
+  "current": "pending",
+  "event": "SUBSCRIPTION_CREATED",
+  "expect": {
+    "result": {
+      "state": "pending",
+      "changed": false,
+      "paid": false,
+      "revoke": false
+    }
+  }
+}

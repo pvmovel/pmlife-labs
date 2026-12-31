@@ -1,0 +1,17 @@
+{
+  "description": "O adulto assina com o próprio CPF.",
+  "action": "buyer",
+  "input": {
+    "name": "Ana Lima",
+    "cpf": "529.982.247-25",
+    "minor": false
+  },
+  "expect": {
+    "problem": null,
+    "buyer": {
+      "name": "Ana Lima",
+      "cpf": "52998224725",
+      "payer": "student"
+    }
+  }
+}

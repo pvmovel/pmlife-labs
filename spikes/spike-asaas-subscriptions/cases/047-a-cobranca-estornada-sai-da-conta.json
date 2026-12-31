@@ -1,0 +1,22 @@
+{
+  "description": "A cobrança estornada sai da conta.",
+  "action": "coverage",
+  "period": "monthly",
+  "charges": [
+    {
+      "due": "2027-01-10",
+      "state": "paid"
+    },
+    {
+      "due": "2027-02-10",
+      "state": "refunded"
+    }
+  ],
+  "expect": {
+    "coverage": {
+      "paidUntil": "2027-02-10",
+      "cyclesPaid": 1,
+      "lifetime": false
+    }
+  }
+}

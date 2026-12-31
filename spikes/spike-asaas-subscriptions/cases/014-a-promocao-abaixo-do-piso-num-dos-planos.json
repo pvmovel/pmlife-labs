@@ -1,0 +1,24 @@
+{
+  "description": "A promoção abaixo do piso num dos planos recusa a oferta.",
+  "action": "offer",
+  "offer": {
+    "id": "dados-e-infra",
+    "kind": "package",
+    "program": null,
+    "items": [
+      "sql-pratico",
+      "docker-essencial"
+    ],
+    "plans": [
+      {
+        "period": "monthly",
+        "fullCents": 3990,
+        "currentCents": 1990,
+        "floorCents": 2990
+      }
+    ]
+  },
+  "expect": {
+    "problem": "OFFER_BELOW_FLOOR"
+  }
+}

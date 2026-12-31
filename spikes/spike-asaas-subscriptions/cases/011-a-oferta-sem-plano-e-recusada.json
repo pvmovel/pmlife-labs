@@ -1,0 +1,17 @@
+{
+  "description": "A oferta sem plano é recusada.",
+  "action": "offer",
+  "offer": {
+    "id": "dados-e-infra",
+    "kind": "package",
+    "program": null,
+    "items": [
+      "sql-pratico",
+      "docker-essencial"
+    ],
+    "plans": []
+  },
+  "expect": {
+    "problem": "OFFER_PLANS_INVALID"
+  }
+}

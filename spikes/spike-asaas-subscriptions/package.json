@@ -1,0 +1,13 @@
+{
+  "name": "spike-asaas-subscriptions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: os pacotes, as formações e as assinaturas (US101) com o Asaas sandbox: a oferta com um preço por periodicidade (mensal a 3 anos e vitalício), a assinatura do gateway com o split em toda cobrança, a tolerância de 7 dias no atraso, o cancelamento que mantém o acesso até o fim do período pago e o fim do acesso que guarda o progresso e os certificados",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node --no-warnings --test src/subscriptions.test.ts && php scripts/verify.php"
+  }
+}

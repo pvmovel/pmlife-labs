@@ -1,0 +1,17 @@
+{
+  "description": "O CPF do menor nunca é pedido.",
+  "action": "buyer",
+  "input": {
+    "name": "Bia Souza",
+    "cpf": "11144477735",
+    "minor": true,
+    "guardian": {
+      "name": "Marta Souza",
+      "cpf": "52998224725"
+    }
+  },
+  "expect": {
+    "problem": "MINOR_CPF_NOT_ALLOWED",
+    "buyer": null
+  }
+}

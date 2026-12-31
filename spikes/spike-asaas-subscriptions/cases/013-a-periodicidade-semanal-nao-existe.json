@@ -1,0 +1,24 @@
+{
+  "description": "A periodicidade semanal não existe.",
+  "action": "offer",
+  "offer": {
+    "id": "dados-e-infra",
+    "kind": "package",
+    "program": null,
+    "items": [
+      "sql-pratico",
+      "docker-essencial"
+    ],
+    "plans": [
+      {
+        "period": "weekly",
+        "fullCents": 990,
+        "currentCents": 990,
+        "floorCents": 990
+      }
+    ]
+  },
+  "expect": {
+    "problem": "PLAN_PERIOD_INVALID"
+  }
+}

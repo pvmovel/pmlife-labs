@@ -1,0 +1,22 @@
+{
+  "description": "A cancelada perde o acesso no fim do período pago, sem tolerância.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "cancelled",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      }
+    ]
+  },
+  "today": "2027-02-10",
+  "expect": {
+    "access": {
+      "state": "ended",
+      "access": false
+    }
+  }
+}

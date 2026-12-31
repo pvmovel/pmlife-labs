@@ -1,0 +1,37 @@
+{
+  "description": "O pacote não libera a disciplina que não está nele.",
+  "action": "covers",
+  "offer": {
+    "id": "dados-e-infra",
+    "kind": "package",
+    "program": null,
+    "items": [
+      "sql-pratico",
+      "docker-essencial"
+    ],
+    "plans": [
+      {
+        "period": "monthly",
+        "fullCents": 3990,
+        "currentCents": 3990,
+        "floorCents": 2990
+      },
+      {
+        "period": "quarterly",
+        "fullCents": 10990,
+        "currentCents": 9990,
+        "floorCents": 8990
+      },
+      {
+        "period": "semiannual",
+        "fullCents": 19990,
+        "currentCents": 18990,
+        "floorCents": 16990
+      }
+    ]
+  },
+  "item": "git-basico",
+  "expect": {
+    "covers": false
+  }
+}

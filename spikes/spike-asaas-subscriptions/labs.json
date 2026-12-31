@@ -1,0 +1,31 @@
+{
+  "title": "Pacotes, formações e assinaturas com o Asaas sandbox: do mensal ao vitalício, com a tolerância do atraso e o cancelamento",
+  "summary": "A instituição vende a disciplina avulsa, um pacote de disciplinas ou a formação completa, com um preço para cada periodicidade: mensal, trimestral, semestral, anual, planos de 2 e 3 anos e vitalício. Cada plano vira uma assinatura no Asaas, com a parte da plataforma pelo split em toda cobrança. O acesso sai das cobranças pagas: a renovação atrasada tem 7 dias de tolerância, o cancelamento vale até o fim do período pago, e o fim do acesso nunca apaga o progresso nem os certificados.",
+  "problem": "A venda avulsa (US89) cobra uma vez. Para ter receita recorrente, a instituição precisa de assinaturas, pacotes e formações: o gateway gera uma cobrança por ciclo, o aluno pode pagar atrasado, cancelar ou ficar sem pagar, e os planos de 2 e 3 anos precisam parar sozinhos. O acesso tem que acompanhar tudo isso sem cair no primeiro dia de atraso, sem ganhar dias de graça e sem apagar o que o aluno já estudou. Tudo numa hospedagem compartilhada (PHP 8.2 e MySQL 5.7), sem fila, sem Cron de cobrança e sem custo fixo.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 79 casos: a oferta (as 3 modalidades e as 7 periodicidades, com o piso em cada plano), a economia frente ao mensal, as datas presas ao vencimento (31/01 + 1 mês = 28/02) e o acesso no dia (ativo, na tolerância, suspenso, cancelado até o fim do período, encerrado, estornado ou revogado). O acesso não é guardado: sai das cobranças, então o evento repetido ou fora de ordem não dá dias a mais. Com o gateway falso, no arquivo e no MySQL 5.7 e 8.4: a renovação, o atraso, a suspensão, o pagamento atrasado que devolve o acesso, o cancelamento pelo aluno e pelo painel, o plano de 2 anos que para depois de 2 cobranças, o estorno e o chargeback. No CI, a assinatura de verdade no sandbox do Asaas.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "TypeScript",
+    "Asaas",
+    "Assinaturas",
+    "Webhook",
+    "Idempotência",
+    "sodium",
+    "LGPD",
+    "Acessibilidade",
+    "Custo zero"
+  ],
+  "roadmap": "US101",
+  "date": "2026-12-31",
+  "demos": [
+    {
+      "path": "public/",
+      "label": "Abrir a loja",
+      "note": "A Escola Aurora (fictícia) vende a disciplina avulsa (vitalícia), o pacote Dados e Infraestrutura (mensal, trimestral e semestral) e a formação Dev a PM (mensal, anual, 2 anos, 3 anos e vitalício). Escolha quem assina (o adulto, ou o responsável pelo menor), simule o pagamento e veja as disciplinas liberadas. Depois, avance o relógio da demo: a tolerância de 7 dias, a suspensão e o cancelamento que vale até o fim do período pago, sempre com o progresso e os certificados guardados. Os compradores são fictícios, sem dinheiro real, até 3 assinaturas por sessão, e tudo funciona só pelo teclado."
+    }
+  ],
+  "run": "node --no-warnings --test src/subscriptions.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                                 # as mesmas regras em PHP, o gateway falso, a demo e o webhook\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name subs-mysql -e MYSQL_ROOT_PASSWORD=rootpw -p 127.0.0.1:13306:3306 mysql:5.7\nexport SUBS_MYSQL_TARGETS=127.0.0.1:13306 SPIKE_MYSQL_ROOT_PASS=rootpw\n# a assinatura de verdade no sandbox: a chave de uma conta sandbox de empresa (CNPJ) do Asaas\nread -rs ASAAS_SANDBOX_API_KEY && export ASAAS_SANDBOX_API_KEY\nyarn verify\ndocker stop subs-mysql",
+  "dependsOn": []
+}

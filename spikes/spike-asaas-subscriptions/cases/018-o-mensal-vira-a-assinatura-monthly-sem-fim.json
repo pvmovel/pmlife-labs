@@ -1,0 +1,12 @@
+{
+  "description": "O mensal vira a assinatura MONTHLY, sem fim.",
+  "action": "period",
+  "period": "monthly",
+  "expect": {
+    "info": {
+      "cycle": "MONTHLY",
+      "months": 1,
+      "maxPayments": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "No 8º dia de atraso, o acesso é suspenso.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      },
+      {
+        "due": "2027-02-10",
+        "state": "overdue"
+      }
+    ]
+  },
+  "today": "2027-02-17",
+  "expect": {
+    "access": {
+      "state": "suspended",
+      "access": false
+    }
+  }
+}

@@ -552,6 +552,30 @@ jobs:
           sa_get=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$SA/webhook.php") || true
           sa_put=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$SA/api.php") || true
           [ "$sa_get" = "405" ] && [ "$sa_put" = "405" ] && echo "ok  venda: o webhook por GET e a API por PUT -> 405" || { echo "::error::venda: GET webhook -> $sa_get, PUT api -> $sa_put"; fail=1; }
+          # US101: os pacotes, as formações e as assinaturas com o Asaas sandbox. A API e o webhook leem as mesmas chaves da
+          # US89 no arquivo de ambiente do labs, e a URL do webhook é a da US89 com a pasta trocada: o modo "sandbox" na API
+          # prova isso sem criar assinatura nenhuma. O código, as regras, os casos, os scripts e a migration bloqueados (403);
+          # o webhook sem o token -> 401; outro método -> 405.
+          check "/catalogo/spike-asaas-subscriptions/" 200
+          check "/spikes/spike-asaas-subscriptions/public/" 200
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-asaas-subscriptions/public/" | grep -q 'Pacotes, formações e assinaturas com o Asaas sandbox' && echo "ok  a demo das assinaturas tem o título" || { echo "::error::a demo das assinaturas sem o título"; fail=1; }
+          header "/spikes/spike-asaas-subscriptions/public/" "no-cache"
+          for path in php/bootstrap.php php/Subs/SubsService.php php/Subs/AsaasGateway.php src/subscriptions.ts cases/001-a-disciplina-avulsa-com-o-plano-vitalicio-vale.json scripts/verify.php migrations/mysql/001_create_spike_subscriptions.sql; do
+            check "/spikes/spike-asaas-subscriptions/${path}" 403
+          done
+          SS="${LABS_URL}/spikes/spike-asaas-subscriptions/public"
+          SS_STATE=$(curl -sS -A "pmlife-labs-smoke" "$SS/api.php") || true
+          case "$SS_STATE" in
+            *'"mode":"sandbox"'*'"offers":[{'*) echo "ok  assinaturas: a API no modo sandbox (as chaves e a URL do webhook no arquivo de ambiente)" ;;
+            *ASAAS_UNAVAILABLE*) echo "::error::assinaturas: ASAAS_UNAVAILABLE (faltam ASAAS_SANDBOX_API_KEY, ASAAS_KEY_CIPHER ou ASAAS_WEBHOOK_URL no arquivo de ambiente do labs)"; fail=1 ;;
+            *) echo "::error::assinaturas: a API veio ${SS_STATE:0:200}"; fail=1 ;;
+          esac
+          ss_hook=$(curl -sS -A "pmlife-labs-smoke" -o - -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' --data '{"id":"evt_smoke","event":"PAYMENT_CONFIRMED","payment":{"id":"pay_smoke"}}' "$SS/webhook.php") || true
+          ss_hook_code=${ss_hook##*$'\n'}; ss_hook_body=${ss_hook%$'\n'*}
+          [ "$ss_hook_code" = "401" ] && [ "$ss_hook_body" = '{"error":{"code":"TOKEN_INVALID"}}' ] && echo "ok  assinaturas: o webhook sem o token -> 401" || { echo "::error::assinaturas: o webhook sem o token -> $ss_hook_code ${ss_hook_body:0:200}"; fail=1; }
+          ss_get=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$SS/webhook.php") || true
+          ss_put=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$SS/api.php") || true
+          [ "$ss_get" = "405" ] && [ "$ss_put" = "405" ] && echo "ok  assinaturas: o webhook por GET e a API por PUT -> 405" || { echo "::error::assinaturas: GET webhook -> $ss_get, PUT api -> $ss_put"; fail=1; }
           # US52: portais pelo teclado (só front). O HTML sem cache, o bundle com hash e imutável, o código-fonte bloqueado.
           check "/catalogo/poc-hud-keyboard-list-navigation/" 200
           check "/pocs/poc-hud-keyboard-list-navigation/dist/" 200

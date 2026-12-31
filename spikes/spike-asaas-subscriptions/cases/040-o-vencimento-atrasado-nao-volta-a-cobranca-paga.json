@@ -1,0 +1,14 @@
+{
+  "description": "O vencimento atrasado não volta a cobrança paga atrás.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_OVERDUE",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": false,
+      "paid": true,
+      "revoke": false
+    }
+  }
+}

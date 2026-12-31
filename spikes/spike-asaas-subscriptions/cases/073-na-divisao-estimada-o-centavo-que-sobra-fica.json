@@ -1,0 +1,12 @@
+{
+  "description": "Na divisão estimada, o centavo que sobra fica com a instituição.",
+  "action": "split",
+  "cents": 5990,
+  "bp": 1000,
+  "expect": {
+    "split": {
+      "pmlifeCents": 599,
+      "institutionCents": 5391
+    }
+  }
+}

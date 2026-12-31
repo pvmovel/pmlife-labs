@@ -1,0 +1,26 @@
+{
+  "description": "A suspensa que paga a renovação atrasada volta sozinha, até o fim do período dela.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      },
+      {
+        "due": "2027-02-10",
+        "state": "paid"
+      }
+    ]
+  },
+  "today": "2027-02-20",
+  "expect": {
+    "access": {
+      "state": "active",
+      "access": true
+    }
+  }
+}

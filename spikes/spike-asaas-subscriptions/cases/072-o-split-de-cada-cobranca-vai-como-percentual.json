@@ -1,0 +1,8 @@
+{
+  "description": "O split de cada cobrança vai como percentual com 2 casas.",
+  "action": "splitPercent",
+  "bp": 1000,
+  "expect": {
+    "percent": "10.00"
+  }
+}

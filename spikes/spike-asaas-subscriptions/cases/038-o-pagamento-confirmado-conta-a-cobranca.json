@@ -1,0 +1,14 @@
+{
+  "description": "O pagamento confirmado conta a cobrança.",
+  "action": "transition",
+  "current": "pending",
+  "event": "PAYMENT_CONFIRMED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": true,
+      "paid": true,
+      "revoke": false
+    }
+  }
+}

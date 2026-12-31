@@ -1,0 +1,22 @@
+{
+  "description": "O vitalício estornado fica sem acesso.",
+  "action": "access",
+  "contract": {
+    "period": "lifetime",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "refunded"
+      }
+    ]
+  },
+  "today": "2027-01-11",
+  "expect": {
+    "access": {
+      "state": "refunded",
+      "access": false
+    }
+  }
+}

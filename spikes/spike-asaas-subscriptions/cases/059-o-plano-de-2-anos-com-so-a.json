@@ -1,0 +1,26 @@
+{
+  "description": "O plano de 2 anos com só a 1ª paga entra na tolerância no fim do 1º ano.",
+  "action": "access",
+  "contract": {
+    "period": "biennial",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      },
+      {
+        "due": "2028-01-10",
+        "state": "overdue"
+      }
+    ]
+  },
+  "today": "2028-01-12",
+  "expect": {
+    "access": {
+      "state": "grace",
+      "access": true
+    }
+  }
+}

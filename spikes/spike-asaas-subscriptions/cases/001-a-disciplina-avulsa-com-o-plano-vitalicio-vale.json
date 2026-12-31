@@ -1,0 +1,23 @@
+{
+  "description": "A disciplina avulsa com o plano vitalício vale.",
+  "action": "offer",
+  "offer": {
+    "id": "git-do-zero",
+    "kind": "course",
+    "program": null,
+    "items": [
+      "git-basico"
+    ],
+    "plans": [
+      {
+        "period": "lifetime",
+        "fullCents": 19990,
+        "currentCents": 14990,
+        "floorCents": 9990
+      }
+    ]
+  },
+  "expect": {
+    "problem": null
+  }
+}

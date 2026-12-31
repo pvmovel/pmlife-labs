@@ -1,0 +1,9 @@
+{
+  "description": "Um mês depois de 15/01 é 15/02.",
+  "action": "addMonths",
+  "date": "2027-01-15",
+  "months": 1,
+  "expect": {
+    "date": "2027-02-15"
+  }
+}

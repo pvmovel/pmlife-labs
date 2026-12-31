@@ -1,0 +1,12 @@
+{
+  "description": "O vitalício é um pagamento único, sem ciclo.",
+  "action": "period",
+  "period": "lifetime",
+  "expect": {
+    "info": {
+      "cycle": null,
+      "months": null,
+      "maxPayments": 1
+    }
+  }
+}

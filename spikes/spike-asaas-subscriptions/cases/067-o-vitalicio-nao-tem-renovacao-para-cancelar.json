@@ -1,0 +1,12 @@
+{
+  "description": "O vitalício não tem renovação para cancelar.",
+  "action": "cancel",
+  "contract": {
+    "period": "lifetime",
+    "status": "active",
+    "revoked": false
+  },
+  "expect": {
+    "problem": "NOT_CANCELLABLE"
+  }
+}

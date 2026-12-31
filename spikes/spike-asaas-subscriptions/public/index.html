@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Pacotes, formações e assinaturas com o Asaas sandbox · PMLife Labs</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --text:#1b1c1f; --muted:#5d6068; --line:#e3e3de; --accent:#1c7ed6; --ok:#2b8a3e; --warn:#b35c00; --no:#c2255c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1014; --card:#17191e; --text:#ecedf0; --muted:#9da1ab; --line:#2a2d35; --accent:#4dabf7; --ok:#69db7c; --warn:#ffa94d; --no:#f783ac; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 0 0 8px; } h3 { font-size: 1rem; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; min-width: 0; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, a.button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.danger { border-color: var(--no); color: var(--no); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .strike { text-decoration: line-through; color: var(--muted); margin-right: 6px; } .price { font-weight: 700; }
+    .badge { display: inline-block; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 2px 0; color: var(--muted); }
+    .ok { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; } .no { color: var(--no); font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .status { min-height: 1.5em; font-size: .92rem; } .status.err { color: var(--no); }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; } legend { color: var(--muted); font-size: .9rem; }
+    ul.plans { list-style: none; padding: 0; margin: 0; } ul.plans li { padding: 8px 0; border-top: 1px solid var(--line); }
+    ul.charges { margin: 4px 0 0; padding-left: 18px; font-size: .85rem; color: var(--muted); }
+    ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: .92rem; }
+    .clock { font-size: 1.1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pacotes, formações e assinaturas com o Asaas sandbox</h1>
+  <p>A Escola Aurora (fictícia) vende uma disciplina avulsa, um pacote de duas disciplinas e a formação completa, com sete periodicidades: mensal, trimestral, semestral, anual, os planos de 2 e 3 anos e o vitalício. Cada plano vira uma <strong>assinatura no sandbox do Asaas</strong> (sem dinheiro de verdade), com 10% de cada cobrança indo para a carteira do PMLife pelo split; o vitalício é uma cobrança única. O webhook do Asaas libera o acesso quando a cobrança é paga. O relógio da demo mostra o que acontece depois: a renovação, o atraso com 7 dias de tolerância, a suspensão, o cancelamento e o fim do acesso, que nunca apaga o progresso nem os certificados. Tudo funciona só pelo teclado.</p>
+  <p id="mode" class="status" role="status"></p>
+
+  <section class="card" aria-labelledby="howTitle">
+    <h2 id="howTitle">Como experimentar</h2>
+    <ol>
+      <li>Escolha quem assina (o adulto paga com o CPF dele; pelo menor, paga o responsável) e um plano.</li>
+      <li>Abra a fatura do sandbox numa aba nova, se quiser ver o Pix, o boleto e o cartão de teste, ou use "Simular o pagamento": o webhook libera as disciplinas em alguns segundos.</li>
+      <li>Avance o relógio da demo: no fim do período pago começa a tolerância de 7 dias, e depois dela o acesso é suspenso. Pagar a cobrança atrasada devolve o acesso.</li>
+      <li>Use "Cancelar a assinatura": ela não renova, e o acesso vai até o fim do período já pago. Avance o relógio para ver o fim.</li>
+    </ol>
+    <p>O relógio só muda o "hoje" desta tela: o Asaas continua no dia de verdade, e as cobranças seguintes aparecem quando ele as gera. Os compradores são fictícios e sorteados para esta sessão. A demo aceita até 3 assinaturas por sessão.</p>
+  </section>
+
+  <section class="card" aria-labelledby="clockTitle">
+    <h2 id="clockTitle">O relógio da demo</h2>
+    <p><span id="today" class="clock" aria-live="polite"></span></p>
+    <div class="row" id="clock"></div>
+  </section>
+
+  <section class="card" aria-labelledby="shopTitle">
+    <h2 id="shopTitle">A loja da Escola Aurora</h2>
+    <fieldset>
+      <legend>Quem assina</legend>
+      <div class="row" id="buyers"></div>
+    </fieldset>
+    <div class="grid" id="offers"></div>
+    <p class="status" id="status" role="status" aria-live="polite" tabindex="-1"></p>
+  </section>
+
+  <section class="card" aria-labelledby="discTitle">
+    <h2 id="discTitle">As disciplinas do aluno</h2>
+    <p>O acesso sai das assinaturas no dia do relógio. O progresso e os certificados ficam quando o acesso acaba (só o chargeback revoga o certificado).</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Disciplina</th><th scope="col">Acesso</th><th scope="col">Progresso</th><th scope="col">Certificado</th></tr></thead>
+        <tbody id="disciplines"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="subsTitle">
+    <h2 id="subsTitle">As assinaturas desta sessão</h2>
+    <p id="left"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Oferta e plano</th><th scope="col">Quem paga</th><th scope="col">Situação no dia</th><th scope="col">As cobranças</th><th scope="col">Ações</th></tr></thead>
+        <tbody id="contracts"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STATE = {
+    pending: ['Esperando o 1º pagamento', 'warn'], active: ['Ativa: acesso liberado', 'ok'], cancelling: ['Cancelada: acesso até o fim do período pago', 'warn'],
+    grace: ['Renovação atrasada: acesso na tolerância', 'warn'], suspended: ['Suspensa: passou da tolerância', 'no'], ended: ['Encerrada: sem acesso', 'no'],
+    refunded: ['Estornada: sem acesso', 'no'], revoked: ['Chargeback: sem acesso, certificado revogado', 'no'], cancelled: ['Cancelada antes do pagamento', 'no'],
+  };
+  const CHARGE = { pending: 'em aberto', overdue: 'vencida', paid: 'paga', refunding: 'estorno em andamento', refunded: 'estornada', chargeback: 'chargeback', cancelled: 'apagada no cancelamento' };
+  const KIND = { course: 'Disciplina avulsa', package: 'Pacote', program: 'Formação completa' };
+  const ERRORS = { ASAAS_UNAVAILABLE: 'O sandbox do Asaas não está configurado neste servidor.', SESSION_LIMIT: 'Esta sessão já fez 3 assinaturas (o limite da demo).', DAILY_LIMIT: 'A demo chegou ao limite de hoje. Volte amanhã.', NOT_PAID: 'Nenhuma cobrança paga para estornar.', NO_OPEN_CHARGE: 'Nenhuma cobrança em aberto: o Asaas ainda não gerou a próxima.', NOT_CANCELLABLE: 'O vitalício é um pagamento único: não há renovação para cancelar.', ALREADY_CANCELLED: 'Esta assinatura já foi cancelada.', GATEWAY_ERROR: 'O Asaas recusou o pedido', CONTRACT_NOT_FOUND: 'Assinatura não encontrada nesta sessão.', SERVER_ERROR: 'Erro no servidor da demo.' };
+  let busy = false;
+  let poll = null;
+  let profile = 'adult';
+
+  function text(tag, value, cls) { const el = document.createElement(tag); el.textContent = value; if (cls) el.className = cls; return el; }
+  function button(label, onClick, cls, key) { const b = text('button', label, cls); b.type = 'button'; b.dataset.key = key; b.addEventListener('click', onClick); return b; }
+  function say(msg, err) { $('status').textContent = msg; $('status').className = 'status' + (err ? ' err' : ''); }
+  function date(d) { return d ? d.split('-').reverse().join('/') : ''; }
+
+  async function call(body) {
+    if (busy) return null;
+    busy = true;
+    try {
+      let res;
+      try {
+        res = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+      } catch { say('Sem conexão com o servidor da demo.', true); return null; }
+      const json = await res.json().catch(() => null);
+      if (json === null) { say(`O servidor da demo respondeu sem os dados (HTTP ${res.status}). Tente de novo em instantes.`, true); return null; }
+      if (!res.ok) {
+        const code = json.error?.code ?? 'SERVER_ERROR';
+        if (code === 'GATEWAY_ERROR' && json.error?.gateway === 'invalid_object' && body?.action === 'refund') { say('O sandbox confirmou esta cobrança sem Pix, e o Asaas só estorna pela API o que foi pago com Pix ou cartão.', true); return null; }
+        say((ERRORS[code] ?? code) + (json.error?.gateway ? ` (${json.error.detail ? json.error.detail + '; ' : ''}${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
+        if (code === 'ASAAS_UNAVAILABLE') $('mode').textContent = ERRORS.ASAAS_UNAVAILABLE;
+        return null;
+      }
+      render(json.state);
+      return json;
+    } catch { say('Erro inesperado na tela da demo.', true); return null; } finally { busy = false; }
+  }
+
+  /** Redesenha e devolve o foco ao mesmo controle (pela chave), para quem usa só o teclado não voltar ao topo. */
+  function render(s) {
+    const focused = document.activeElement?.dataset?.key ?? null;
+    draw(s);
+    if (focused) (document.querySelector(`[data-key="${CSS.escape(focused)}"]`) ?? $('status')).focus();
+  }
+
+  function draw(s) {
+    $('mode').textContent = s.mode === 'sandbox' ? `Conectado ao sandbox do Asaas. O PMLife recebe ${s.revsharePercent}% do líquido de cada cobrança pelo split.` : 'Modo de teste (gateway falso, sem rede).';
+    $('today').textContent = `Hoje na demo: ${date(s.clock.today)}` + (s.clock.days > 0 ? ` (${s.clock.days} dias à frente)` : ' (o dia de verdade)');
+    const clock = $('clock'); clock.replaceChildren();
+    const names = { 8: '+8 dias', 31: '+1 mês', 92: '+3 meses', 366: '+1 ano' };
+    for (const d of s.clock.steps) clock.append(button(`Avançar ${names[d] ?? `+${d} dias`}`, () => call({ action: 'clock', advance: d }), '', `clock:${d}`));
+    clock.append(button('Voltar para hoje', () => call({ action: 'clock', reset: true }), '', 'clock:reset'));
+
+    const buyers = $('buyers'); buyers.replaceChildren();
+    const who = { adult: `${s.profiles.adult.name}, adulto, CPF ${s.profiles.adult.cpf}`, minor: `${s.profiles.minor.name}, menor; paga o responsável, ${s.profiles.minor.guardian.name}, CPF ${s.profiles.minor.guardian.cpf}` };
+    for (const p of ['adult', 'minor']) {
+      const label = document.createElement('label');
+      const input = document.createElement('input'); input.type = 'radio'; input.name = 'profile'; input.value = p; input.checked = profile === p; input.dataset.key = `profile:${p}`;
+      input.addEventListener('change', () => { profile = p; });
+      label.append(input, ' ', who[p]); buyers.append(label);
+    }
+
+    const offers = $('offers'); offers.replaceChildren();
+    for (const o of s.offers) {
+      const card = document.createElement('article'); card.className = 'card'; card.setAttribute('aria-label', o.title);
+      card.append(text('h3', o.title), text('p', `${KIND[o.kind]}: ${o.items.join(', ')}.`));
+      const list = document.createElement('ul'); list.className = 'plans';
+      for (const p of o.plans) {
+        const li = document.createElement('li');
+        const line = document.createElement('div');
+        line.append(text('strong', `${p.label}: `));
+        if (p.discount > 0) line.append(text('span', p.full, 'strike'));
+        line.append(text('span', p.current, 'price'));
+        line.append(text('span', p.months === null ? ' à vista, acesso para sempre' : p.charges ? ` por ano, ${p.charges} cobranças anuais` : p.months === 1 ? ' por mês' : ` a cada ${p.months} meses`));
+        li.append(line);
+        const tags = document.createElement('div');
+        if (p.savings !== null) tags.append(text('span', `${p.savings}% mais barato que o mensal`, 'badge'));
+        if (p.discount > 0) tags.append(text('span', `${p.discount}% de desconto`, 'badge'));
+        if (p.atFloor) tags.append(text('span', 'no piso: não desce mais', 'badge'));
+        tags.append(text('span', `${p.pmlife} por cobrança para o PMLife (estimativa)`, 'badge'));
+        li.append(tags);
+        li.append(button(p.months === null ? `Comprar ${o.title}, vitalício` : `Assinar ${o.title}, ${p.label.toLowerCase()}`, () => subscribe(o.id, p.period), 'primary', `sub:${o.id}:${p.period}`));
+        list.append(li);
+      }
+      card.append(list); offers.append(card);
+    }
+
+    const disc = $('disciplines'); disc.replaceChildren();
+    for (const d of s.disciplines) {
+      const tr = document.createElement('tr');
+      tr.append(text('td', d.title));
+      tr.append(text('td', d.access ? `Liberada (${d.via.join(', ')})` : 'Sem acesso', d.access ? 'ok' : 'no'));
+      tr.append(text('td', `${d.progress}% (guardado)`));
+      tr.append(text('td', d.certificate === 'none' ? 'Ainda não emitido' : d.certificate === 'kept' ? 'Emitido e mantido' : 'Revogado pelo chargeback', d.certificate === 'revoked' ? 'no' : ''));
+      disc.append(tr);
+    }
+
+    $('left').textContent = `Assinaturas que ainda cabem nesta sessão: ${s.limits.left} de ${s.limits.session}`;
+    const body = $('contracts'); body.replaceChildren();
+    if (s.contracts.length === 0) { const tr = document.createElement('tr'); const td = text('td', 'Nenhuma assinatura ainda.'); td.colSpan = 5; tr.append(td); body.append(tr); }
+    for (const c of s.contracts) {
+      const tr = document.createElement('tr');
+      tr.append(text('td', `${c.offer}: ${c.periodLabel} (${c.amount} por cobrança)`));
+      tr.append(text('td', `${c.buyer} (${c.payer === 'guardian' ? 'o responsável' : 'o aluno'}), CPF ${c.cpf}`));
+      const [label, cls] = STATE[c.state] ?? [c.state, ''];
+      const st = text('td', label, cls);
+      if (c.paidUntil) st.append(text('div', `período pago até ${date(c.paidUntil)}` + (c.state === 'grace' ? `; tolerância até ${date(c.graceUntil)}` : '')));
+      if (c.maxPayments && c.maxPayments > 1) st.append(text('div', `${c.cyclesPaid} de ${c.maxPayments} cobranças pagas`));
+      tr.append(st);
+      const charges = document.createElement('td'); const ul = document.createElement('ul'); ul.className = 'charges';
+      if (c.charges.length === 0) ul.append(text('li', 'nenhuma ainda'));
+      for (const x of c.charges) {
+        const li = text('li', `vence ${date(x.due)}: ${CHARGE[x.state] ?? x.state}` + (x.pmlife ? `; ${x.pmlife} para o PMLife, do líquido ${x.net}` : ''));
+        if (x.invoiceUrl && (x.state === 'pending' || x.state === 'overdue')) { const a = text('a', ' abrir a fatura'); a.href = x.invoiceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a); }
+        ul.append(li);
+      }
+      charges.append(ul); tr.append(charges);
+      const actions = document.createElement('td'); const row = document.createElement('div'); row.className = 'row';
+      if (c.canPay) row.append(button('Simular o pagamento', () => act('simulate', c.id, 'Pagamento simulado. Esperando o webhook do Asaas…'), 'primary', `pay:${c.id}`));
+      if (c.canCancel) row.append(button('Cancelar a assinatura', () => act('cancel', c.id, 'Assinatura cancelada: não renova mais, e o acesso vai até o fim do período pago.'), 'danger', `cancel:${c.id}`));
+      if (c.canRefund) row.append(button('Estornar a última paga', () => act('refund', c.id, 'Estorno pedido. Esperando o webhook do Asaas…'), 'danger', `refund:${c.id}`));
+      row.append(button('Conferir no Asaas', () => act('sync', c.id, 'Cobranças conferidas no Asaas.'), '', `sync:${c.id}`));
+      actions.append(row); tr.append(actions); body.append(tr);
+    }
+  }
+
+  async function subscribe(offer, period) {
+    say('Criando a assinatura no Asaas…');
+    const r = await call({ action: 'subscribe', offer, period, profile });
+    if (r) say('Assinatura criada no Asaas, com a 1ª cobrança. Abra a fatura ou simule o pagamento.');
+  }
+
+  async function act(action, contract, done) {
+    const r = await call({ action, contract });
+    if (!r) return;
+    say(done);
+    if (action === 'simulate' || action === 'refund') watch();
+  }
+
+  /** Lê de novo a cada 3 s, por até 45 s: a mudança chega pelo webhook. */
+  function watch() {
+    clearInterval(poll);
+    let n = 0;
+    poll = setInterval(async () => { n += 1; if (n > 15) { clearInterval(poll); say('O webhook ainda não chegou. Use "Conferir no Asaas".'); return; } await call(null); }, 3000);
+  }
+
+  call(null);
+</script>
+</body>
+</html>

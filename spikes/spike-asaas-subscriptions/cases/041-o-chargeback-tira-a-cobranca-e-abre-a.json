@@ -1,0 +1,14 @@
+{
+  "description": "O chargeback tira a cobrança e abre a revogação do certificado.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_CHARGEBACK_REQUESTED",
+  "expect": {
+    "result": {
+      "state": "chargeback",
+      "changed": true,
+      "paid": false,
+      "revoke": true
+    }
+  }
+}

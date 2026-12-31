@@ -1,0 +1,51 @@
+{
+  "description": "A formação completa com o mensal, o anual, os planos de 2 e 3 anos e o vitalício vale.",
+  "action": "offer",
+  "offer": {
+    "id": "formacao-dev-a-pm",
+    "kind": "program",
+    "program": "dev-a-pm",
+    "items": [
+      "git-basico",
+      "sql-pratico",
+      "docker-essencial",
+      "scrum-na-pratica",
+      "produto-discovery"
+    ],
+    "plans": [
+      {
+        "period": "monthly",
+        "fullCents": 5990,
+        "currentCents": 5990,
+        "floorCents": 5990
+      },
+      {
+        "period": "yearly",
+        "fullCents": 59900,
+        "currentCents": 49900,
+        "floorCents": 44900
+      },
+      {
+        "period": "biennial",
+        "fullCents": 44900,
+        "currentCents": 39900,
+        "floorCents": 39900
+      },
+      {
+        "period": "triennial",
+        "fullCents": 39900,
+        "currentCents": 34900,
+        "floorCents": 29900
+      },
+      {
+        "period": "lifetime",
+        "fullCents": 149900,
+        "currentCents": 129900,
+        "floorCents": 99900
+      }
+    ]
+  },
+  "expect": {
+    "problem": null
+  }
+}

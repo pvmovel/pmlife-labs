@@ -1,0 +1,40 @@
+{
+  "description": "O vitalício não se compara ao mensal.",
+  "action": "savings",
+  "plans": [
+    {
+      "period": "monthly",
+      "fullCents": 5990,
+      "currentCents": 5990,
+      "floorCents": 5990
+    },
+    {
+      "period": "yearly",
+      "fullCents": 59900,
+      "currentCents": 49900,
+      "floorCents": 44900
+    },
+    {
+      "period": "biennial",
+      "fullCents": 44900,
+      "currentCents": 39900,
+      "floorCents": 39900
+    },
+    {
+      "period": "triennial",
+      "fullCents": 39900,
+      "currentCents": 34900,
+      "floorCents": 29900
+    },
+    {
+      "period": "lifetime",
+      "fullCents": 149900,
+      "currentCents": 129900,
+      "floorCents": 99900
+    }
+  ],
+  "period": "lifetime",
+  "expect": {
+    "percent": null
+  }
+}

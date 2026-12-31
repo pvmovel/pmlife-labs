@@ -1,0 +1,14 @@
+{
+  "description": "A cobrança vencida que é paga depois passa a contar.",
+  "action": "transition",
+  "current": "overdue",
+  "event": "PAYMENT_RECEIVED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": true,
+      "paid": true,
+      "revoke": false
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "A cobrança que chega fora de ordem não muda a conta.",
+  "action": "coverage",
+  "period": "quarterly",
+  "charges": [
+    {
+      "due": "2027-04-01",
+      "state": "paid"
+    },
+    {
+      "due": "2027-01-01",
+      "state": "paid"
+    }
+  ],
+  "expect": {
+    "coverage": {
+      "paidUntil": "2027-07-01",
+      "cyclesPaid": 2,
+      "lifetime": false
+    }
+  }
+}

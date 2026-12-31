@@ -1,0 +1,18 @@
+{
+  "description": "O vitalício pago não tem fim.",
+  "action": "coverage",
+  "period": "lifetime",
+  "charges": [
+    {
+      "due": "2027-01-10",
+      "state": "paid"
+    }
+  ],
+  "expect": {
+    "coverage": {
+      "paidUntil": null,
+      "cyclesPaid": 1,
+      "lifetime": true
+    }
+  }
+}

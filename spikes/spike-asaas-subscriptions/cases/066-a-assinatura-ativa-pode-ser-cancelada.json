@@ -1,0 +1,12 @@
+{
+  "description": "A assinatura ativa pode ser cancelada.",
+  "action": "cancel",
+  "contract": {
+    "period": "yearly",
+    "status": "active",
+    "revoked": false
+  },
+  "expect": {
+    "problem": null
+  }
+}

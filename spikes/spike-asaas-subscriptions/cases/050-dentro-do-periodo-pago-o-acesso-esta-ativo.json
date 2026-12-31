@@ -1,0 +1,22 @@
+{
+  "description": "Dentro do período pago, o acesso está ativo.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "active",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "paid"
+      }
+    ]
+  },
+  "today": "2027-02-09",
+  "expect": {
+    "access": {
+      "state": "active",
+      "access": true
+    }
+  }
+}

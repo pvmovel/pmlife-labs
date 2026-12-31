@@ -1,0 +1,23 @@
+{
+  "description": "O id da oferta com letra maiúscula é recusado.",
+  "action": "offer",
+  "offer": {
+    "id": "Git",
+    "kind": "course",
+    "program": null,
+    "items": [
+      "git-basico"
+    ],
+    "plans": [
+      {
+        "period": "lifetime",
+        "fullCents": 19990,
+        "currentCents": 14990,
+        "floorCents": 9990
+      }
+    ]
+  },
+  "expect": {
+    "problem": "OFFER_ID_INVALID"
+  }
+}

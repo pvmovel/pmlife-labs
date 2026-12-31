@@ -1,0 +1,11 @@
+{
+  "description": "O chargeback mantém o progresso, mas revoga o certificado (US98).",
+  "action": "afterAccess",
+  "state": "revoked",
+  "expect": {
+    "keep": {
+      "keepProgress": true,
+      "keepCertificates": false
+    }
+  }
+}

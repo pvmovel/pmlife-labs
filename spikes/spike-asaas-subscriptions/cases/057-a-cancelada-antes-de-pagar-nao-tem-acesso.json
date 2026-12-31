@@ -1,0 +1,22 @@
+{
+  "description": "A cancelada antes de pagar não tem acesso.",
+  "action": "access",
+  "contract": {
+    "period": "monthly",
+    "status": "cancelled",
+    "revoked": false,
+    "charges": [
+      {
+        "due": "2027-01-10",
+        "state": "cancelled"
+      }
+    ]
+  },
+  "today": "2027-01-11",
+  "expect": {
+    "access": {
+      "state": "cancelled",
+      "access": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "O plano de 3 anos é a cobrança anual que para depois de 3.",
+  "action": "period",
+  "period": "triennial",
+  "expect": {
+    "info": {
+      "cycle": "YEARLY",
+      "months": 12,
+      "maxPayments": 3
+    }
+  }
+}

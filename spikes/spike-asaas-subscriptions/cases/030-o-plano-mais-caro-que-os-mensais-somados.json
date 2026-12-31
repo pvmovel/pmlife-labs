@@ -1,0 +1,22 @@
+{
+  "description": "O plano mais caro que os mensais somados mostra 0%, nunca uma economia negativa.",
+  "action": "savings",
+  "plans": [
+    {
+      "period": "monthly",
+      "fullCents": 1000,
+      "currentCents": 1000,
+      "floorCents": 1000
+    },
+    {
+      "period": "quarterly",
+      "fullCents": 3500,
+      "currentCents": 3500,
+      "floorCents": 3500
+    }
+  ],
+  "period": "quarterly",
+  "expect": {
+    "percent": 0
+  }
+}

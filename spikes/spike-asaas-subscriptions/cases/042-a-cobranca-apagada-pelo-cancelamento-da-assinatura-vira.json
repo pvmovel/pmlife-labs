@@ -1,0 +1,14 @@
+{
+  "description": "A cobrança apagada pelo cancelamento da assinatura vira cancelada.",
+  "action": "transition",
+  "current": "pending",
+  "event": "PAYMENT_DELETED",
+  "expect": {
+    "result": {
+      "state": "cancelled",
+      "changed": true,
+      "paid": false,
+      "revoke": false
+    }
+  }
+}

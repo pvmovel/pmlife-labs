@@ -1,0 +1,9 @@
+{
+  "description": "Um mês depois de 31/01 é o último dia de fevereiro.",
+  "action": "addMonths",
+  "date": "2027-01-31",
+  "months": 1,
+  "expect": {
+    "date": "2027-02-28"
+  }
+}

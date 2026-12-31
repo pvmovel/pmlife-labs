@@ -1,0 +1,20 @@
+{
+  "description": "Pelo menor, quem assina e paga é o responsável.",
+  "action": "buyer",
+  "input": {
+    "name": "Bia Souza",
+    "minor": true,
+    "guardian": {
+      "name": "Marta Souza",
+      "cpf": "11144477735"
+    }
+  },
+  "expect": {
+    "problem": null,
+    "buyer": {
+      "name": "Marta Souza",
+      "cpf": "11144477735",
+      "payer": "guardian"
+    }
+  }
+}

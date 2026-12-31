@@ -1,0 +1,12 @@
+{
+  "description": "O trimestral vira a QUARTERLY, de 3 meses.",
+  "action": "period",
+  "period": "quarterly",
+  "expect": {
+    "info": {
+      "cycle": "QUARTERLY",
+      "months": 3,
+      "maxPayments": null
+    }
+  }
+}

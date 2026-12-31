@@ -1,0 +1,22 @@
+{
+  "description": "A mensalidade paga atrasada não ganha dias: o período fica preso ao vencimento.",
+  "action": "coverage",
+  "period": "monthly",
+  "charges": [
+    {
+      "due": "2027-01-10",
+      "state": "paid"
+    },
+    {
+      "due": "2027-02-10",
+      "state": "paid"
+    }
+  ],
+  "expect": {
+    "coverage": {
+      "paidUntil": "2027-03-10",
+      "cyclesPaid": 2,
+      "lifetime": false
+    }
+  }
+}

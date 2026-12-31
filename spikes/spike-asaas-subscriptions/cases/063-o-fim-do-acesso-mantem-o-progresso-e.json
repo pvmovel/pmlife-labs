@@ -1,0 +1,11 @@
+{
+  "description": "O fim do acesso mantém o progresso e os certificados.",
+  "action": "afterAccess",
+  "state": "ended",
+  "expect": {
+    "keep": {
+      "keepProgress": true,
+      "keepCertificates": true
+    }
+  }
+}

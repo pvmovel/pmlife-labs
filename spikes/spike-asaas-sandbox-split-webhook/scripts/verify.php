@@ -152,7 +152,8 @@ function scenario(SalesStore $store, string $label, bool $sandboxRoles = false):
     $net = 19990 - FakeGateway::FEE_CENTS;
     check($rec['result'] === 'unchanged' && $after['net_cents'] === $net && $after['pmlife_cents'] === intdiv($net * Demo::REVSHARE_BP, 10_000), "{$label}: a reconciliação guarda o líquido e a parte do PMLife que o gateway calculou (10% do líquido)");
 
-    check($service->refund($p['id'], $session) === null && array_map(static fn (array $r): string => $r[1]['result'], $deliver()) === ['refunded'], "{$label}: o estorno chega pelo webhook");
+    check($service->refund($p['id'], $session) === null && $store->purchase($p['id'])['state'] === 'refunding', "{$label}: o pedido de estorno aceito já tira o acesso (refunding), antes do webhook");
+    check(array_map(static fn (array $r): string => $r[1]['result'], $deliver()) === ['refunded'], "{$label}: o estorno chega pelo webhook");
     $after = $store->purchase($p['id']);
     check($after['state'] === 'refunded' && !R::hasAccess('refunded', $after['access_until'], $now) && !$after['revoke_certificate'], "{$label}: o estorno tira o acesso, sem revogar o certificado");
     check($service->webhook($token, ['id' => 'evt_atrasado_2', 'event' => 'PAYMENT_RECEIVED', 'payment' => ['id' => $p['payment_id']]], Demo::now())['result'] === 'unchanged', "{$label}: o pagamento atrasado não devolve o acesso ao estornado");
@@ -344,11 +345,32 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         $method = $gateway->billingType($sandboxKey, (string) $p['payment_id']);
         echo "   ↳ a forma do pagamento simulado: {$method}" . ($method === 'PIX' ? '' : ' (o sandbox não aceitou o Pix; só cartão e Pix são estornáveis pela API)') . "\n";
         if ($method === 'PIX' || $method === 'CREDIT_CARD') {
-            $refund = $service->refund((string) $p['id'], $session);
-            check($refund === null, 'o estorno da cobrança paga por Pix é aceito pelo sandbox');
-            $service->reconcile((string) $p['id'], Demo::now());
+            // Logo depois da confirmação, o sandbox às vezes responde "tente novamente em alguns instantes".
+            for ($i = 0; ; $i++) {
+                try {
+                    $refund = $service->refund((string) $p['id'], $session);
+                    break;
+                } catch (GatewayError $e) {
+                    if ($i >= 5 || $e->errorCode !== 'invalid_action') {
+                        throw $e;
+                    }
+                    sleep(5);
+                }
+            }
+            check($refund === null, 'o estorno da cobrança paga por Pix é aceito pelo sandbox' . ($i > 0 ? " (na {$i}ª nova tentativa)" : ''));
             $state = (string) $store->purchase((string) $p['id'])['state'];
-            check(in_array($state, ['refunding', 'refunded'], true), "depois do estorno, a compra perde o acesso ({$state})");
+            check($state === 'refunding' && !R::hasAccess($state, $store->purchase((string) $p['id'])['access_until'], Demo::now()), "o pedido de estorno aceito já tira o acesso ({$state})");
+            $remote = 'RECEIVED';
+            for ($i = 0; $i < 10 && !in_array($remote, ['REFUNDED', 'REFUND_IN_PROGRESS', 'REFUND_REQUESTED'], true); $i++) {
+                $service->reconcile((string) $p['id'], Demo::now());
+                $remote = $service->remotePayment((string) $p['id'])['status'];
+                if (!in_array($remote, ['REFUNDED', 'REFUND_IN_PROGRESS', 'REFUND_REQUESTED'], true)) {
+                    sleep(3);
+                }
+            }
+            $state = (string) $store->purchase((string) $p['id'])['state'];
+            echo "   ↳ a cobrança no sandbox depois do estorno: {$remote}\n";
+            check(in_array($state, ['refunding', 'refunded'], true), "a reconciliação depois do estorno não devolve o acesso ({$state})");
         } else {
             echo "⚠️  O estorno real não foi testado: a cobrança foi confirmada sem Pix. O estorno fica provado com o gateway falso.\n";
         }

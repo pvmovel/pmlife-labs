@@ -183,6 +183,9 @@ final class SalesService
             return 'NOT_PAID';
         }
         $this->gateway->refund($this->keyOf((int) $p['tenant_id']), (string) $p['payment_id']);
+        // O pedido aceito já tira o acesso: o estorno por Pix leva um tempo, e a cobrança continua "recebida" no
+        // gateway até ele terminar. O webhook (ou a reconciliação) leva a compra a "refunded" depois.
+        $this->apply("refund:{$p['payment_id']}", (string) $p['payment_id'], 'PAYMENT_REFUND_IN_PROGRESS', gmdate('Y-m-d H:i:s'));
         return null;
     }
 

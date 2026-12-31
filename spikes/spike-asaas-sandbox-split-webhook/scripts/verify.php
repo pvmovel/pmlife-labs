@@ -99,6 +99,7 @@ for ($i = 0; $i < 300; $i++) {
     $tokensOk = $tokensOk && strlen($t) === 64 && ctype_alnum($t) && SalesService::tokenIsStrong($t) && $t === SalesService::webhookToken($k) && !str_contains($t, $k);
 }
 check($tokensOk, 'o token de 300 chaves sorteadas passa nas regras, só com letras e números, e sai igual a cada vez (o webhook.php refaz o mesmo)');
+check(array_diff(R::WEBHOOK_EVENTS, array_keys(R::EVENT_STATE)) === [] && !in_array('PAYMENT_RECEIVED_IN_CASH', R::WEBHOOK_EVENTS, true) && count(R::WEBHOOK_EVENTS) === count(R::EVENT_STATE) - 1, 'o webhook assina todo evento que muda a compra, menos o PAYMENT_RECEIVED_IN_CASH (o Asaas recusa esse nome no cadastro)');
 $apiSource = (string) file_get_contents(dirname(__DIR__) . '/public/api.php');
 check(preg_match('/\$fail\(50[24]\b/', $apiSource) === 0, 'a API nunca responde 502 nem 504 (o Cloudflare troca essas respostas pela página dele, e a tela perderia o motivo)');
 

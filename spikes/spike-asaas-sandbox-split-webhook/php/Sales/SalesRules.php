@@ -33,6 +33,17 @@ final class SalesRules
         'PAYMENT_DELETED' => 'cancelled',
     ];
 
+    /**
+     * Os eventos que o webhook assina. O PAYMENT_RECEIVED_IN_CASH fica de fora: é o nome que a reconciliação dá ao
+     * status RECEIVED_IN_CASH, mas o Asaas não o aceita no cadastro do webhook ("O evento é inválido"; visto no sandbox
+     * em 2026-12-31). O recebimento em dinheiro chega como PAYMENT_RECEIVED.
+     */
+    public const WEBHOOK_EVENTS = [
+        'PAYMENT_CREATED', 'PAYMENT_UPDATED', 'PAYMENT_OVERDUE', 'PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED',
+        'PAYMENT_REFUND_IN_PROGRESS', 'PAYMENT_REFUNDED', 'PAYMENT_CHARGEBACK_REQUESTED', 'PAYMENT_CHARGEBACK_DISPUTE',
+        'PAYMENT_AWAITING_CHARGEBACK_REVERSAL', 'PAYMENT_DELETED',
+    ];
+
     public const STATUS_EVENT = [
         'PENDING' => 'PAYMENT_CREATED',
         'OVERDUE' => 'PAYMENT_OVERDUE',

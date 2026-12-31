@@ -59,7 +59,7 @@ final class SalesService
             'enabled' => $enabled,
             'apiVersion' => 3,
             'authToken' => self::webhookToken($this->pmlifeKey),
-            'events' => array_keys(SalesRules::EVENT_STATE),
+            'events' => SalesRules::WEBHOOK_EVENTS,
         ];
     }
 

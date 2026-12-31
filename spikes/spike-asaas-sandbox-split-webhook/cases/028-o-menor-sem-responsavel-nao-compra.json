@@ -1,0 +1,12 @@
+{
+  "description": "O menor sem responsável não compra.",
+  "action": "buyer",
+  "input": {
+    "name": "Bia Souza",
+    "minor": true
+  },
+  "expect": {
+    "problem": "GUARDIAN_REQUIRED",
+    "buyer": null
+  }
+}

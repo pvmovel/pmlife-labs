@@ -69,6 +69,8 @@ jobs:
       PROGRAM_MYSQL_PASS: engagepw
       # US100: o spike da exclusão roda nos dois MySQL (o 8.4 e o 5.7), com o root criando um banco por instituição.
       LEGAL_HOLD_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
+      # US89: a venda avulsa roda o PdoStore nos dois MySQL (o 8.4 e o 5.7), com o root criando o banco spike_sales.
+      SALES_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
       # Servidores SMTP de teste (Mailpit) para o spike de recuperação de senha: um sem TLS e um com TLS implícito.
       SPIKE_SMTP_HOST: 127.0.0.1
       SPIKE_SMTP_PORT: 1025
@@ -218,6 +220,9 @@ jobs:
 
       - name: Montar o site (yarn verify de cada item + página de portfólio)
         env:
+          # US89: o ciclo de verdade no sandbox do Asaas (sem dinheiro real). Só neste passo; num PR de fork o segredo não
+          # vem e o verify avisa e pula. A saída do verify vai para a página pública: ela nunca mostra a chave.
+          ASAAS_SANDBOX_API_KEY: ${{ secrets.ASAAS_SANDBOX_API_KEY }}
           LABS_MODE: ${{ steps.scope.outputs.mode }}
           LABS_FORCE: ${{ inputs.simular }}
         run: bash scripts/build-site.sh

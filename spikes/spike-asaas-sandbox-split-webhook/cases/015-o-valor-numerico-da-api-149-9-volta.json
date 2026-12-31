@@ -1,0 +1,8 @@
+{
+  "description": "O valor numérico da API (149.9) volta a 14990 centavos.",
+  "action": "centsFromApi",
+  "value": 149.9,
+  "expect": {
+    "cents": 14990
+  }
+}

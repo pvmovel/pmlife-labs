@@ -1,0 +1,20 @@
+{
+  "description": "Para o menor, quem paga é o responsável, com o CPF dele.",
+  "action": "buyer",
+  "input": {
+    "name": "Bia Souza",
+    "minor": true,
+    "guardian": {
+      "name": "Marta Souza",
+      "cpf": "111.444.777-35"
+    }
+  },
+  "expect": {
+    "problem": null,
+    "buyer": {
+      "name": "Marta Souza",
+      "cpf": "11144477735",
+      "payer": "guardian"
+    }
+  }
+}

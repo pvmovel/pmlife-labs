@@ -1,0 +1,10 @@
+{
+  "description": "Depois do fim, o pago não dá mais acesso.",
+  "action": "hasAccess",
+  "state": "paid",
+  "until": "2027-12-30 10:00:00",
+  "now": "2027-12-30 10:00:00",
+  "expect": {
+    "access": false
+  }
+}

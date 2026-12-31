@@ -1,0 +1,8 @@
+{
+  "description": "A parte do PMLife zero é recusada (sem split não há revshare).",
+  "action": "revshare",
+  "bp": 0,
+  "expect": {
+    "problem": "REVSHARE_INVALID"
+  }
+}

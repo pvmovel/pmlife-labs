@@ -1,0 +1,14 @@
+{
+  "description": "O estornado não volta a pago, mesmo com um evento atrasado.",
+  "action": "transition",
+  "current": "refunded",
+  "event": "PAYMENT_CONFIRMED",
+  "expect": {
+    "result": {
+      "state": "refunded",
+      "changed": false,
+      "access": false,
+      "revoke": false
+    }
+  }
+}

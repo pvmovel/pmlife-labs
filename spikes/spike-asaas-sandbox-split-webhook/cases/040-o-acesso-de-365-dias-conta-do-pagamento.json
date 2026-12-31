@@ -1,0 +1,9 @@
+{
+  "description": "O acesso de 365 dias conta do pagamento.",
+  "action": "accessUntil",
+  "paidAt": "2026-12-30 10:00:00",
+  "accessDays": 365,
+  "expect": {
+    "until": "2027-12-30 10:00:00"
+  }
+}

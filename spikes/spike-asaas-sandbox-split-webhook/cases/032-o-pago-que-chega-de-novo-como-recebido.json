@@ -1,0 +1,14 @@
+{
+  "description": "O pago que chega de novo como recebido não muda nada.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_RECEIVED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": false,
+      "access": true,
+      "revoke": false
+    }
+  }
+}

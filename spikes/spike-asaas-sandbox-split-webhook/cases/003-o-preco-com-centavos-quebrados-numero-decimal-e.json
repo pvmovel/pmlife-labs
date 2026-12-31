@@ -1,0 +1,14 @@
+{
+  "description": "O preço com centavos quebrados (número decimal) é recusado: só centavos inteiros.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 149.9,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "problem": "OFFER_PRICE_INVALID"
+  }
+}

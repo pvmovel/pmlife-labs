@@ -1,0 +1,8 @@
+{
+  "description": "A tela mostra o real com ponto nos milhares e vírgula nos centavos.",
+  "action": "formatBrl",
+  "cents": 123450,
+  "expect": {
+    "text": "R$ 1.234,50"
+  }
+}

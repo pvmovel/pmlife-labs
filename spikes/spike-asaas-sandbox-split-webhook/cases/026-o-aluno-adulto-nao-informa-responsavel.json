@@ -1,0 +1,17 @@
+{
+  "description": "O aluno adulto não informa responsável.",
+  "action": "buyer",
+  "input": {
+    "name": "Ana Lima",
+    "cpf": "52998224725",
+    "minor": false,
+    "guardian": {
+      "name": "Rui",
+      "cpf": "11144477735"
+    }
+  },
+  "expect": {
+    "problem": "GUARDIAN_NOT_ALLOWED",
+    "buyer": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "O desconto da promoção é arredondado para baixo (25,01% vira 25).",
+  "action": "discount",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 14990,
+    "floorCents": 9990,
+    "accessDays": 365
+  },
+  "expect": {
+    "percent": 25
+  }
+}

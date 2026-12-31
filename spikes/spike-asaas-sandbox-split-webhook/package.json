@@ -1,0 +1,13 @@
+{
+  "name": "spike-asaas-sandbox-split-webhook",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: a venda avulsa (US89) com o Asaas sandbox: a oferta em centavos com o piso, a cobrança emitida pela subconta da instituição com o split para o PMLife, a fatura do Asaas (Pix, boleto e cartão, sem o PMLife ver o cartão) e o webhook idempotente que libera e tira a matrícula",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node --no-warnings --test src/sales.test.ts && php scripts/verify.php"
+  }
+}

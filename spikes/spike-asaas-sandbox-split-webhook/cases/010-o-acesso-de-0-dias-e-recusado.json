@@ -1,0 +1,14 @@
+{
+  "description": "O acesso de 0 dias é recusado.",
+  "action": "offer",
+  "offer": {
+    "item": "git-basico",
+    "fullCents": 19990,
+    "currentCents": 14990,
+    "floorCents": 9990,
+    "accessDays": 0
+  },
+  "expect": {
+    "problem": "OFFER_ACCESS_INVALID"
+  }
+}

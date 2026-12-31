@@ -1,0 +1,14 @@
+{
+  "description": "O estorno tira o acesso, sem revogar o certificado.",
+  "action": "transition",
+  "current": "paid",
+  "event": "PAYMENT_REFUNDED",
+  "expect": {
+    "result": {
+      "state": "refunded",
+      "changed": true,
+      "access": false,
+      "revoke": false
+    }
+  }
+}

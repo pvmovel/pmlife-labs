@@ -1,0 +1,14 @@
+{
+  "description": "O vencido que é pago depois libera o acesso.",
+  "action": "transition",
+  "current": "overdue",
+  "event": "PAYMENT_RECEIVED",
+  "expect": {
+    "result": {
+      "state": "paid",
+      "changed": true,
+      "access": true,
+      "revoke": false
+    }
+  }
+}

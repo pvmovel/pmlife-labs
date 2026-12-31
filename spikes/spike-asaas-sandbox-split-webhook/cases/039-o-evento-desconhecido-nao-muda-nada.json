@@ -1,0 +1,14 @@
+{
+  "description": "O evento desconhecido não muda nada.",
+  "action": "transition",
+  "current": "pending",
+  "event": "PAYMENT_BANK_SLIP_VIEWED",
+  "expect": {
+    "result": {
+      "state": "pending",
+      "changed": false,
+      "access": false,
+      "revoke": false
+    }
+  }
+}

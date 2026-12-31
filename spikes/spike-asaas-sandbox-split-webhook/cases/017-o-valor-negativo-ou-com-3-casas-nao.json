@@ -1,0 +1,8 @@
+{
+  "description": "O valor negativo ou com 3 casas não é um valor.",
+  "action": "centsFromApi",
+  "value": "-1.234",
+  "expect": {
+    "cents": null
+  }
+}

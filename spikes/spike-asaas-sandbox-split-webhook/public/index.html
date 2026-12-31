@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Venda avulsa com o Asaas sandbox: o split e o webhook · PMLife Labs</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --text:#1b1c1f; --muted:#5d6068; --line:#e3e3de; --accent:#1c7ed6; --ok:#2b8a3e; --warn:#b35c00; --no:#c2255c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1014; --card:#17191e; --text:#ecedf0; --muted:#9da1ab; --line:#2a2d35; --accent:#4dabf7; --ok:#69db7c; --warn:#ffa94d; --no:#f783ac; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 0 0 8px; } h3 { font-size: 1rem; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; min-width: 0; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, a.button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.danger { border-color: var(--no); color: var(--no); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .price { font-size: 1.3rem; font-weight: 700; } .strike { text-decoration: line-through; color: var(--muted); margin-right: 6px; }
+    .badge { display: inline-block; font-size: .78rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-right: 4px; color: var(--muted); }
+    .ok { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; } .no { color: var(--no); font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .status { min-height: 1.5em; font-size: .92rem; } .status.err { color: var(--no); }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 12px; font-size: .9rem; } dt { color: var(--muted); } dd { margin: 0; }
+    ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: .92rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Venda avulsa com o Asaas sandbox: o split e o webhook</h1>
+  <p>A Escola Aurora (fictícia) vende dois cursos. A compra vira uma cobrança no <strong>sandbox do Asaas</strong> (sem dinheiro de verdade), emitida pela conta da escola, com 10% do valor líquido indo para a carteira do PMLife pelo split. No sandbox, a conta principal faz o papel da escola e uma subconta faz o do PMLife, porque o Asaas só libera o split de uma subconta depois de analisar os documentos dela. O cartão, o Pix e o boleto são pagos na fatura do Asaas: o PMLife nunca vê o cartão. O webhook do Asaas libera a matrícula quando o pagamento confirma e tira o acesso no estorno. Tudo funciona só pelo teclado.</p>
+  <p id="mode" class="status" role="status"></p>
+
+  <section class="card" aria-labelledby="howTitle">
+    <h2 id="howTitle">Como experimentar</h2>
+    <ol>
+      <li>Escolha um curso e quem compra: o adulto paga com o CPF dele; para o aluno menor, quem paga é o responsável (o CPF do menor nunca é pedido).</li>
+      <li>Abra a fatura do sandbox numa aba nova, se quiser ver o Pix, o boleto e o cartão de teste do Asaas.</li>
+      <li>Use "Simular o pagamento": o Asaas confirma a cobrança e manda o webhook, e a matrícula aparece liberada aqui em alguns segundos.</li>
+      <li>Use "Estornar" para ver o acesso sair. "Conferir no Asaas" lê a cobrança direto, para quando o webhook demora.</li>
+    </ol>
+    <p>Os compradores são fictícios e sorteados para esta sessão: ninguém digita um CPF de verdade. A demo aceita até 3 compras por sessão.</p>
+  </section>
+
+  <section class="card" aria-labelledby="shopTitle">
+    <h2 id="shopTitle">A loja da Escola Aurora</h2>
+    <dl id="buyers"></dl>
+    <div class="grid" id="offers"></div>
+    <p class="status" id="status" role="status" aria-live="polite" tabindex="-1"></p>
+  </section>
+
+  <section class="card" aria-labelledby="buysTitle">
+    <h2 id="buysTitle">As compras desta sessão</h2>
+    <p id="left"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Curso</th><th scope="col">Quem paga</th><th scope="col">Situação</th><th scope="col">O split</th><th scope="col">Ações</th></tr></thead>
+        <tbody id="purchases"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STATE = { pending: ['Esperando o pagamento', 'warn'], overdue: ['Vencida', 'no'], paid: ['Paga: matrícula liberada', 'ok'], refunding: ['Estorno em andamento: sem acesso', 'warn'], refunded: ['Estornada: sem acesso', 'no'], chargeback: ['Chargeback: sem acesso, certificado revogado', 'no'], cancelled: ['Cancelada', 'no'] };
+  const ERRORS = { ASAAS_UNAVAILABLE: 'O sandbox do Asaas não está configurado neste servidor.', SESSION_LIMIT: 'Esta sessão já fez 3 compras (o limite da demo).', DAILY_LIMIT: 'A demo chegou ao limite de compras de hoje. Volte amanhã.', NOT_PAID: 'Só a compra paga pode ser estornada.', GATEWAY_ERROR: 'O Asaas recusou o pedido', PURCHASE_NOT_FOUND: 'Compra não encontrada nesta sessão.', SERVER_ERROR: 'Erro no servidor da demo.' };
+  let busy = false;
+  let poll = null;
+
+  function text(tag, value, cls) { const el = document.createElement(tag); el.textContent = value; if (cls) el.className = cls; return el; }
+  function button(label, onClick, cls, key) { const b = text('button', label, cls); b.type = 'button'; b.dataset.key = key; b.addEventListener('click', onClick); return b; }
+  function say(msg, err) { $('status').textContent = msg; $('status').className = 'status' + (err ? ' err' : ''); }
+
+  async function call(body) {
+    if (busy) return null;
+    busy = true;
+    try {
+      const res = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+      const json = await res.json();
+      if (!res.ok) {
+        const code = json.error?.code ?? 'SERVER_ERROR';
+        if (code === 'GATEWAY_ERROR' && json.error?.gateway === 'invalid_object' && body?.action === 'refund') { say('O sandbox confirmou este pagamento sem Pix, e o Asaas só estorna pela API o que foi pago com Pix ou cartão.', true); return null; }
+        say((ERRORS[code] ?? code) + (json.error?.gateway ? ` (${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
+        if (code === 'ASAAS_UNAVAILABLE') $('mode').textContent = ERRORS.ASAAS_UNAVAILABLE;
+        return null;
+      }
+      render(json.state);
+      return json;
+    } catch { say('Sem conexão com o servidor da demo.', true); return null; } finally { busy = false; }
+  }
+
+  /** Redesenha e devolve o foco ao mesmo botão (pela chave), para quem usa só o teclado não voltar ao topo. */
+  function render(s) {
+    const focused = document.activeElement?.dataset?.key ?? null;
+    draw(s);
+    if (focused) (document.querySelector(`[data-key="${CSS.escape(focused)}"]`) ?? $('status')).focus();
+  }
+
+  function draw(s) {
+    $('mode').textContent = s.mode === 'sandbox' ? `Conectado ao sandbox do Asaas. A carteira do PMLife ${s.institutionReady ? 'já existe' : 'nasce na primeira compra, como subconta'}; o PMLife recebe ${s.revsharePercent}% do líquido.` : 'Modo de teste (gateway falso, sem rede).';
+    const buyers = $('buyers'); buyers.replaceChildren();
+    buyers.append(text('dt', 'Adulto'), text('dd', `${s.profiles.adult.name}, CPF ${s.profiles.adult.cpf}`));
+    buyers.append(text('dt', 'Menor'), text('dd', `${s.profiles.minor.name}; paga o responsável, ${s.profiles.minor.guardian.name}, CPF ${s.profiles.minor.guardian.cpf}`));
+    const offers = $('offers'); offers.replaceChildren();
+    for (const o of s.offers) {
+      const card = document.createElement('article'); card.className = 'card'; card.setAttribute('aria-label', o.title);
+      card.append(text('h3', o.title));
+      const price = document.createElement('p');
+      if (o.discount > 0) price.append(text('span', o.full, 'strike'));
+      price.append(text('span', o.current, 'price'));
+      card.append(price);
+      const tags = document.createElement('p');
+      if (o.discount > 0) tags.append(text('span', `${o.discount}% de desconto`, 'badge'));
+      if (o.atFloor) tags.append(text('span', 'no piso: não desce mais', 'badge'));
+      tags.append(text('span', o.access === null ? 'acesso vitalício' : `acesso por ${o.access} dias`, 'badge'));
+      card.append(tags, text('p', `Estimativa do split: ${o.pmlife} para o PMLife, ${o.institution} para a escola (antes da tarifa do Asaas).`));
+      const row = document.createElement('div'); row.className = 'row';
+      row.append(button('Comprar como adulto', () => buy(o.id, 'adult'), 'primary', `buy:${o.id}:adult`), button('Comprar para o menor', () => buy(o.id, 'minor'), '', `buy:${o.id}:minor`));
+      card.append(row); offers.append(card);
+    }
+    $('left').textContent = `Compras que ainda cabem nesta sessão: ${s.limits.left} de ${s.limits.session}`;
+    const body = $('purchases'); body.replaceChildren();
+    if (s.purchases.length === 0) { const tr = document.createElement('tr'); const td = text('td', 'Nenhuma compra ainda.'); td.colSpan = 5; tr.append(td); body.append(tr); }
+    for (const p of s.purchases) {
+      const tr = document.createElement('tr');
+      tr.append(text('td', `${p.offer} (${p.amount})`));
+      tr.append(text('td', `${p.buyer} (${p.payer === 'guardian' ? 'o responsável' : 'o aluno'}), CPF ${p.cpf}`));
+      const [label, cls] = STATE[p.state] ?? [p.state, ''];
+      const st = text('td', label, cls);
+      if (p.access && p.until) st.append(text('div', `acesso até ${p.until} UTC`));
+      tr.append(st);
+      tr.append(text('td', p.pmlife ? `${p.pmlife} para o PMLife, do líquido ${p.net}` : 'calculado quando o pagamento confirma'));
+      const actions = document.createElement('td'); const row = document.createElement('div'); row.className = 'row';
+      if (p.invoiceUrl) { const a = text('a', 'Abrir a fatura do sandbox', 'button'); a.href = p.invoiceUrl; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); }
+      if (p.state === 'pending') row.append(button('Simular o pagamento', () => act('simulate', p.id, 'Pagamento simulado. Esperando o webhook do Asaas…'), 'primary', `sync:${p.id}`));
+      if (p.state === 'paid') row.append(button('Estornar', () => act('refund', p.id, 'Estorno pedido. Esperando o webhook do Asaas…'), 'danger', `refund:${p.id}`));
+      row.append(button('Conferir no Asaas', () => act('sync', p.id, 'Cobrança conferida no Asaas.'), '', `sync:${p.id}`));
+      actions.append(row); tr.append(actions); body.append(tr);
+    }
+  }
+
+  async function buy(offer, profile) {
+    say('Criando a cobrança no Asaas…');
+    const r = await call({ action: 'buy', offer, profile });
+    if (r) { say(r.data.institution === 'created' ? 'A carteira do PMLife foi criada no Asaas, e a cobrança da escola também. Abra a fatura ou simule o pagamento.' : 'Cobrança criada no Asaas. Abra a fatura ou simule o pagamento.'); }
+  }
+
+  async function act(action, purchase, done) {
+    const r = await call({ action, purchase });
+    if (!r) return;
+    say(done);
+    if (action !== 'sync') watch();
+  }
+
+  /** Lê de novo a cada 3 s, por até 45 s: a mudança chega pelo webhook. */
+  function watch() {
+    clearInterval(poll);
+    let n = 0;
+    poll = setInterval(async () => { n += 1; if (n > 15) { clearInterval(poll); say('O webhook ainda não chegou. Use "Conferir no Asaas".'); return; } await call(null); }, 3000);
+  }
+
+  call(null);
+</script>
+</body>
+</html>

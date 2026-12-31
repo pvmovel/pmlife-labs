@@ -1,0 +1,30 @@
+{
+  "title": "Venda avulsa com o Asaas sandbox: a oferta, o split para a plataforma e o webhook que libera a matrícula",
+  "summary": "A instituição vende um curso pela conta dela no Asaas, e a parte da plataforma sai sozinha pelo split para a carteira dela. O comprador paga com Pix, boleto ou cartão na fatura do Asaas, então a plataforma nunca vê o cartão. O webhook do Asaas, com o token conferido e o id do evento gravado antes do efeito, libera a matrícula no pagamento e a tira no estorno e no chargeback. A demo fala com o sandbox de verdade, sem dinheiro real.",
+  "problem": "Para vender cursos, cada instituição precisa receber na própria conta, a plataforma precisa da parte dela sem tocar no dinheiro da venda (e sem custo fixo), e a matrícula só pode ser liberada quando o pagamento confirmar. O aviso do gateway chega por webhook: pode chegar repetido, fora de ordem ou de quem não é o gateway. Tudo numa hospedagem compartilhada (PHP 8.2 e MySQL 5.7), sem fila nem servidor próprio, e sem o PCI do cartão.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 44 casos: a oferta em centavos com o piso, o split em pontos-base, o comprador (o responsável paga pelo menor, sem o CPF do menor) e a máquina de estados do pagamento. O webhook recusa o token errado (401), não aplica o evento repetido (o id é a chave primária, também em duas conexões ao mesmo tempo) e não volta a compra atrás com o evento atrasado. No sandbox do Asaas: a subconta criada pela API, a cobrança com o split, a confirmação, o valor líquido e o estorno. Achado: o Asaas só libera o split de uma subconta depois de analisar os documentos dela, então no sandbox a conta principal faz o papel da escola. A chave da escola fica cifrada (sodium) e o CPF só mascarado.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "TypeScript",
+    "Asaas",
+    "Webhook",
+    "Idempotência",
+    "sodium",
+    "LGPD",
+    "Acessibilidade",
+    "Custo zero"
+  ],
+  "roadmap": "US89",
+  "date": "2026-12-30",
+  "demos": [
+    {
+      "path": "public/",
+      "label": "Abrir a loja",
+      "note": "A Escola Aurora (fictícia) vende dois cursos, um deles em promoção no piso. Compre como o adulto ou para o menor (quem paga é o responsável), abra a fatura do sandbox para ver o Pix, o boleto e o cartão de teste, e use \"Simular o pagamento\": o webhook do Asaas libera a matrícula em alguns segundos, e o split mostra a parte da plataforma. Depois, estorne para ver o acesso sair. Os compradores são fictícios, sem dinheiro real, até 3 compras por sessão, e tudo funciona só pelo teclado."
+    }
+  ],
+  "run": "node --no-warnings --test src/sales.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                         # as mesmas regras em PHP, o gateway falso, a demo e o webhook\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name sales-mysql -e MYSQL_ROOT_PASSWORD=rootpw -p 127.0.0.1:13306:3306 mysql:5.7\nexport SALES_MYSQL_TARGETS=127.0.0.1:13306 SPIKE_MYSQL_ROOT_PASS=rootpw\n# o ciclo de verdade no sandbox: a chave de uma conta sandbox de empresa (CNPJ) do Asaas\nread -rs ASAAS_SANDBOX_API_KEY && export ASAAS_SANDBOX_API_KEY\nyarn verify\ndocker stop sales-mysql",
+  "dependsOn": []
+}

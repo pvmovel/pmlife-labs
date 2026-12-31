@@ -1,0 +1,13 @@
+{
+  "description": "O aluno adulto com o CPF errado é recusado.",
+  "action": "buyer",
+  "input": {
+    "name": "Ana Lima",
+    "cpf": "529.982.247-24",
+    "minor": false
+  },
+  "expect": {
+    "problem": "CPF_INVALID",
+    "buyer": null
+  }
+}

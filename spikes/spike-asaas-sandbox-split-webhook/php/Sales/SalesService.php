@@ -30,10 +30,53 @@ final class SalesService
         }
     }
 
-    /** O token que o Asaas manda no cabeçalho asaas-access-token: sai da chave do PMLife, sem segredo novo (64 caracteres). */
+    /**
+     * O token que o Asaas manda no cabeçalho asaas-access-token: sai da chave do PMLife, sem segredo novo. Desde
+     * março de 2026, o Asaas recusa o token com sequência numérica (123, 987) ou 4 caracteres iguais seguidos; o HMAC
+     * em hexadecimal tem isso com frequência. Então o token é o HMAC em letras e números (base64 sem os sinais), e um
+     * contador troca o HMAC até sair um que passe nas regras. É determinístico: o webhook.php refaz o mesmo token.
+     */
     public static function webhookToken(string $pmlifeKey): string
     {
-        return hash_hmac('sha256', self::TOKEN_CONTEXT, $pmlifeKey);
+        for ($i = 0; ; $i++) {
+            $raw = hash_hmac('sha256', self::TOKEN_CONTEXT . ':' . $i, $pmlifeKey, true) . hash_hmac('sha256', self::TOKEN_CONTEXT . ':' . $i . ':b', $pmlifeKey, true);
+            $token = substr((string) preg_replace('/[^A-Za-z0-9]/', '', base64_encode($raw)), 0, 64);
+            if (strlen($token) === 64 && self::tokenIsStrong($token)) {
+                return $token;
+            }
+        }
+    }
+
+    /** O cadastro do webhook no Asaas (o verify cadastra um igual, desligado, para provar que o Asaas aceita). @return array<string, mixed> */
+    public function webhookConfig(string $url, string $email, bool $enabled = true): array
+    {
+        return [
+            'name' => 'PMLife Labs (US89)',
+            'url' => $url,
+            'email' => $email,
+            'sendType' => 'SEQUENTIALLY',
+            'interrupted' => false,
+            'enabled' => $enabled,
+            'apiVersion' => 3,
+            'authToken' => self::webhookToken($this->pmlifeKey),
+            'events' => SalesRules::WEBHOOK_EVENTS,
+        ];
+    }
+
+    /** As regras do Asaas para o token: sem 3 dígitos em sequência (subindo ou descendo) e sem 4 caracteres iguais seguidos. */
+    public static function tokenIsStrong(string $token): bool
+    {
+        $n = strlen($token);
+        for ($k = 0; $k + 2 < $n; $k++) {
+            [$a, $b, $c] = [$token[$k], $token[$k + 1], $token[$k + 2]];
+            if (ctype_digit($a . $b . $c) && (((int) $b - (int) $a) === ((int) $c - (int) $b)) && abs((int) $b - (int) $a) === 1) {
+                return false;
+            }
+            if ($k + 3 < $n && strtolower(str_repeat($a, 4)) === strtolower(substr($token, $k, 4))) {
+                return false;
+            }
+        }
+        return $n >= 32 && $n <= 255;
     }
 
     /**
@@ -55,17 +98,7 @@ final class SalesService
             if ($known !== null) {
                 return ['created' => false, 'walletId' => $known['wallet_id'], 'pmlifeWalletId' => $known['pmlife_wallet_id']];
             }
-            $webhook = $webhookUrl === null ? null : [
-                'name' => 'PMLife Labs (US89)',
-                'url' => $webhookUrl,
-                'email' => $account['email'],
-                'sendType' => 'SEQUENTIALLY',
-                'interrupted' => false,
-                'enabled' => true,
-                'apiVersion' => 3,
-                'authToken' => self::webhookToken($this->pmlifeKey),
-                'events' => array_keys(SalesRules::EVENT_STATE),
-            ];
+            $webhook = $webhookUrl === null ? null : $this->webhookConfig($webhookUrl, (string) $account['email']);
             if ($this->sandboxRoles) {
                 $key = $this->pmlifeKey;
                 $platform = self::step('a lista de subcontas', fn () => $this->gateway->existingAccount($key))

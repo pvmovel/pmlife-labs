@@ -61,6 +61,19 @@ final class AsaasGateway implements PaymentGateway
         $this->call($apiKey, 'POST', '/v3/webhooks', $webhook);
     }
 
+    /** Só para o verify: apaga o webhook da URL (o de teste, desligado). @return bool se havia um */
+    public function removeWebhook(string $apiKey, string $url): bool
+    {
+        $list = $this->call($apiKey, 'GET', '/v3/webhooks?limit=100');
+        foreach (is_array($list['data'] ?? null) ? $list['data'] : [] as $w) {
+            if (($w['url'] ?? null) === $url && is_string($w['id'] ?? null)) {
+                $this->call($apiKey, 'DELETE', '/v3/webhooks/' . rawurlencode($w['id']));
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function createCustomer(string $apiKey, string $name, string $cpf): string
     {
         $r = $this->call($apiKey, 'POST', '/v3/customers', ['name' => $name, 'cpfCnpj' => $cpf, 'notificationDisabled' => true]);

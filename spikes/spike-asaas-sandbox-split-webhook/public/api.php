@@ -98,8 +98,10 @@ try {
     sales_json(200, ['data' => $data, 'state' => Demo::view($app, $session, $_SESSION['profiles'], $now)]);
 } catch (GatewayError $e) {
     // A resposta do gateway: o código e o status dele (nunca a chave nem o pedido), para a tela explicar.
+    // 424, e não 502: o Cloudflare na frente do domínio troca a resposta 502 (e a 504) pela página dele, e a tela
+    // perderia o motivo. O detalhe é o nome da chamada e a descrição do Asaas, sem a chave nem um id.
     error_log('[spike-asaas] gateway: ' . $e->getMessage());
-    $fail(502, 'GATEWAY_ERROR', ['gateway' => $e->errorCode, 'httpStatus' => $e->httpStatus]);
+    $fail(424, 'GATEWAY_ERROR', ['gateway' => $e->errorCode, 'httpStatus' => $e->httpStatus, 'detail' => mb_substr($e->description, 0, 240)]);
 } catch (Throwable $e) {
     error_log('[spike-asaas] ' . get_class($e) . ': ' . $e->getMessage());
     $fail(500, 'SERVER_ERROR');

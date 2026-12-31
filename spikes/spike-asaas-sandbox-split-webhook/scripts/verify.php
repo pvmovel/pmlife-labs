@@ -90,6 +90,19 @@ try {
     check($e->getMessage() === 'CIPHER_INVALID', 'outra chave mestra não decifra');
 }
 
+echo "\n== O token do webhook (as regras do Asaas desde março de 2026) ==\n";
+check(!SalesService::tokenIsStrong(str_repeat('ab', 10) . 'x123' . str_repeat('cd', 10)) && !SalesService::tokenIsStrong(str_repeat('ab', 10) . 'x987' . str_repeat('cd', 10)) && !SalesService::tokenIsStrong(str_repeat('ab', 10) . 'xAaaA' . str_repeat('cd', 10)) && !SalesService::tokenIsStrong('curto1') && SalesService::tokenIsStrong(str_repeat('ab', 10) . 'x135' . str_repeat('cd', 10)), 'as regras recusam a sequência numérica (123, 987), os 4 caracteres iguais seguidos e o token curto; 135 passa');
+$tokensOk = true;
+for ($i = 0; $i < 300; $i++) {
+    $k = bin2hex(random_bytes(20));
+    $t = SalesService::webhookToken($k);
+    $tokensOk = $tokensOk && strlen($t) === 64 && ctype_alnum($t) && SalesService::tokenIsStrong($t) && $t === SalesService::webhookToken($k) && !str_contains($t, $k);
+}
+check($tokensOk, 'o token de 300 chaves sorteadas passa nas regras, só com letras e números, e sai igual a cada vez (o webhook.php refaz o mesmo)');
+check(array_diff(R::WEBHOOK_EVENTS, array_keys(R::EVENT_STATE)) === [] && !in_array('PAYMENT_RECEIVED_IN_CASH', R::WEBHOOK_EVENTS, true) && count(R::WEBHOOK_EVENTS) === count(R::EVENT_STATE) - 1, 'o webhook assina todo evento que muda a compra, menos o PAYMENT_RECEIVED_IN_CASH (o Asaas recusa esse nome no cadastro)');
+$apiSource = (string) file_get_contents(dirname(__DIR__) . '/public/api.php');
+check(preg_match('/\$fail\(50[24]\b/', $apiSource) === 0, 'a API nunca responde 502 nem 504 (o Cloudflare troca essas respostas pela página dele, e a tela perderia o motivo)');
+
 /**
  * O roteiro da venda com o FakeGateway, numa store. Os eventos saem do falso no formato do webhook do Asaas e entram
  * pelo SalesService::webhook, como o webhook.php faria.
@@ -317,6 +330,13 @@ if (!is_string($sandboxKey) || $sandboxKey === '') {
         $step = 'a subconta da escola';
         $inst = $service->ensureInstitution(Demo::AURORA, Demo::institutionAccount(), null);
         check($inst['created'] && $inst['walletId'] === $pmlifeWallet && $inst['pmlifeWalletId'] !== $pmlifeWallet, 'os papéis do sandbox: a conta principal emite como a escola, e a subconta (a que já existe, ou uma nova) recebe o split como a plataforma (sem webhook: o CI não tem URL pública)');
+        $step = 'o cadastro do webhook';
+        // O CI não tem URL pública: o webhook de teste vai desligado para um endereço de exemplo (example.com, reservado), e sai em seguida.
+        // Prova que o Asaas aceita o cadastro da demo (o token, os eventos, o e-mail), que no ar roda na 1ª compra.
+        $testUrl = 'https://example.com/pmlife-labs-ci/webhook.php';
+        $gateway->removeWebhook($sandboxKey, $testUrl);
+        $gateway->ensureWebhook($sandboxKey, $service->webhookConfig($testUrl, 'pmlife-labs-ci@example.com', false));
+        check($gateway->removeWebhook($sandboxKey, $testUrl), 'o Asaas aceita o cadastro do webhook da demo (o token pelas regras novas e os eventos), e o de teste é apagado');
         $step = 'a compra';
         $session = bin2hex(random_bytes(16));
         $r = $service->buy(Demo::AURORA, 'git-basico', ['name' => 'Ana Lima', 'cpf' => Demo::randomCpf(), 'minor' => false], $session, Demo::now());

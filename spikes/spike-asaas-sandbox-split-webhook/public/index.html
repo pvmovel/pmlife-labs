@@ -82,18 +82,22 @@
     if (busy) return null;
     busy = true;
     try {
-      const res = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
-      const json = await res.json();
+      let res;
+      try {
+        res = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+      } catch { say('Sem conexão com o servidor da demo.', true); return null; }
+      const json = await res.json().catch(() => null);
+      if (json === null) { say(`O servidor da demo respondeu sem os dados (HTTP ${res.status}). Tente de novo em instantes.`, true); return null; }
       if (!res.ok) {
         const code = json.error?.code ?? 'SERVER_ERROR';
         if (code === 'GATEWAY_ERROR' && json.error?.gateway === 'invalid_object' && body?.action === 'refund') { say('O sandbox confirmou este pagamento sem Pix, e o Asaas só estorna pela API o que foi pago com Pix ou cartão.', true); return null; }
-        say((ERRORS[code] ?? code) + (json.error?.gateway ? ` (${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
+        say((ERRORS[code] ?? code) + (json.error?.gateway ? ` (${json.error.detail ? json.error.detail + '; ' : ''}${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
         if (code === 'ASAAS_UNAVAILABLE') $('mode').textContent = ERRORS.ASAAS_UNAVAILABLE;
         return null;
       }
       render(json.state);
       return json;
-    } catch { say('Sem conexão com o servidor da demo.', true); return null; } finally { busy = false; }
+    } catch { say('Erro inesperado na tela da demo.', true); return null; } finally { busy = false; }
   }
 
   /** Redesenha e devolve o foco ao mesmo botão (pela chave), para quem usa só o teclado não voltar ao topo. */

@@ -27,6 +27,7 @@
   ],
   "run": "node --no-warnings --test src/revshare.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                            # as mesmas regras em PHP, o gateway falso e a API da demo\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name revshare-mysql -e MYSQL_ROOT_PASSWORD=rootpw -p 127.0.0.1:13306:3306 mysql:5.7\nexport REVSHARE_MYSQL_TARGETS=127.0.0.1:13306 SPIKE_MYSQL_ROOT_PASS=rootpw\n# as cobranças de verdade no sandbox: a chave de uma conta sandbox de empresa (CNPJ) do Asaas\nread -rs ASAAS_SANDBOX_API_KEY && export ASAAS_SANDBOX_API_KEY\nyarn verify\ndocker stop revshare-mysql",
   "dependsOn": [
-    "spikes/spike-asaas-sandbox-split-webhook"
+    "spikes/spike-asaas-sandbox-split-webhook",
+    "spikes/spike-asaas-subscriptions"
   ]
 }

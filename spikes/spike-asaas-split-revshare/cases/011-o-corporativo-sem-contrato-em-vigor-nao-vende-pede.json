@@ -1,0 +1,14 @@
+{
+  "description": "O Corporativo sem contrato em vigor não vende: pede o contrato sob medida.",
+  "action": "terms",
+  "institution": {
+    "plan": "corporate",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": "CONTRACT_REQUIRED",
+    "terms": null
+  }
+}

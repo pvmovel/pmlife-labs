@@ -1,0 +1,20 @@
+{
+  "description": "O Corporativo com o contrato vencido deixa de vender.",
+  "action": "terms",
+  "institution": {
+    "plan": "corporate",
+    "contract": {
+      "monthlyFeeCents": 500000,
+      "revshareBp": 200,
+      "mauQuota": null,
+      "start": "2026-01-01",
+      "end": "2026-12-31"
+    }
+  },
+  "today": "2027-01-01",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": "CONTRACT_REQUIRED",
+    "terms": null
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Com revshare, a parte do PMLife nunca é zero: 0,01% de R$ 5,00 vira o piso de R$ 0,01.",
+  "action": "split",
+  "cents": 500,
+  "bp": 1,
+  "expect": {
+    "split": {
+      "pmlifeCents": 1,
+      "institutionCents": 499
+    }
+  }
+}

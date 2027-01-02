@@ -1,0 +1,13 @@
+{
+  "name": "spike-asaas-split-revshare",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Spike: os planos B2B (US103) com o Asaas sandbox: o revshare regressivo por faixas do faturamento do mês anterior, enviado pelo split em cada cobrança, a cota de alunos ativos no mês com o alerta em 80% e a trava só das matrículas novas depois de uma folga de 10%, o contrato sob medida do master com a auditoria e a fatura de referência",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node --no-warnings --test src/revshare.test.ts && php scripts/verify.php"
+  }
+}

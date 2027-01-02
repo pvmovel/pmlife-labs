@@ -1,0 +1,17 @@
+{
+  "description": "O Corporativo sem contrato não tem fatura.",
+  "action": "invoice",
+  "institution": {
+    "plan": "corporate",
+    "contract": null
+  },
+  "today": "2027-02-10",
+  "previousRevenueCents": 0,
+  "salesCents": [
+    10000
+  ],
+  "expect": {
+    "problem": "CONTRACT_REQUIRED",
+    "invoice": null
+  }
+}

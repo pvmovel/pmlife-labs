@@ -1,0 +1,23 @@
+{
+  "description": "A fatura do Free: sem mensalidade, 15% de cada venda (R$ 15,00 + R$ 8,98).",
+  "action": "invoice",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-31",
+  "previousRevenueCents": 0,
+  "salesCents": [
+    10000,
+    5990
+  ],
+  "expect": {
+    "problem": null,
+    "invoice": {
+      "feeCents": 0,
+      "revshareCents": 2398,
+      "totalCents": 2398,
+      "sales": 2
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "description": "A fatura do Pro: só a mensalidade de referência, sem revshare.",
+  "action": "invoice",
+  "institution": {
+    "plan": "pro",
+    "contract": null
+  },
+  "today": "2027-02-10",
+  "previousRevenueCents": 0,
+  "salesCents": [
+    10000,
+    20000,
+    30000
+  ],
+  "expect": {
+    "problem": null,
+    "invoice": {
+      "feeCents": 89900,
+      "revshareCents": 0,
+      "totalCents": 89900,
+      "sales": 3
+    }
+  }
+}

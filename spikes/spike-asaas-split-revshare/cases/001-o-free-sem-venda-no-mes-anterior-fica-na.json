@@ -1,0 +1,21 @@
+{
+  "description": "O Free sem venda no mês anterior fica na 1ª faixa: 15%.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-15",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1500,
+      "tier": 0,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

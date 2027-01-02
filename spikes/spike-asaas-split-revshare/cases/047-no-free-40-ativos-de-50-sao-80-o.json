@@ -1,0 +1,13 @@
+{
+  "description": "No Free, 40 ativos de 50 são 80%: o alerta.",
+  "action": "quota",
+  "mau": 40,
+  "mauQuota": 50,
+  "expect": {
+    "quota": {
+      "state": "alert",
+      "percent": 80,
+      "limit": 55
+    }
+  }
+}

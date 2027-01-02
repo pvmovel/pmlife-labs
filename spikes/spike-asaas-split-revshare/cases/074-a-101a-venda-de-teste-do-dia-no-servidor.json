@@ -1,0 +1,9 @@
+{
+  "description": "A 101ª venda de teste do dia no servidor passa do limite.",
+  "action": "limit",
+  "inSession": 0,
+  "today": 100,
+  "expect": {
+    "problem": "DAILY_LIMIT"
+  }
+}

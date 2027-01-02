@@ -1,0 +1,14 @@
+{
+  "description": "O fim no mesmo dia do início é aceito (um contrato de um dia).",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 1000,
+    "mauQuota": null,
+    "start": "2027-06-01",
+    "end": "2027-06-01"
+  },
+  "expect": {
+    "problem": null
+  }
+}

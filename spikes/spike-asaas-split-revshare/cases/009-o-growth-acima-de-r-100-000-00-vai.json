@@ -1,0 +1,21 @@
+{
+  "description": "O Growth acima de R$ 100.000,00 vai a 5%.",
+  "action": "terms",
+  "institution": {
+    "plan": "growth",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 10000001,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "growth",
+      "bp": 500,
+      "tier": 2,
+      "monthlyFeeCents": 29900,
+      "mauQuota": 500
+    }
+  }
+}

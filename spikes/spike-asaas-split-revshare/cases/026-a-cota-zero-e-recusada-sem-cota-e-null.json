@@ -1,0 +1,14 @@
+{
+  "description": "A cota zero é recusada (sem cota é null).",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 1000,
+    "mauQuota": 0,
+    "start": "2027-01-01",
+    "end": null
+  },
+  "expect": {
+    "problem": "QUOTA_INVALID"
+  }
+}

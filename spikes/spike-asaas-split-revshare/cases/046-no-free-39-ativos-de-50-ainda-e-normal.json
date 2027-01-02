@@ -1,0 +1,13 @@
+{
+  "description": "No Free, 39 ativos de 50 ainda é normal (78%).",
+  "action": "quota",
+  "mau": 39,
+  "mauQuota": 50,
+  "expect": {
+    "quota": {
+      "state": "ok",
+      "percent": 78,
+      "limit": 55
+    }
+  }
+}

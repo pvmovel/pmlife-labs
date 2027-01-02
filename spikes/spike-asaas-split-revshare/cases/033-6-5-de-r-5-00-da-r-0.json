@@ -1,0 +1,12 @@
+{
+  "description": "6,5% de R$ 5,00 dá R$ 0,325: o PMLife fica com R$ 0,32.",
+  "action": "split",
+  "cents": 500,
+  "bp": 650,
+  "expect": {
+    "split": {
+      "pmlifeCents": 32,
+      "institutionCents": 468
+    }
+  }
+}

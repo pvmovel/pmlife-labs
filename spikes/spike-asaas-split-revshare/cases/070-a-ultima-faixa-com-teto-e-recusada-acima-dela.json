@@ -1,0 +1,71 @@
+{
+  "description": "A última faixa com teto é recusada: acima dela, nenhuma faixa valeria.",
+  "action": "catalog",
+  "catalog": {
+    "version": 1,
+    "currency": "BRL",
+    "note": "Valores de referência (US96 e US103): as faixas ficam dentro dos percentuais do plans.json do PMLife. Sem cobrança da mensalidade nesta fase: a fatura é só de referência.",
+    "plans": {
+      "free": {
+        "monthlyFeeCents": 0,
+        "mauQuota": 50,
+        "tiers": [
+          {
+            "upToCents": 500000,
+            "bp": 1500
+          },
+          {
+            "upToCents": 2000000,
+            "bp": 1350
+          },
+          {
+            "upToCents": null,
+            "bp": 1200
+          }
+        ]
+      },
+      "growth": {
+        "monthlyFeeCents": 29900,
+        "mauQuota": 500,
+        "tiers": [
+          {
+            "upToCents": 2000000,
+            "bp": 800
+          },
+          {
+            "upToCents": 10000000,
+            "bp": 650
+          },
+          {
+            "upToCents": 50000000,
+            "bp": 500
+          }
+        ]
+      },
+      "pro": {
+        "monthlyFeeCents": 89900,
+        "mauQuota": 5000,
+        "tiers": [
+          {
+            "upToCents": null,
+            "bp": 0
+          }
+        ]
+      },
+      "corporate": {
+        "custom": true
+      }
+    },
+    "legacyContract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 1000,
+      "mauQuota": null,
+      "start": "2026-12-31",
+      "end": null,
+      "reason": "Instituição de antes dos planos: o revshare de 10% e sem cota, como na venda da US89, até o master trocar."
+    }
+  },
+  "expect": {
+    "problem": "TIER_CEILING_INVALID"
+  }
+}

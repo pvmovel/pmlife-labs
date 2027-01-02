@@ -1,0 +1,21 @@
+{
+  "description": "O Growth com R$ 100.000,00 exatos fica na 2ª faixa: 6,5%.",
+  "action": "terms",
+  "institution": {
+    "plan": "growth",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 10000000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "growth",
+      "bp": 650,
+      "tier": 1,
+      "monthlyFeeCents": 29900,
+      "mauQuota": 500
+    }
+  }
+}

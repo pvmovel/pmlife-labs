@@ -1,0 +1,21 @@
+{
+  "description": "O Free acima de R$ 20.000,00 cai para 12%, a última faixa, sem teto.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-15",
+  "previousRevenueCents": 2000001,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1200,
+      "tier": 2,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

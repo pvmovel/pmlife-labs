@@ -1,0 +1,8 @@
+{
+  "description": "Na tela, 13,5% aparece sem o zero à direita.",
+  "action": "formatPercent",
+  "bp": 1350,
+  "expect": {
+    "text": "13,5%"
+  }
+}

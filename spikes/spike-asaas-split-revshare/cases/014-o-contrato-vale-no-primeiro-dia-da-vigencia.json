@@ -1,0 +1,27 @@
+{
+  "description": "O contrato vale no primeiro dia da vigência.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 700,
+      "mauQuota": null,
+      "start": "2027-02-01",
+      "end": null
+    }
+  },
+  "today": "2027-02-01",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "contract",
+      "plan": "free",
+      "bp": 700,
+      "tier": null,
+      "monthlyFeeCents": 0,
+      "mauQuota": null
+    }
+  }
+}

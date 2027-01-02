@@ -1,0 +1,27 @@
+{
+  "description": "No dia seguinte ao fim, o contrato vencido volta ao plano, com a faixa do mês anterior.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 700,
+      "mauQuota": null,
+      "start": "2027-01-01",
+      "end": "2027-02-28"
+    }
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 800000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1350,
+      "tier": 1,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

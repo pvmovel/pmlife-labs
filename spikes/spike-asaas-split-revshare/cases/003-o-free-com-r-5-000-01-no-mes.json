@@ -1,0 +1,21 @@
+{
+  "description": "O Free com R$ 5.000,01 no mês anterior passa para a 2ª faixa: 13,5%.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-15",
+  "previousRevenueCents": 500001,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1350,
+      "tier": 1,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

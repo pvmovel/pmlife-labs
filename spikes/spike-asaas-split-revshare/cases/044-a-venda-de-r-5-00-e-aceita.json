@@ -1,0 +1,8 @@
+{
+  "description": "A venda de R$ 5,00 é aceita.",
+  "action": "sale",
+  "cents": 500,
+  "expect": {
+    "problem": null
+  }
+}

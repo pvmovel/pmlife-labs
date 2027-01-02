@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <title>Planos B2B, revshare por faixas e cota de alunos ativos · PMLife Labs</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --text:#1b1c1f; --muted:#5d6068; --line:#e3e3de; --accent:#1c7ed6; --ok:#2b8a3e; --warn:#b35c00; --no:#c2255c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0f1014; --card:#17191e; --text:#ecedf0; --muted:#9da1ab; --line:#2a2d35; --accent:#4dabf7; --ok:#69db7c; --warn:#ffa94d; --no:#f783ac; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 0 0 8px; } h3 { font-size: 1rem; margin: 0 0 6px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 16px; min-width: 0; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; } button.danger { border-color: var(--no); color: var(--no); }
+    button[aria-pressed="true"] { outline: 2px solid var(--accent); font-weight: 700; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    input { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 10em; }
+    label { display: inline-flex; flex-direction: column; gap: 2px; font-size: .9rem; color: var(--muted); }
+    .ok { color: var(--ok); font-weight: 600; } .warn { color: var(--warn); font-weight: 600; } .no { color: var(--no); font-weight: 600; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .status { min-height: 1.5em; font-size: .92rem; } .status.err { color: var(--no); }
+    .big { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    meter { width: 100%; height: 1.2em; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="row" style="justify-content: space-between">
+    <h1 id="title"></h1>
+    <button type="button" id="lang" data-key="lang"></button>
+  </div>
+  <p id="intro"></p>
+  <p id="mode" class="status" role="status"></p>
+
+  <section class="card" aria-labelledby="howTitle">
+    <h2 id="howTitle"></h2>
+    <ol id="how"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="plansTitle">
+    <h2 id="plansTitle"></h2>
+    <p id="plansNote"></p>
+    <div class="scroll"><table><thead><tr id="plansHead"></tr></thead><tbody id="plans"></tbody></table></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="instTitle">
+      <h2 id="instTitle"></h2>
+      <p id="instPlan"></p>
+      <div class="row" id="planButtons" role="group"></div>
+      <h3 id="contractTitle" style="margin-top:12px"></h3>
+      <p id="contractNow"></p>
+      <form id="contractForm" class="row" novalidate>
+        <label><span id="lFee"></span><input id="cFee" inputmode="decimal" value="1500,00"></label>
+        <label><span id="lBp"></span><input id="cBp" inputmode="decimal" value="3"></label>
+        <label><span id="lQuota"></span><input id="cQuota" inputmode="numeric" value="2000"></label>
+        <label><span id="lStart"></span><input id="cStart" type="date"></label>
+        <label><span id="lEnd"></span><input id="cEnd" type="date"></label>
+        <button type="submit" class="primary" id="cSave" data-key="cSave"></button>
+      </form>
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="cLegacy" data-key="cLegacy"></button>
+        <button type="button" id="cEnd2" class="danger" data-key="cEnd2"></button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="monthTitle">
+      <h2 id="monthTitle"></h2>
+      <form id="monthForm" class="row" novalidate>
+        <label><span id="lRevenue"></span><input id="mRevenue" inputmode="decimal"></label>
+        <label><span id="lMau"></span><input id="mMau" inputmode="numeric"></label>
+        <button type="submit" id="mSave" data-key="mSave"></button>
+      </form>
+      <p style="margin-top:12px"><span id="rateLabel"></span> <span id="rate" class="big"></span></p>
+      <p id="rateWhy"></p>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="quotaTitle">
+      <h2 id="quotaTitle"></h2>
+      <p id="quotaText" aria-live="polite"></p>
+      <meter id="quotaMeter" min="0" max="120" low="80" high="100" optimum="40" aria-labelledby="quotaTitle"></meter>
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="eNew" class="primary" data-key="eNew"></button>
+        <button type="button" id="eOld" data-key="eOld"></button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="saleTitle">
+      <h2 id="saleTitle"></h2>
+      <form id="saleForm" class="row" novalidate>
+        <label><span id="lSale"></span><input id="sValue" inputmode="decimal" value="100,00"></label>
+        <button type="submit" class="primary" id="sSave" data-key="sSave"></button>
+      </form>
+      <p id="saleLeft"></p>
+      <div class="scroll"><table><thead><tr id="sandboxHead"></tr></thead><tbody id="sandbox"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="invoiceTitle">
+    <h2 id="invoiceTitle"></h2>
+    <p id="invoiceNote"></p>
+    <div class="scroll"><table><tbody id="invoice"></tbody></table></div>
+  </section>
+
+  <section class="card" aria-labelledby="auditTitle">
+    <h2 id="auditTitle"></h2>
+    <div class="scroll"><table><thead><tr id="auditHead"></tr></thead><tbody id="audit"></tbody></table></div>
+    <div class="row" style="margin-top:8px"><button type="button" id="reset" data-key="reset"></button></div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite" tabindex="-1"></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const T = {
+    pt: {
+      lang: 'English', title: 'Planos B2B, revshare por faixas e cota de alunos ativos',
+      intro: 'Você é o master da plataforma. A Escola Aurora (fictícia) vende cursos pelo Asaas, e o PMLife recebe a parte dele pelo split. O plano da escola decide o percentual, que sai do faturamento confirmado do mês anterior e vale o mês inteiro. A cota de alunos ativos dá o alerta em 80% e trava só as matrículas novas, depois de uma folga de 10%. A mensalidade é só a fatura de referência: nada é cobrado. Tudo funciona só pelo teclado.',
+      sandbox: 'Conectado ao sandbox do Asaas: a venda de teste cria uma cobrança de verdade (sem dinheiro real), com o split no percentual da faixa, e confere o que o Asaas devolve.',
+      offline: 'Sem o sandbox neste servidor: a venda só é calculada aqui, sem ir ao Asaas.',
+      howTitle: 'Como experimentar',
+      how: ['Escolha o plano da escola e veja o percentual mudar.', 'Mude o faturamento do mês anterior: no Free, R$ 5.000,01 já passa de 15% para 13,5%.', 'Leve os alunos ativos para 55 de 50 e tente matricular um aluno novo: a matrícula é recusada, e quem já estuda continua.', 'Crie um contrato sob medida: ele vale sobre o plano dentro da vigência, e tudo fica na auditoria.', 'Faça uma venda de teste e compare o split que o Asaas devolveu com o percentual da faixa.'],
+      plansTitle: 'Os planos (valores de referência)', plansNote: 'Os percentuais regressivos ficam dentro das faixas publicadas na página de planos do PMLife.',
+      plansHead: ['Plano', 'Mensalidade de referência', 'Alunos ativos no mês', 'Revshare pelo faturamento do mês anterior'],
+      upTo: 'até', above: 'acima', custom: 'sob consulta: só com o contrato sob medida', noQuota: 'sem cota',
+      plan: { free: 'Free', growth: 'Growth', pro: 'Pro', corporate: 'Corporativo' },
+      instTitle: 'A Escola Aurora', instPlan: (p) => `Plano atual: ${p}.`, contractTitle: 'O contrato sob medida',
+      lFee: 'Mensalidade (R$)', lBp: 'Revshare (%)', lQuota: 'Cota (vazio = sem cota)', lStart: 'Início', lEnd: 'Fim (vazio = sem fim)', cSave: 'Salvar o contrato', cLegacy: 'Instituição de antes dos planos (10%, sem cota)', cEnd2: 'Encerrar o contrato',
+      inForce: 'em vigor', notInForce: 'fora da vigência: vale o plano',
+      monthTitle: 'O mês', lRevenue: (m) => `Faturamento confirmado de ${m} (R$)`, lMau: 'Alunos ativos neste mês', mSave: 'Aplicar',
+      rateLabel: 'Revshare de hoje:', why: (t) => t.source === 'contract' ? 'Pelo contrato sob medida (sem faixa).' : `Pela faixa ${t.tier + 1} do plano, pelo faturamento do mês anterior.`,
+      quotaTitle: 'A cota de alunos ativos', eNew: 'Matricular um aluno novo', eOld: 'Matricular quem já estuda em outro curso',
+      quota: { none: () => 'Sem cota: nunca há alerta nem trava.', ok: (q, m) => `${m} de ${q.limitBase} alunos ativos (${q.percent}%).`, alert: (q, m) => `Alerta: ${m} de ${q.limitBase} (${q.percent}%). A instituição é avisada.`, grace: (q, m) => `Acima da cota, na folga: ${m} de ${q.limitBase} (${q.percent}%). A trava vem em ${q.limit}.`, locked: (q, m) => `Matrículas novas travadas: ${m} ativos, no limite da folga (${q.limit}). Quem já estuda continua.` },
+      saleTitle: 'A venda de teste', lSale: 'Valor da venda (R$)', sSave: 'Vender', left: (l) => `Vendas no sandbox que ainda cabem nesta sessão: ${l.left} de ${l.session}.`,
+      sandboxHead: ['Venda', 'Percentual enviado', 'Líquido no Asaas', 'Split devolvido', 'Confere?'], yes: 'sim', no: 'não', base: { net: 'sobre o líquido', gross: 'sobre o bruto' }, noSplit: 'sem split (revshare 0%)',
+      invoiceTitle: 'A fatura de referência do mês', invoiceNote: 'Só de referência: nesta fase, nada é cobrado da instituição.', inv: ['Mensalidade', 'Revshare das vendas confirmadas', 'Total', 'Vendas no mês'],
+      auditTitle: 'A auditoria', auditHead: ['Quando (UTC)', 'Quem', 'O quê'], noAudit: 'Nenhuma mudança ainda.', reset: 'Voltar ao começo',
+      errors: { PLAN_UNKNOWN: 'Plano desconhecido.', CONTRACT_REQUIRED: 'O Corporativo só vende com um contrato sob medida em vigor.', MAU_QUOTA_REACHED: 'Matrícula recusada: a cota de alunos ativos chegou ao limite da folga. Quem já estuda continua.', FEE_INVALID: 'A mensalidade precisa ser um valor de R$ 0,00 a R$ 1.000.000,00.', REVSHARE_INVALID: 'O revshare vai de 0% a 30%, com até duas casas.', QUOTA_INVALID: 'A cota é um número inteiro a partir de 1 (vazio = sem cota).', START_INVALID: 'O início precisa ser uma data válida.', END_INVALID: 'O fim precisa ser uma data válida.', END_BEFORE_START: 'O fim vem antes do início.', NO_CONTRACT: 'Não há contrato para encerrar.', SALE_VALUE_INVALID: 'A venda vai de R$ 5,00 (o mínimo do Asaas) a R$ 10.000,00.', SESSION_LIMIT: 'Esta sessão já fez 3 vendas no sandbox.', DAILY_LIMIT: 'A demo chegou ao limite de hoje. Volte amanhã.', INVALID_REQUEST: 'Pedido inválido.', GATEWAY_ERROR: 'O Asaas recusou o pedido', SERVER_ERROR: 'Erro no servidor da demo.', NETWORK: 'Sem conexão com o servidor da demo.' },
+      ok: { plan: 'Plano trocado (auditado).', contract: 'Contrato salvo (auditado).', legacy: 'O contrato de hoje foi aplicado (auditado).', endContract: 'Contrato encerrado: vale o plano (auditado).', month: 'Mês aplicado.', enrolled: 'Matrícula feita.', sale: 'Venda registrada.', saleSandbox: 'Venda registrada e cobrança criada no sandbox.', reset: 'De volta ao começo.' },
+    },
+    en: {
+      lang: 'Português', title: 'B2B plans, tiered revenue share and active-student quota',
+      intro: 'You are the platform master. Aurora School (fictional) sells courses through Asaas, and PMLife receives its share through the split. The school\'s plan sets the percentage, which comes from the previous month\'s confirmed revenue and holds for the whole month. The active-student quota warns at 80% and blocks only new enrollments, after a 10% allowance. The monthly fee is only a reference invoice: nothing is charged. Everything works with the keyboard alone.',
+      sandbox: 'Connected to the Asaas sandbox: the test sale creates a real charge (no real money) with the split at the tier percentage, and checks what Asaas returns.',
+      offline: 'No sandbox on this server: the sale is only calculated here, without reaching Asaas.',
+      howTitle: 'How to try it',
+      how: ['Choose the school\'s plan and watch the percentage change.', 'Change the previous month\'s revenue: on Free, R$ 5,000.01 already moves it from 15% to 13.5%.', 'Set active students to 55 of 50 and try to enroll a new student: the enrollment is refused, and current students stay.', 'Create a custom contract: it overrides the plan while in force, and everything goes to the audit log.', 'Make a test sale and compare the split Asaas returned with the tier percentage.'],
+      plansTitle: 'The plans (reference values)', plansNote: 'The regressive percentages stay within the ranges published on the PMLife plans page.',
+      plansHead: ['Plan', 'Reference monthly fee', 'Active students per month', 'Revenue share by the previous month\'s revenue'],
+      upTo: 'up to', above: 'above', custom: 'on request: only with a custom contract', noQuota: 'no quota',
+      plan: { free: 'Free', growth: 'Growth', pro: 'Pro', corporate: 'Corporate' },
+      instTitle: 'Aurora School', instPlan: (p) => `Current plan: ${p}.`, contractTitle: 'The custom contract',
+      lFee: 'Monthly fee (R$)', lBp: 'Revenue share (%)', lQuota: 'Quota (empty = none)', lStart: 'Start', lEnd: 'End (empty = open-ended)', cSave: 'Save the contract', cLegacy: 'Institution from before the plans (10%, no quota)', cEnd2: 'End the contract',
+      inForce: 'in force', notInForce: 'not in force: the plan applies',
+      monthTitle: 'The month', lRevenue: (m) => `Confirmed revenue for ${m} (R$)`, lMau: 'Active students this month', mSave: 'Apply',
+      rateLabel: 'Today\'s revenue share:', why: (t) => t.source === 'contract' ? 'From the custom contract (no tier).' : `From tier ${t.tier + 1} of the plan, by the previous month's revenue.`,
+      quotaTitle: 'The active-student quota', eNew: 'Enroll a new student', eOld: 'Enroll a current student in another course',
+      quota: { none: () => 'No quota: never a warning or a block.', ok: (q, m) => `${m} of ${q.limitBase} active students (${q.percent}%).`, alert: (q, m) => `Warning: ${m} of ${q.limitBase} (${q.percent}%). The institution is notified.`, grace: (q, m) => `Over the quota, in the allowance: ${m} of ${q.limitBase} (${q.percent}%). The block comes at ${q.limit}.`, locked: (q, m) => `New enrollments blocked: ${m} active, at the allowance limit (${q.limit}). Current students stay.` },
+      saleTitle: 'The test sale', lSale: 'Sale amount (R$)', sSave: 'Sell', left: (l) => `Sandbox sales left in this session: ${l.left} of ${l.session}.`,
+      sandboxHead: ['Sale', 'Percentage sent', 'Net in Asaas', 'Split returned', 'Matches?'], yes: 'yes', no: 'no', base: { net: 'on the net amount', gross: 'on the gross amount' }, noSplit: 'no split (0% share)',
+      invoiceTitle: 'The month\'s reference invoice', invoiceNote: 'Reference only: at this stage, nothing is charged to the institution.', inv: ['Monthly fee', 'Revenue share of confirmed sales', 'Total', 'Sales this month'],
+      auditTitle: 'The audit log', auditHead: ['When (UTC)', 'Who', 'What'], noAudit: 'No changes yet.', reset: 'Start over',
+      errors: { PLAN_UNKNOWN: 'Unknown plan.', CONTRACT_REQUIRED: 'Corporate only sells with a custom contract in force.', MAU_QUOTA_REACHED: 'Enrollment refused: active students reached the allowance limit. Current students stay.', FEE_INVALID: 'The monthly fee must be between R$ 0.00 and R$ 1,000,000.00.', REVSHARE_INVALID: 'The revenue share goes from 0% to 30%, with up to two decimals.', QUOTA_INVALID: 'The quota is a whole number from 1 (empty = none).', START_INVALID: 'The start must be a valid date.', END_INVALID: 'The end must be a valid date.', END_BEFORE_START: 'The end comes before the start.', NO_CONTRACT: 'There is no contract to end.', SALE_VALUE_INVALID: 'The sale goes from R$ 5.00 (the Asaas minimum) to R$ 10,000.00.', SESSION_LIMIT: 'This session already made 3 sandbox sales.', DAILY_LIMIT: 'The demo reached today\'s limit. Come back tomorrow.', INVALID_REQUEST: 'Invalid request.', GATEWAY_ERROR: 'Asaas refused the request', SERVER_ERROR: 'Demo server error.', NETWORK: 'No connection to the demo server.' },
+      ok: { plan: 'Plan changed (audited).', contract: 'Contract saved (audited).', legacy: 'Today\'s contract applied (audited).', endContract: 'Contract ended: the plan applies (audited).', month: 'Month applied.', enrolled: 'Enrolled.', sale: 'Sale recorded.', saleSandbox: 'Sale recorded and charge created in the sandbox.', reset: 'Back to the start.' },
+    },
+  };
+  let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pt';
+  let state = null;
+  let busy = false;
+  const t = () => T[lang];
+
+  function el(tag, value, cls) { const e = document.createElement(tag); e.textContent = value; if (cls) e.className = cls; return e; }
+  function say(msg, err) { $('status').textContent = msg; $('status').className = 'status' + (err ? ' err' : ''); }
+  /** "1.234,56" ou "1234.56" em centavos; null se não for um valor. */
+  function cents(text) {
+    const s = String(text).trim().replace(/\s|R\$/g, '');
+    const norm = /,\d{1,2}$/.test(s) ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    if (!/^\d+(\.\d{1,2})?$/.test(norm)) return null;
+    const [r, c = ''] = norm.split('.');
+    return Number(r) * 100 + Number(c.padEnd(2, '0'));
+  }
+  function bp(text) { const c = cents(text); return c === null ? null : c; }
+  function reais(c) { return (c / 100).toFixed(2).replace('.', ','); }
+  function row(cells, head) { const tr = document.createElement('tr'); for (const c of cells) tr.append(c instanceof Node ? c : el(head ? 'th' : 'td', c)); if (head) tr.querySelectorAll('th').forEach((th) => th.scope = 'col'); return tr; }
+
+  async function call(body, okMsg) {
+    if (busy) return null;
+    busy = true;
+    try {
+      let res;
+      try { res = await fetch('api.php', body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' }); }
+      catch { say(t().errors.NETWORK, true); return null; }
+      const json = await res.json().catch(() => null);
+      if (json === null) { say(`HTTP ${res.status}`, true); return null; }
+      if (!res.ok) {
+        const code = json.error?.code ?? 'SERVER_ERROR';
+        say((t().errors[code] ?? code) + (json.error?.gateway ? ` (${json.error.detail ? json.error.detail + '; ' : ''}${json.error.gateway}, HTTP ${json.error.httpStatus}).` : ''), true);
+        return null;
+      }
+      state = json.state;
+      render();
+      if (okMsg) say(okMsg);
+      return json;
+    } finally { busy = false; }
+  }
+
+  /** Redesenha e devolve o foco ao mesmo controle, para quem usa só o teclado não voltar ao topo. */
+  function render() {
+    const focused = document.activeElement?.dataset?.key ?? document.activeElement?.id ?? null;
+    draw();
+    if (focused) (document.querySelector(`[data-key="${CSS.escape(focused)}"]`) ?? $(focused) ?? $('status')).focus();
+  }
+
+  function draw() {
+    const L = t();
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    for (const id of ['lang', 'title', 'intro', 'howTitle', 'plansTitle', 'plansNote', 'instTitle', 'contractTitle', 'lFee', 'lBp', 'lQuota', 'lStart', 'lEnd', 'cSave', 'cLegacy', 'cEnd2', 'monthTitle', 'lMau', 'mSave', 'rateLabel', 'quotaTitle', 'eNew', 'eOld', 'saleTitle', 'lSale', 'sSave', 'invoiceTitle', 'invoiceNote', 'auditTitle', 'reset']) $(id).textContent = L[id];
+    $('how').replaceChildren(...L.how.map((x) => el('li', x)));
+    $('plansHead').replaceChildren(...row(L.plansHead, true).children);
+    $('sandboxHead').replaceChildren(...row(L.sandboxHead, true).children);
+    $('auditHead').replaceChildren(...row(L.auditHead, true).children);
+    if (!state) return;
+    const s = state;
+    $('mode').textContent = s.mode === 'sandbox' ? L.sandbox : L.offline;
+    $('plans').replaceChildren(...s.plans.map((p) => row([L.plan[p.id] ?? p.id, p.custom ? '—' : p.fee, p.custom ? '—' : (p.quota === null ? L.noQuota : String(p.quota)), p.custom ? L.custom : p.tiers.map((x, i) => x.upTo === null ? (p.tiers.length === 1 ? x.percent : `${L.above}: ${x.percent}`) : `${L.upTo} ${x.upTo}: ${x.percent}`).join(' · ')])));
+    $('instPlan').textContent = L.instPlan(L.plan[s.institution.plan]);
+    const group = $('planButtons'); group.setAttribute('aria-label', L.instTitle); group.replaceChildren();
+    for (const p of s.plans) {
+      const b = el('button', L.plan[p.id]); b.type = 'button'; b.dataset.key = `plan:${p.id}`; b.setAttribute('aria-pressed', String(s.institution.plan === p.id));
+      b.addEventListener('click', () => call({ action: 'plan', plan: p.id }, t().ok.plan));
+      group.append(b);
+    }
+    $('contractNow').textContent = s.institution.contract === null ? (lang === 'en' ? 'No contract.' : 'Sem contrato.') : `${s.institution.contractText} (${s.institution.contractInForce ? L.inForce : L.notInForce}).`;
+    if (!$('cStart').value) $('cStart').value = s.today;
+    $('lRevenue').textContent = L.lRevenue(s.previousMonth);
+    if (document.activeElement !== $('mRevenue')) $('mRevenue').value = reais(s.previousRevenueCents);
+    if (document.activeElement !== $('mMau')) $('mMau').value = String(s.mau);
+    $('rate').textContent = s.terms ? s.terms.percent : '—';
+    $('rateWhy').textContent = s.terms ? L.why(s.terms) : (L.errors[s.problem] ?? s.problem);
+    const q = s.quota;
+    if (q === null || q.state === 'none') { $('quotaText').textContent = L.quota.none(); $('quotaMeter').hidden = true; $('quotaText').className = ''; }
+    else {
+      const info = { ...q, limitBase: s.terms.mauQuota };
+      $('quotaText').textContent = L.quota[q.state](info, s.mau);
+      $('quotaText').className = { ok: 'ok', alert: 'warn', grace: 'warn', locked: 'no' }[q.state];
+      $('quotaMeter').hidden = false; $('quotaMeter').value = Math.min(120, q.percent);
+    }
+    $('saleLeft').textContent = s.mode === 'sandbox' ? L.left(s.limits) : '';
+    $('sandbox').replaceChildren(...(s.sandbox.length === 0 ? [row(['—', '—', '—', '—', '—'])] : s.sandbox.map((x) => row([x.value, `${x.percent} ("${x.percentSent}")`, x.net ?? '—', x.splits === 0 ? L.noSplit : (x.split ?? '—'), x.matches ? `${L.yes}${x.base ? ' (' + L.base[x.base] + ')' : ''}` : L.no]))));
+    const inv = s.invoice;
+    $('invoice').replaceChildren(...(inv === null ? [row([L.errors[s.problem] ?? s.problem])] : [row([L.inv[0], inv.fee]), row([L.inv[1], inv.revshare]), row([L.inv[2], inv.total]), row([L.inv[3], String(inv.sales)])]));
+    $('audit').replaceChildren(...(s.audit.length === 0 ? [row([L.noAudit, '', ''])] : s.audit.map((a) => row([a.at, a.who, a.detail]))));
+  }
+
+  $('lang').addEventListener('click', () => { lang = lang === 'pt' ? 'en' : 'pt'; history.replaceState(null, '', lang === 'en' ? '?lang=en' : location.pathname); render(); });
+  $('contractForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const quota = $('cQuota').value.trim();
+    call({ action: 'contract', monthlyFeeCents: cents($('cFee').value), revshareBp: bp($('cBp').value), mauQuota: quota === '' ? null : (/^\d+$/.test(quota) ? Number(quota) : -1), start: $('cStart').value, end: $('cEnd').value }, t().ok.contract);
+  });
+  $('cLegacy').addEventListener('click', () => call({ action: 'legacy' }, t().ok.legacy));
+  $('cEnd2').addEventListener('click', () => call({ action: 'endContract' }, t().ok.endContract));
+  $('monthForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const mau = $('mMau').value.trim();
+    call({ action: 'month', previousRevenueCents: cents($('mRevenue').value), mau: /^\d+$/.test(mau) ? Number(mau) : -1 }, t().ok.month);
+  });
+  $('eNew').addEventListener('click', () => call({ action: 'enroll', existing: false }, t().ok.enrolled));
+  $('eOld').addEventListener('click', () => call({ action: 'enroll', existing: true }, t().ok.enrolled));
+  $('saleForm').addEventListener('submit', (e) => { e.preventDefault(); say('…'); call({ action: 'sale', cents: cents($('sValue').value) }, state?.mode === 'sandbox' ? t().ok.saleSandbox : t().ok.sale); });
+  $('reset').addEventListener('click', () => { $('cStart').value = ''; call({ action: 'reset' }, t().ok.reset); });
+
+  draw();
+  call(null);
+</script>
+</body>
+</html>

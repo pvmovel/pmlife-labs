@@ -576,6 +576,26 @@ jobs:
           ss_get=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' "$SS/webhook.php") || true
           ss_put=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$SS/api.php") || true
           [ "$ss_get" = "405" ] && [ "$ss_put" = "405" ] && echo "ok  assinaturas: o webhook por GET e a API por PUT -> 405" || { echo "::error::assinaturas: GET webhook -> $ss_get, PUT api -> $ss_put"; fail=1; }
+          # US103: os planos B2B, o revshare por faixas e a cota de alunos ativos. A API lê a chave do sandbox da US89 no
+          # arquivo de ambiente do labs: o modo "sandbox" prova isso sem criar cobrança nenhuma. O código, as regras, os
+          # casos, o catálogo, os scripts e a migration bloqueados (403); outro método -> 405; o POST sem JSON -> 400.
+          check "/catalogo/spike-asaas-split-revshare/" 200
+          check "/spikes/spike-asaas-split-revshare/public/" 200
+          curl -sS -A "pmlife-labs-smoke" "${LABS_URL}/spikes/spike-asaas-split-revshare/public/" | grep -q 'Planos B2B, revshare por faixas e cota de alunos ativos' && echo "ok  a demo dos planos B2B tem o título" || { echo "::error::a demo dos planos B2B sem o título"; fail=1; }
+          header "/spikes/spike-asaas-split-revshare/public/" "no-cache"
+          for path in php/bootstrap.php php/Revshare/Rules.php php/Revshare/MauCounter.php src/revshare.ts catalog.json cases/001-o-free-sem-venda-no-mes-anterior-fica-na.json scripts/verify.php migrations/mysql/001_create_spike_revshare_tenant.sql; do
+            check "/spikes/spike-asaas-split-revshare/${path}" 403
+          done
+          RS="${LABS_URL}/spikes/spike-asaas-split-revshare/public"
+          RS_STATE=$(curl -sS -A "pmlife-labs-smoke" "$RS/api.php") || true
+          case "$RS_STATE" in
+            *'"mode":"sandbox"'*'"plans":[{'*) echo "ok  planos B2B: a API no modo sandbox (a chave da US89 no arquivo de ambiente)" ;;
+            *'"mode":"offline"'*) echo "::error::planos B2B: a API no modo calculado (falta ASAAS_SANDBOX_API_KEY no arquivo de ambiente do labs)"; fail=1 ;;
+            *) echo "::error::planos B2B: a API veio ${RS_STATE:0:200}"; fail=1 ;;
+          esac
+          rs_put=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X PUT "$RS/api.php") || true
+          rs_bad=$(curl -sS -A "pmlife-labs-smoke" -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: text/plain' --data 'x' "$RS/api.php") || true
+          [ "$rs_put" = "405" ] && [ "$rs_bad" = "400" ] && echo "ok  planos B2B: a API por PUT -> 405 e o POST sem JSON -> 400" || { echo "::error::planos B2B: PUT -> $rs_put, POST sem JSON -> $rs_bad"; fail=1; }
           # US52: portais pelo teclado (só front). O HTML sem cache, o bundle com hash e imutável, o código-fonte bloqueado.
           check "/catalogo/poc-hud-keyboard-list-navigation/" 200
           check "/pocs/poc-hud-keyboard-list-navigation/dist/" 200

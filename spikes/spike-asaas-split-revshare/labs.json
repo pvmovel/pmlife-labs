@@ -1,0 +1,32 @@
+{
+  "title": "Planos B2B com o Asaas sandbox: o revshare por faixas pelo split, a cota de alunos ativos e o contrato sob medida",
+  "summary": "A parte da plataforma em cada venda deixa de ser um número fixo e passa a vir do plano da instituição (Free, Growth, Pro ou Corporativo): o revshare regressivo sai do faturamento confirmado do mês anterior e vai ao Asaas no split de cada cobrança. A cota de alunos ativos no mês avisa em 80% e trava só as matrículas novas, depois de uma folga de 10%, sem tirar quem já estuda. O master da plataforma negocia o contrato sob medida, com a vigência e a auditoria, e vê a fatura de referência do mês.",
+  "problem": "A venda avulsa e as assinaturas mandam à plataforma um percentual fixo do arquivo de ambiente. Para ser um SaaS, a plataforma precisa cobrar pelo plano de cada instituição: um percentual que cai quando a escola fatura mais, previsível no mês inteiro, uma cota de alunos ativos que não expulse ninguém e um contrato negociado para as grandes. Tudo numa hospedagem compartilhada (PHP 8.2 e MySQL 5.7), sem receber o dinheiro da venda, sem Cron de cobrança e sem custo fixo.",
+  "result": "As regras em TypeScript e em PHP com os mesmos 75 casos: a faixa pelo faturamento do mês anterior (o teto inclusive, a virada do ano), o contrato sob medida sobre o plano dentro da vigência, o split em centavos a favor da instituição com o piso de R$ 0,01, a cota (o alerta, a folga e a trava que nunca pega quem já estuda) e a fatura de referência. A contagem dos alunos ativos numa consulta só, no banco de cada instituição, no MySQL 5.7 e 8.4, com o tempo medido com 5.000 alunos. No CI, as cobranças de verdade no sandbox do Asaas: a mesma venda com 15% e com 12% em dois meses, e o Pro sem split.",
+  "tags": [
+    "PHP 8.2",
+    "MySQL 5.7",
+    "MySQL 8.4",
+    "TypeScript",
+    "Asaas",
+    "Split",
+    "SaaS B2B",
+    "Revshare",
+    "Acessibilidade",
+    "i18n",
+    "Custo zero"
+  ],
+  "roadmap": "US103",
+  "date": "2027-01-02",
+  "demos": [
+    {
+      "path": "public/",
+      "label": "Abrir a tela do master",
+      "note": "Você é o master da plataforma e cuida da Escola Aurora (fictícia). Troque o plano e o faturamento do mês anterior e veja o percentual mudar (no Free, R$ 5.000,01 já passa de 15% para 13,5%). Leve os alunos ativos a 55 de 50 e tente matricular um aluno novo: ele é recusado, e quem já estuda continua. Crie um contrato sob medida, encerre-o e confira a auditoria. A venda de teste cria uma cobrança no sandbox do Asaas (sem dinheiro real, até 3 por sessão) e mostra o split que ele devolveu. Em pt e en, e tudo funciona só pelo teclado."
+    }
+  ],
+  "run": "node --no-warnings --test src/revshare.test.ts   # as regras em TypeScript (Node 24, sem dependência)\nphp scripts/verify.php                            # as mesmas regras em PHP, o gateway falso e a API da demo\n\n# com o MySQL 5.7 (o da hospedagem), como no CI\ndocker run -d --rm --name revshare-mysql -e MYSQL_ROOT_PASSWORD=rootpw -p 127.0.0.1:13306:3306 mysql:5.7\nexport REVSHARE_MYSQL_TARGETS=127.0.0.1:13306 SPIKE_MYSQL_ROOT_PASS=rootpw\n# as cobranças de verdade no sandbox: a chave de uma conta sandbox de empresa (CNPJ) do Asaas\nread -rs ASAAS_SANDBOX_API_KEY && export ASAAS_SANDBOX_API_KEY\nyarn verify\ndocker stop revshare-mysql",
+  "dependsOn": [
+    "spikes/spike-asaas-sandbox-split-webhook"
+  ]
+}

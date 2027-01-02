@@ -1,0 +1,11 @@
+{
+  "description": "Dezembro vai do dia 1 ao 1º de janeiro do ano seguinte (exclusive), para o SQL.",
+  "action": "monthRange",
+  "month": "2026-12",
+  "expect": {
+    "range": {
+      "from": "2026-12-01",
+      "to": "2027-01-01"
+    }
+  }
+}

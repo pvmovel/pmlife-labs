@@ -1,0 +1,27 @@
+{
+  "description": "O contrato com revshare zero não manda nada para o PMLife.",
+  "action": "terms",
+  "institution": {
+    "plan": "corporate",
+    "contract": {
+      "monthlyFeeCents": 990000,
+      "revshareBp": 0,
+      "mauQuota": 10000,
+      "start": "2027-01-01",
+      "end": null
+    }
+  },
+  "today": "2027-05-10",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "contract",
+      "plan": "corporate",
+      "bp": 0,
+      "tier": null,
+      "monthlyFeeCents": 990000,
+      "mauQuota": 10000
+    }
+  }
+}

@@ -73,6 +73,8 @@ jobs:
       SALES_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
       # US101: as assinaturas rodam o PdoStore nos dois MySQL (o 8.4 e o 5.7), com o root criando o banco spike_subscriptions.
       SUBS_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
+      # US103: a contagem dos alunos ativos roda nos dois MySQL (o 8.4 e o 5.7), com o root criando os bancos spike_revshare_a e _b.
+      REVSHARE_MYSQL_TARGETS: 127.0.0.1:3306 127.0.0.1:13306
       # Servidores SMTP de teste (Mailpit) para o spike de recuperação de senha: um sem TLS e um com TLS implícito.
       SPIKE_SMTP_HOST: 127.0.0.1
       SPIKE_SMTP_PORT: 1025

@@ -1,0 +1,29 @@
+{
+  "description": "A fatura pelo contrato sob medida usa a mensalidade e o revshare dele.",
+  "action": "invoice",
+  "institution": {
+    "plan": "corporate",
+    "contract": {
+      "monthlyFeeCents": 150000,
+      "revshareBp": 300,
+      "mauQuota": 2000,
+      "start": "2027-01-01",
+      "end": null
+    }
+  },
+  "today": "2027-02-10",
+  "previousRevenueCents": 0,
+  "salesCents": [
+    10000,
+    5990
+  ],
+  "expect": {
+    "problem": null,
+    "invoice": {
+      "feeCents": 150000,
+      "revshareCents": 479,
+      "totalCents": 150479,
+      "sales": 2
+    }
+  }
+}

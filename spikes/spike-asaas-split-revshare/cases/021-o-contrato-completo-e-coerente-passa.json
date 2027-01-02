@@ -1,0 +1,14 @@
+{
+  "description": "O contrato completo e coerente passa.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 150000,
+    "revshareBp": 300,
+    "mauQuota": 2000,
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "expect": {
+    "problem": null
+  }
+}

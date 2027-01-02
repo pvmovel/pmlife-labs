@@ -1,0 +1,12 @@
+{
+  "description": "13,5% de R$ 59,90 dá R$ 8,0865: o PMLife fica com R$ 8,08 (o arredondamento a favor da instituição).",
+  "action": "split",
+  "cents": 5990,
+  "bp": 1350,
+  "expect": {
+    "split": {
+      "pmlifeCents": 808,
+      "institutionCents": 5182
+    }
+  }
+}

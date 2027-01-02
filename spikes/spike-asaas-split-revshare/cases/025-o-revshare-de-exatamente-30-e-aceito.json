@@ -1,0 +1,14 @@
+{
+  "description": "O revshare de exatamente 30% é aceito.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 3000,
+    "mauQuota": null,
+    "start": "2027-01-01",
+    "end": null
+  },
+  "expect": {
+    "problem": null
+  }
+}

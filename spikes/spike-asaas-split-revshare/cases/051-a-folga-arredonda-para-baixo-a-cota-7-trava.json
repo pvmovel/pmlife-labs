@@ -1,0 +1,13 @@
+{
+  "description": "A folga arredonda para baixo: a cota 7 trava em 7 ativos (7 × 1,1 = 7,7).",
+  "action": "quota",
+  "mau": 7,
+  "mauQuota": 7,
+  "expect": {
+    "quota": {
+      "state": "locked",
+      "percent": 100,
+      "limit": 7
+    }
+  }
+}

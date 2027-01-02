@@ -1,0 +1,13 @@
+{
+  "description": "Sem cota (o contrato sob medida de hoje), nunca há alerta nem trava.",
+  "action": "quota",
+  "mau": 100000,
+  "mauQuota": null,
+  "expect": {
+    "quota": {
+      "state": "none",
+      "percent": null,
+      "limit": null
+    }
+  }
+}

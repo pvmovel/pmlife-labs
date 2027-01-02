@@ -1,0 +1,10 @@
+{
+  "description": "Na folga, a matrícula nova ainda entra.",
+  "action": "enroll",
+  "mau": 54,
+  "mauQuota": 50,
+  "alreadyStudent": false,
+  "expect": {
+    "problem": null
+  }
+}

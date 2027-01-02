@@ -1,0 +1,8 @@
+{
+  "description": "Na tela, 12,34% mantém as duas casas.",
+  "action": "formatPercent",
+  "bp": 1234,
+  "expect": {
+    "text": "12,34%"
+  }
+}

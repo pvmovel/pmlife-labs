@@ -1,0 +1,27 @@
+{
+  "description": "O contrato vale no último dia da vigência (o fim é inclusive).",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 700,
+      "mauQuota": null,
+      "start": "2027-01-01",
+      "end": "2027-02-28"
+    }
+  },
+  "today": "2027-02-28",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "contract",
+      "plan": "free",
+      "bp": 700,
+      "tier": null,
+      "monthlyFeeCents": 0,
+      "mauQuota": null
+    }
+  }
+}

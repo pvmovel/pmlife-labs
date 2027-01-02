@@ -1,0 +1,21 @@
+{
+  "description": "O Pro não tem revshare em faixa nenhuma, e a mensalidade de referência é a mínima (R$ 899,00).",
+  "action": "terms",
+  "institution": {
+    "plan": "pro",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 50000000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "pro",
+      "bp": 0,
+      "tier": 0,
+      "monthlyFeeCents": 89900,
+      "mauQuota": 5000
+    }
+  }
+}

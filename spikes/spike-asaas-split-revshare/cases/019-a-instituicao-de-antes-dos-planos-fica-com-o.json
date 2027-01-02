@@ -1,0 +1,27 @@
+{
+  "description": "A instituição de antes dos planos fica com o contrato de hoje: 10%, sem cota e sem mensalidade.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 1000,
+      "mauQuota": null,
+      "start": "2026-12-31",
+      "end": null
+    }
+  },
+  "today": "2027-01-02",
+  "previousRevenueCents": 9000000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "contract",
+      "plan": "free",
+      "bp": 1000,
+      "tier": null,
+      "monthlyFeeCents": 0,
+      "mauQuota": null
+    }
+  }
+}

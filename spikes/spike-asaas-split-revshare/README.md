@@ -123,11 +123,13 @@ A mensalidade (a do plano ou a do contrato) mais o revshare de cada venda confir
 - **No CI, com o segredo do repositório,** as cobranças de verdade no sandbox:
   - a mesma venda em dois meses, com 15% e com 12%;
   - o split que o Asaas devolveu, conferido com a faixa;
-  - a cobrança do Pro, sem split.
+  - a cobrança do Pro, sem split;
+  - a troca do split numa assinatura que já existe: de 15% para 12%, sem split e de volta, sem cancelar a assinatura e sem mudar a cobrança já gerada.
 - A saída do verify vai para a página pública do item: ela nunca mostra a chave nem um identificador do Asaas.
 
 ## Achados para a Etapa 2
 - **O percentual deixa de ser do ambiente:** hoje é a linha `ASAAS_REVSHARE_BP` do arquivo de ambiente. Passa a vir das condições do dia de cada instituição, calculadas a cada cobrança nova (a venda avulsa e cada ciclo da assinatura).
+- **A assinatura já contratada** guarda o split no Asaas. Quando a faixa ou o plano muda, o Cron troca o split dela (`PUT /v3/subscriptions/{id}`), e a troca vale para as próximas cobranças geradas. A lista vazia desliga o split.
 - **O faturamento do mês anterior** é a soma das cobranças confirmadas da instituição no mês civil anterior, que o banco dela já guarda (US89 e US101).
 - **A contagem cabe na hora:** o tempo medido no CI decide se ela roda em cada matrícula nova ou se o Cron guarda o número do dia. A trava só precisa da contagem na matrícula nova; o alerta pode vir do Cron.
 - **A corrida de duas matrículas novas ao mesmo tempo** no limite passa no máximo uma a mais: a folga de 10% absorve isso, sem travar a tabela inteira.

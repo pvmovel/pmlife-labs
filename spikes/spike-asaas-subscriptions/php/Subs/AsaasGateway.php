@@ -136,6 +136,30 @@ final class AsaasGateway implements PaymentGateway
         return ['status' => (string) ($r['status'] ?? ''), 'deleted' => ($r['deleted'] ?? false) === true];
     }
 
+    /**
+     * US103: troca o split da assinatura que já existe (a faixa ou o plano da instituição mudou). Vale para as próximas
+     * cobranças geradas. Sem carteira, a lista vazia desliga o split (pela documentação do Asaas).
+     */
+    public function updateSubscriptionSplit(string $apiKey, string $subscriptionId, string $splitWallet, string $splitPercent): void
+    {
+        $this->call($apiKey, 'PUT', '/v3/subscriptions/' . rawurlencode($subscriptionId), [
+            'split' => $splitWallet === '' ? [] : [['walletId' => $splitWallet, 'percentualValue' => (float) $splitPercent]],
+        ]);
+    }
+
+    /** US103: o split ligado na assinatura, em pontos-base por carteira. @return list<array{walletId: string, bp: int}> */
+    public function subscriptionSplit(string $apiKey, string $subscriptionId): array
+    {
+        $r = $this->call($apiKey, 'GET', '/v3/subscriptions/' . rawurlencode($subscriptionId));
+        $out = [];
+        foreach (is_array($r['split'] ?? null) ? $r['split'] : [] as $s) {
+            if (is_array($s) && ($s['status'] ?? 'ACTIVE') === 'ACTIVE') {
+                $out[] = ['walletId' => (string) ($s['walletId'] ?? ''), 'bp' => (int) round((float) ($s['percentualValue'] ?? 0) * 100)];
+            }
+        }
+        return $out;
+    }
+
     public function cancelSubscription(string $apiKey, string $subscriptionId): void
     {
         $this->call($apiKey, 'DELETE', '/v3/subscriptions/' . rawurlencode($subscriptionId));

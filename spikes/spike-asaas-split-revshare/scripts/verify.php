@@ -14,6 +14,8 @@ declare(strict_types=1);
 // ATENÇÃO: o script apaga e recria os bancos spike_revshare_a e spike_revshare_b. Use um MySQL de teste.
 
 require_once dirname(__DIR__) . '/php/bootstrap.php';
+// O cliente das assinaturas é o da US101 (dependsOn do labs.json).
+require_once dirname(__DIR__, 2) . '/spike-asaas-subscriptions/php/bootstrap.php';
 
 use Spike\Revshare\Demo;
 use Spike\Revshare\MauCounter;
@@ -290,6 +292,58 @@ if (!is_string($key) || $key === '') {
         echo 'ℹ️  A base do percentual no Asaas: ' . ($a['base'] === 'net' ? 'o valor líquido (o bruto menos a taxa do Asaas)' : ($a['base'] === 'gross' ? 'o valor bruto' : 'indefinida')) . ($a['confirmed'] ? '; o valor do split só veio depois do pagamento simulado.' : '; o valor do split já veio na criação da cobrança.') . "\n";
     } catch (GatewayError $e) {
         check(false, "o sandbox respondeu {$e->errorCode} (HTTP {$e->httpStatus})");
+    }
+
+    echo "\n== A troca do split numa assinatura que já existe ==\n";
+    $subs = new Spike\Subs\AsaasGateway();
+    $sub = null;
+    $step = 'a subconta';
+    try {
+        $account = $subs->existingAccount($key) ?? $subs->createAccount($key, Spike\Sales\Demo::institutionAccount());
+        $wallet = $account['walletId'];
+        $splitOf = static function () use ($subs, $key, $wallet, &$sub): ?int {
+            $mine = array_values(array_filter($subs->subscriptionSplit($key, (string) $sub), static fn (array $x): bool => $x['walletId'] === $wallet));
+            return $mine[0]['bp'] ?? null;
+        };
+        $step = 'a criação com 15%';
+        $customer = $subs->createCustomer($key, 'Comprador fictício (PMLife Labs)', Spike\Sales\Demo::randomCpf());
+        $sub = $subs->createSubscription($key, $customer, 10000, 'MONTHLY', gmdate('Y-m-d', time() + 86400 * 3), null, 'US103 (spike): assinatura de teste', 'spike-revshare-ci-' . bin2hex(random_bytes(4)), $wallet, '15.00')['id'];
+        $charges = $subs->subscriptionPayments($key, $sub);
+        $chargeSplit = static function () use ($subs, $key, $wallet, $charges): ?int {
+            foreach ($subs->payment($key, $charges[0]['id'])['split'] as $x) {
+                if ($x['walletId'] === $wallet) {
+                    return $x['cents'];
+                }
+            }
+            return null;
+        };
+        $before = $chargeSplit();
+        check($splitOf() === 1500 && count($charges) >= 1 && $before !== null, 'a assinatura nasce com 15% no split, e a 1ª cobrança também o leva');
+        $step = 'a troca para 12%';
+        $subs->updateSubscriptionSplit($key, $sub, $wallet, '12.00');
+        check($splitOf() === 1200, 'a faixa mudou: a assinatura passa a 12%, sem cancelar nem criar outra');
+        $pending = $chargeSplit();
+        check($pending === $before, 'a cobrança que já existia continua com o percentual do mês em que nasceu');
+        $step = 'a troca repetida';
+        $subs->updateSubscriptionSplit($key, $sub, $wallet, '12.00');
+        check(count($subs->subscriptionSplit($key, $sub)) === 1 && $splitOf() === 1200, 'repetir a troca não soma outro split (o Cron pode rodar de novo)');
+        $step = 'a retirada do split';
+        $subs->updateSubscriptionSplit($key, $sub, '', '0.00');
+        check($splitOf() === null, 'a instituição foi para o Pro: a assinatura fica sem split');
+        $step = 'a volta do split';
+        $subs->updateSubscriptionSplit($key, $sub, $wallet, '13.50');
+        check($splitOf() === 1350, 'de volta ao Free, a assinatura recebe o split outra vez, com 13,5%');
+    } catch (Spike\Subs\GatewayError $e) {
+        check(false, "o sandbox recusou ({$step}): {$e->getMessage()}");
+    } finally {
+        // Nada fica renovando no sandbox depois do CI.
+        if ($sub !== null) {
+            try {
+                $subs->cancelSubscription($key, $sub);
+            } catch (Spike\Subs\GatewayError) {
+                echo "   ↳ a assinatura de teste não foi apagada no sandbox\n";
+            }
+        }
     }
 }
 

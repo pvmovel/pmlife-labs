@@ -1,0 +1,14 @@
+{
+  "description": "O fim antes do início é recusado.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 1000,
+    "mauQuota": null,
+    "start": "2027-06-01",
+    "end": "2027-05-31"
+  },
+  "expect": {
+    "problem": "END_BEFORE_START"
+  }
+}

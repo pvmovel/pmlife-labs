@@ -1,0 +1,12 @@
+{
+  "description": "Sem revshare (o Pro), a venda inteira fica com a instituição.",
+  "action": "split",
+  "cents": 129900,
+  "bp": 0,
+  "expect": {
+    "split": {
+      "pmlifeCents": 0,
+      "institutionCents": 129900
+    }
+  }
+}

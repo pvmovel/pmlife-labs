@@ -1,0 +1,27 @@
+{
+  "description": "Antes do início, o contrato ainda não vale: fica o plano.",
+  "action": "terms",
+  "institution": {
+    "plan": "growth",
+    "contract": {
+      "monthlyFeeCents": 0,
+      "revshareBp": 200,
+      "mauQuota": null,
+      "start": "2027-04-01",
+      "end": null
+    }
+  },
+  "today": "2027-03-31",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "growth",
+      "bp": 800,
+      "tier": 0,
+      "monthlyFeeCents": 29900,
+      "mauQuota": 500
+    }
+  }
+}

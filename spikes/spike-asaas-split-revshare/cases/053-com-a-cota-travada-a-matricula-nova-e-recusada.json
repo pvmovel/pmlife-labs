@@ -1,0 +1,10 @@
+{
+  "description": "Com a cota travada, a matrícula nova é recusada.",
+  "action": "enroll",
+  "mau": 55,
+  "mauQuota": 50,
+  "alreadyStudent": false,
+  "expect": {
+    "problem": "MAU_QUOTA_REACHED"
+  }
+}

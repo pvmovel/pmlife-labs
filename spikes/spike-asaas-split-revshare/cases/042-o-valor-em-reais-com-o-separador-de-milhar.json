@@ -1,0 +1,8 @@
+{
+  "description": "O valor em reais com o separador de milhar: R$ 1.234.567,05.",
+  "action": "formatBrl",
+  "cents": 123456705,
+  "expect": {
+    "text": "R$ 1.234.567,05"
+  }
+}

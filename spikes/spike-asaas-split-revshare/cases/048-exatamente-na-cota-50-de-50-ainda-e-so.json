@@ -1,0 +1,13 @@
+{
+  "description": "Exatamente na cota (50 de 50) ainda é só o alerta.",
+  "action": "quota",
+  "mau": 50,
+  "mauQuota": 50,
+  "expect": {
+    "quota": {
+      "state": "alert",
+      "percent": 100,
+      "limit": 55
+    }
+  }
+}

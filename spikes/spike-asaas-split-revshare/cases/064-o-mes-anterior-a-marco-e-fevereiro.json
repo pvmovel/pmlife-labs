@@ -1,0 +1,8 @@
+{
+  "description": "O mês anterior a março é fevereiro.",
+  "action": "previousMonth",
+  "date": "2027-03-01",
+  "expect": {
+    "month": "2027-02"
+  }
+}

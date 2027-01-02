@@ -1,0 +1,21 @@
+{
+  "description": "O Free com um faturamento enorme continua na última faixa: 12%.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-15",
+  "previousRevenueCents": 900000000000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1200,
+      "tier": 2,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

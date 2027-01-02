@@ -1,0 +1,14 @@
+{
+  "description": "O início que não existe no calendário é recusado.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 1000,
+    "mauQuota": null,
+    "start": "2027-02-30",
+    "end": null
+  },
+  "expect": {
+    "problem": "START_INVALID"
+  }
+}

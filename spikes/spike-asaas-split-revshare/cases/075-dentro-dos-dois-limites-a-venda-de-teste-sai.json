@@ -1,0 +1,9 @@
+{
+  "description": "Dentro dos dois limites, a venda de teste sai.",
+  "action": "limit",
+  "inSession": 2,
+  "today": 99,
+  "expect": {
+    "problem": null
+  }
+}

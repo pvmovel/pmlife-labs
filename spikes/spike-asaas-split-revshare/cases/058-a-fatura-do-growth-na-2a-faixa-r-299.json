@@ -1,0 +1,23 @@
+{
+  "description": "A fatura do Growth na 2ª faixa: R$ 299,00 mais 6,5% das vendas.",
+  "action": "invoice",
+  "institution": {
+    "plan": "growth",
+    "contract": null
+  },
+  "today": "2027-02-10",
+  "previousRevenueCents": 5000000,
+  "salesCents": [
+    100000,
+    5990
+  ],
+  "expect": {
+    "problem": null,
+    "invoice": {
+      "feeCents": 29900,
+      "revshareCents": 6889,
+      "totalCents": 36789,
+      "sales": 2
+    }
+  }
+}

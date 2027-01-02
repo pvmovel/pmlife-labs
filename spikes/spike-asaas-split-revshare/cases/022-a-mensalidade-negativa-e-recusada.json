@@ -1,0 +1,14 @@
+{
+  "description": "A mensalidade negativa é recusada.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": -1,
+    "revshareBp": 1000,
+    "mauQuota": null,
+    "start": "2027-01-01",
+    "end": null
+  },
+  "expect": {
+    "problem": "FEE_INVALID"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "O 29 de fevereiro existe em 2028.",
+  "action": "isDate",
+  "value": "2028-02-29",
+  "expect": {
+    "valid": true
+  }
+}

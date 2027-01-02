@@ -1,0 +1,10 @@
+{
+  "description": "Sem cota, a matrícula nova sempre entra.",
+  "action": "enroll",
+  "mau": 999999,
+  "mauQuota": null,
+  "alreadyStudent": false,
+  "expect": {
+    "problem": null
+  }
+}

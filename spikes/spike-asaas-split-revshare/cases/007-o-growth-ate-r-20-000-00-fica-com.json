@@ -1,0 +1,21 @@
+{
+  "description": "O Growth até R$ 20.000,00 fica com 8% e a mensalidade de R$ 299,00.",
+  "action": "terms",
+  "institution": {
+    "plan": "growth",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 1999999,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "growth",
+      "bp": 800,
+      "tier": 0,
+      "monthlyFeeCents": 29900,
+      "mauQuota": 500
+    }
+  }
+}

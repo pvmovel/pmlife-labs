@@ -1,0 +1,21 @@
+{
+  "description": "O Free com R$ 20.000,00 exatos fica na 2ª faixa.",
+  "action": "terms",
+  "institution": {
+    "plan": "free",
+    "contract": null
+  },
+  "today": "2027-01-15",
+  "previousRevenueCents": 2000000,
+  "expect": {
+    "problem": null,
+    "terms": {
+      "source": "plan",
+      "plan": "free",
+      "bp": 1350,
+      "tier": 1,
+      "monthlyFeeCents": 0,
+      "mauQuota": 50
+    }
+  }
+}

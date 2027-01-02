@@ -1,0 +1,14 @@
+{
+  "description": "O revshare acima de 30% é recusado.",
+  "action": "contract",
+  "contract": {
+    "monthlyFeeCents": 0,
+    "revshareBp": 3001,
+    "mauQuota": null,
+    "start": "2027-01-01",
+    "end": null
+  },
+  "expect": {
+    "problem": "REVSHARE_INVALID"
+  }
+}

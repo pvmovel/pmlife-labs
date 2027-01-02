@@ -1,0 +1,9 @@
+{
+  "description": "A 4ª venda de teste na mesma sessão passa do limite.",
+  "action": "limit",
+  "inSession": 3,
+  "today": 10,
+  "expect": {
+    "problem": "SESSION_LIMIT"
+  }
+}

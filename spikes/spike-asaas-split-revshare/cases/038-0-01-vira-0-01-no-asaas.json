@@ -1,0 +1,8 @@
+{
+  "description": "0,01% vira \"0.01\" no Asaas.",
+  "action": "splitPercent",
+  "bp": 1,
+  "expect": {
+    "percent": "0.01"
+  }
+}

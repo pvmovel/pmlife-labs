@@ -1,0 +1,13 @@
+{
+  "description": "No limite da folga (55 de 50), a matrícula nova trava.",
+  "action": "quota",
+  "mau": 55,
+  "mauQuota": 50,
+  "expect": {
+    "quota": {
+      "state": "locked",
+      "percent": 110,
+      "limit": 55
+    }
+  }
+}

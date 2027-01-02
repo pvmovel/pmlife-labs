@@ -1,0 +1,10 @@
+{
+  "description": "Com a cota travada, quem já estuda continua: a trava nunca tira ninguém.",
+  "action": "enroll",
+  "mau": 60,
+  "mauQuota": 50,
+  "alreadyStudent": true,
+  "expect": {
+    "problem": null
+  }
+}

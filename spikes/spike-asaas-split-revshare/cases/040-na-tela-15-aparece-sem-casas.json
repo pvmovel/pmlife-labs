@@ -1,0 +1,8 @@
+{
+  "description": "Na tela, 15% aparece sem casas.",
+  "action": "formatPercent",
+  "bp": 1500,
+  "expect": {
+    "text": "15%"
+  }
+}

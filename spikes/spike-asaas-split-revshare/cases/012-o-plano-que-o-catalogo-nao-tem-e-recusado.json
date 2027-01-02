@@ -1,0 +1,14 @@
+{
+  "description": "O plano que o catálogo não tem é recusado.",
+  "action": "terms",
+  "institution": {
+    "plan": "enterprise",
+    "contract": null
+  },
+  "today": "2027-03-01",
+  "previousRevenueCents": 0,
+  "expect": {
+    "problem": "PLAN_UNKNOWN",
+    "terms": null
+  }
+}

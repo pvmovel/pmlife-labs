@@ -1,0 +1,13 @@
+{
+  "description": "Acima da cota, dentro da folga de 10% (54 de 50): a folga.",
+  "action": "quota",
+  "mau": 54,
+  "mauQuota": 50,
+  "expect": {
+    "quota": {
+      "state": "grace",
+      "percent": 108,
+      "limit": 55
+    }
+  }
+}

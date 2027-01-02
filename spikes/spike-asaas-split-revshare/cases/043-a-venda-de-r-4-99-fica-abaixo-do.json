@@ -1,0 +1,8 @@
+{
+  "description": "A venda de R$ 4,99 fica abaixo do mínimo do Asaas.",
+  "action": "sale",
+  "cents": 499,
+  "expect": {
+    "problem": "SALE_VALUE_INVALID"
+  }
+}

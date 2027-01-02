@@ -1,0 +1,12 @@
+{
+  "description": "15% de R$ 100,00: R$ 15,00 para o PMLife e R$ 85,00 para a instituição.",
+  "action": "split",
+  "cents": 10000,
+  "bp": 1500,
+  "expect": {
+    "split": {
+      "pmlifeCents": 1500,
+      "institutionCents": 8500
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "description": "A fatura do mês sem venda é só a mensalidade.",
+  "action": "invoice",
+  "institution": {
+    "plan": "growth",
+    "contract": null
+  },
+  "today": "2027-02-10",
+  "previousRevenueCents": 0,
+  "salesCents": [],
+  "expect": {
+    "problem": null,
+    "invoice": {
+      "feeCents": 29900,
+      "revshareCents": 0,
+      "totalCents": 29900,
+      "sales": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "A venda acima de R$ 10.000,00 passa do teto da demo.",
+  "action": "sale",
+  "cents": 1000001,
+  "expect": {
+    "problem": "SALE_VALUE_INVALID"
+  }
+}
